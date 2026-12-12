@@ -1,0 +1,141 @@
+{
+ "name": "kb_val_sim065",
+ "start": "2026-11-01",
+ "end": "2026-11-10",
+ "min_sim": 0.65,
+ "runs": {
+  "all": {
+   "mean": {
+    "coverage": 0.2339,
+    "plankton_coverage": 0.8993,
+    "spearman_seen": 0.4225,
+    "avoid_prec": 0.7471,
+    "avoid_recall": 0.0681,
+    "retrieval_prec": 0.3522,
+    "retrieval_recall": 0.0659
+   },
+   "days": [
+    {
+     "answers": 28742,
+     "coverage": 0.3737387794864658,
+     "plankton_coverage": 0.8780487804878049,
+     "spearman_seen": 0.6617723541022538,
+     "avoid_flagged": 0,
+     "avoid_prec": null,
+     "avoid_recall": 0.0,
+     "retrieval_prec": 0.0,
+     "retrieval_recall": 0.0,
+     "date": "2026-11-01"
+    },
+    {
+     "answers": 122994,
+     "coverage": 0.036717238239263705,
+     "plankton_coverage": 0.7777777777777778,
+     "spearman_seen": 0.2408749433648811,
+     "avoid_flagged": 0,
+     "avoid_prec": null,
+     "avoid_recall": 0.0,
+     "retrieval_prec": 0.0,
+     "retrieval_recall": 0.0,
+     "date": "2026-11-02"
+    },
+    {
+     "answers": 102243,
+     "coverage": 0.08591297203720548,
+     "plankton_coverage": 0.8947368421052632,
+     "spearman_seen": 0.34985334562866954,
+     "avoid_flagged": 19,
+     "avoid_prec": 1.0,
+     "avoid_recall": 0.23684210526315788,
+     "retrieval_prec": 0.8,
+     "retrieval_recall": 0.4,
+     "date": "2026-11-03"
+    },
+    {
+     "answers": 30015,
+     "coverage": 0.3207063135099117,
+     "plankton_coverage": 1.0,
+     "spearman_seen": 0.4659491461913586,
+     "avoid_flagged": 8,
+     "avoid_prec": 0.875,
+     "avoid_recall": 0.08,
+     "retrieval_prec": 0.3333333333333333,
+     "retrieval_recall": 0.1,
+     "date": "2026-11-04"
+    },
+    {
+     "answers": 8600,
+     "coverage": 0.21883720930232559,
+     "plankton_coverage": 0.972972972972973,
+     "spearman_seen": 0.5894784339278986,
+     "avoid_flagged": 10,
+     "avoid_prec": 0.8,
+     "avoid_recall": 0.05405405405405406,
+     "retrieval_prec": 0.5,
+     "retrieval_recall": 0.010869565217391304,
+     "date": "2026-11-05"
+    },
+    {
+     "answers": 8555,
+     "coverage": 0.34015195791934544,
+     "plankton_coverage": 0.9333333333333333,
+     "spearman_seen": 0.5008212864716376,
+     "avoid_flagged": 2,
+     "avoid_prec": 1.0,
+     "avoid_recall": 0.03333333333333333,
+     "retrieval_prec": 1.0,
+     "retrieval_recall": 0.0425531914893617,
+     "date": "2026-11-06"
+    },
+    {
+     "answers": 24662,
+     "coverage": 0.2983942908117752,
+     "plankton_coverage": 0.9032258064516129,
+     "spearman_seen": 0.4089436714003667,
+     "avoid_flagged": 0,
+     "avoid_prec": null,
+     "avoid_recall": 0.0,
+     "retrieval_prec": 0.0,
+     "retrieval_recall": 0.0,
+     "date": "2026-11-07"
+    },
+    {
+     "answers": 33900,
+     "coverage": 0.1582300884955752,
+     "plankton_coverage": 0.7619047619047619,
+     "spearman_seen": 0.40409471791509394,
+     "avoid_flagged": 2,
+     "avoid_prec": 0.0,
+     "avoid_recall": 0.0,
+     "retrieval_prec": 0.0,
+     "retrieval_recall": 0.0,
+     "date": "2026-11-08"
+    },
+    {
+     "answers": 87450,
+     "coverage": 0.3691938250428817,
+     "plankton_coverage": 0.8947368421052632,
+     "spearman_seen": 0.2254738400487347,
+     "avoid_flagged": 13,
+     "avoid_prec": 0.7692307692307693,
+     "avoid_recall": 0.15789473684210525,
+     "retrieval_prec": 0.4444444444444444,
+     "retrieval_recall": 0.04878048780487805,
+     "date": "2026-11-09"
+    },
+    {
+     "answers": 42700,
+     "coverage": 0.137423887587822,
+     "plankton_coverage": 0.9761904761904762,
+     "spearman_seen": 0.3776737413468587,
+     "avoid_flagged": 14,
+     "avoid_prec": 0.7857142857142857,
+     "avoid_recall": 0.11904761904761904,
+     "retrieval_prec": 0.4444444444444444,
+     "retrieval_recall": 0.056338028169014086,
+     "date": "2026-11-10"
+    }
+   ]
+  }
+ }
+}

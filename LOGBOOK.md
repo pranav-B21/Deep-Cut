@@ -409,3 +409,46 @@ long-term target. Worked in worktree `.claude/worktrees/goal-learn-game` (branch
 1. Build the knowledge base from days < D and test whether its next-day tier predictions improve over time.
 2. Walk-forward replay harness with the 7B list fine-tune as the frozen baseline.
 3. Check whether the community dataset still updates daily.
+
+---
+
+## 012 · 2026-12-12 · Claude Code · Steps 1-3 of LEARNING_PLAN.md: day helpers, knowledge base, knowledge check
+
+**Goal:** build the knowledge base and test, without a GPU, whether it predicts the next day and improves with history.
+Branch `goal-learn-game` (worktree). Plan: `LEARNING_PLAN.md`.
+
+**Done**
+- `krillion/data.py`: `days`, `daily_game`, `sheets_before`, `latest_snapshot`; `Sheet.source` and `Sheet.counts`;
+  `load_sheets(..., sources=("official",))` by default.
+- `scripts/update_data.py`: saves new snapshots under `data/raw/snapshots/` (original file untouched).
+  Got `2026-12-12T083219819Z`: 150 days, 12 new (Dec 1-12, 84 prompts).
+- `krillion/knowledge.py`: `KnowledgeBase(sheets, as_of)` from days < as_of only. Answer memory per category and
+  per prompt, TF-IDF prompt retrieval, calibration of new tier given evidence (level × old-tier bucket × times seen),
+  learned by replaying the last 30 history days. `predict()` gives tier probs, expected points if accepted, and a reason.
+  `save()` writes `rules.json`, `calibration.json`, `categories.json`, `playbook.md` to `data/knowledge/<as_of>/` (gitignored).
+  Builds in ~2 s.
+- `scripts/kb_check.py`; `tests/test_knowledge.py` (leakage, history window, back-off, save). 33 tests pass.
+
+**Results** (`results/kb_val_*.kb_check.json`, val days Nov 1-10)
+
+| history | coverage | plankton answers seen before | Spearman (seen answers) | plankton flagged ≤35 pts |
+|---|---|---|---|---|
+| 30 days | 17% | 81% | 0.35 | 1% |
+| 60 days | 22% | 86% | 0.37 | 8% |
+| all | 23% | 90% | 0.40-0.42 | 19% |
+
+- More history helps on every metric.
+- Calibration is accurate per cell (e.g. schooler seen 4+ times in category: predicted 39.7, actual mean 37.7;
+  unseen: 83.8 vs 84.2). Low "avoid" recall is because plankton answers sit in cells averaging 30-50 points.
+- Text retrieval of related prompts is weak: precision 0.15-0.35, recall 0.07-0.14 against answer-overlap truth,
+  nearly flat across thresholds 0.25-0.65 (kb_val_sim025 / sim05 / sim065). Count buckets (kb_val_v2_counts)
+  did not raise Spearman (0.40 vs 0.42) but separate the common end; kept.
+
+**Surprise: the data source changed on 2026-12-01.** The dataset README: the public reveal stopped exposing answer
+sheets. Rows from Dec 1 are `source: popularity`: answers players submitted, with `observed_count`, and tiers
+**derived** by the dataset from submission share. Dec tier mix is ~95% krillion (Nov: ~95% deepcut, 1 krillion per
+prompt). An early playbook mixed these in and showed 22-55% krillion rates; now excluded by default.
+Consequences: Dec+ days are not accepted-answer sheets (validity of an absent answer is unknown), their tiers
+are not the game's, and all future data will be in this format. The counts are, however, a direct popularity signal.
+
+**Next:** decide how to use popularity data (see conversation), then the player (step 4) and replay (step 5).

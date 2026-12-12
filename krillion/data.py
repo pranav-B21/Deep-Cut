@@ -22,20 +22,29 @@ class Sheet:
     prompt: str
     category: str | None
     answers: dict[str, tuple[str, int]] = field(default_factory=dict)
+    # "official" (publisher's accepted-answer sheet, up to 2026-11-30) or "popularity" (player
+    # submissions from 2026-12-01, tiers derived by the dataset from submission share).
+    source: str = "official"
+    counts: dict[str, int] = field(default_factory=dict)  # observed submissions (popularity rows only)
 
 
-def load_sheets(path: Path = RAW) -> dict[str, Sheet]:
+def load_sheets(path: Path = RAW, sources: tuple[str, ...] = ("official",)) -> dict[str, Sheet]:
+    """Daily-mode sheets. By default only the publisher's official sheets: popularity rows
+    (Dec 2026 on) are player submissions with derived tiers, not accepted-answer sheets."""
     sheets: dict[str, Sheet] = {}
     with gzip.open(path, "rt") as f:
         for line in f:
             r = json.loads(line)
-            if r["mode"] != "daily":
+            source = r.get("source") or "official"
+            if r["mode"] != "daily" or source not in sources:
                 continue
             key = f"{r['game_id']}#{r['round']}"
             s = sheets.get(key)
             if s is None:
-                s = sheets[key] = Sheet(key, r["game_id"], r["round"], r["prompt"], r["category"])
+                s = sheets[key] = Sheet(key, r["game_id"], r["round"], r["prompt"], r["category"], source=source)
             s.answers[r["answer"]] = (r["tier"], r["score"])
+            if r.get("observed_count") is not None:
+                s.counts[r["answer"]] = r["observed_count"]
     return sheets
 
 
@@ -75,3 +84,26 @@ def make_splits(
 
 def load_splits() -> dict:
     return json.loads(SPLITS.read_text())
+
+
+SNAPSHOTS = ROOT / "data" / "raw" / "snapshots"
+
+
+def latest_snapshot() -> Path:
+    """Newest downloaded snapshot (see scripts/update_data.py), else the original RAW file."""
+    found = sorted(SNAPSHOTS.glob("*.jsonl.gz"))
+    return found[-1] if found else RAW
+
+
+def days(sheets: dict[str, Sheet]) -> list[str]:
+    return sorted({s.date for s in sheets.values()})
+
+
+def daily_game(sheets: dict[str, Sheet], date: str) -> list[Sheet]:
+    """The prompts played on one day, in round order."""
+    return sorted((s for s in sheets.values() if s.date == date), key=lambda s: s.round)
+
+
+def sheets_before(sheets: dict[str, Sheet], date: str) -> dict[str, Sheet]:
+    """Every sheet revealed before `date`: what a player could know when playing that day."""
+    return {k: s for k, s in sheets.items() if s.date < date}

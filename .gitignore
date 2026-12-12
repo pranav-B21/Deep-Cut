@@ -9,3 +9,5 @@ adapters/
 results/*.jsonl
 !results/*.audit.jsonl
 results/*.log
+data/knowledge/
+results/candidates/

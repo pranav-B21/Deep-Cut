@@ -1,0 +1,141 @@
+{
+ "name": "kb_val_sim025",
+ "start": "2026-11-01",
+ "end": "2026-11-10",
+ "min_sim": 0.25,
+ "runs": {
+  "all": {
+   "mean": {
+    "coverage": 0.2339,
+    "plankton_coverage": 0.8993,
+    "spearman_seen": 0.422,
+    "avoid_prec": 0.7005,
+    "avoid_recall": 0.2007,
+    "retrieval_prec": 0.1522,
+    "retrieval_recall": 0.1391
+   },
+   "days": [
+    {
+     "answers": 28742,
+     "coverage": 0.3737387794864658,
+     "plankton_coverage": 0.8780487804878049,
+     "spearman_seen": 0.6473543736680795,
+     "avoid_flagged": 24,
+     "avoid_prec": 0.875,
+     "avoid_recall": 0.3170731707317073,
+     "retrieval_prec": 0.1,
+     "retrieval_recall": 0.4,
+     "date": "2026-11-01"
+    },
+    {
+     "answers": 122994,
+     "coverage": 0.036717238239263705,
+     "plankton_coverage": 0.7777777777777778,
+     "spearman_seen": 0.2359656580117764,
+     "avoid_flagged": 7,
+     "avoid_prec": 0.2857142857142857,
+     "avoid_recall": 0.027777777777777776,
+     "retrieval_prec": 0.13333333333333333,
+     "retrieval_recall": 0.03076923076923077,
+     "date": "2026-11-02"
+    },
+    {
+     "answers": 102243,
+     "coverage": 0.08591297203720548,
+     "plankton_coverage": 0.8947368421052632,
+     "spearman_seen": 0.344788498262298,
+     "avoid_flagged": 29,
+     "avoid_prec": 0.8620689655172413,
+     "avoid_recall": 0.34210526315789475,
+     "retrieval_prec": 0.2,
+     "retrieval_recall": 0.4,
+     "date": "2026-11-03"
+    },
+    {
+     "answers": 30015,
+     "coverage": 0.3207063135099117,
+     "plankton_coverage": 1.0,
+     "spearman_seen": 0.470824970275475,
+     "avoid_flagged": 12,
+     "avoid_prec": 0.9166666666666666,
+     "avoid_recall": 0.14,
+     "retrieval_prec": 0.11764705882352941,
+     "retrieval_recall": 0.2,
+     "date": "2026-11-04"
+    },
+    {
+     "answers": 8600,
+     "coverage": 0.21883720930232559,
+     "plankton_coverage": 0.972972972972973,
+     "spearman_seen": 0.5510311179607634,
+     "avoid_flagged": 47,
+     "avoid_prec": 0.851063829787234,
+     "avoid_recall": 0.43243243243243246,
+     "retrieval_prec": 0.3333333333333333,
+     "retrieval_recall": 0.07608695652173914,
+     "date": "2026-11-05"
+    },
+    {
+     "answers": 8555,
+     "coverage": 0.34015195791934544,
+     "plankton_coverage": 0.9333333333333333,
+     "spearman_seen": 0.4990009533748112,
+     "avoid_flagged": 12,
+     "avoid_prec": 0.75,
+     "avoid_recall": 0.1,
+     "retrieval_prec": 0.09523809523809523,
+     "retrieval_recall": 0.0425531914893617,
+     "date": "2026-11-06"
+    },
+    {
+     "answers": 24662,
+     "coverage": 0.2983942908117752,
+     "plankton_coverage": 0.9032258064516129,
+     "spearman_seen": 0.4068620300622074,
+     "avoid_flagged": 6,
+     "avoid_prec": 0.16666666666666666,
+     "avoid_recall": 0.03225806451612903,
+     "retrieval_prec": 0.047619047619047616,
+     "retrieval_recall": 0.011494252873563218,
+     "date": "2026-11-07"
+    },
+    {
+     "answers": 33900,
+     "coverage": 0.1582300884955752,
+     "plankton_coverage": 0.7619047619047619,
+     "spearman_seen": 0.44037744104606097,
+     "avoid_flagged": 15,
+     "avoid_prec": 0.8666666666666667,
+     "avoid_recall": 0.14285714285714285,
+     "retrieval_prec": 0.06666666666666667,
+     "retrieval_recall": 0.1111111111111111,
+     "date": "2026-11-08"
+    },
+    {
+     "answers": 87450,
+     "coverage": 0.3691938250428817,
+     "plankton_coverage": 0.8947368421052632,
+     "spearman_seen": 0.23572375776964571,
+     "avoid_flagged": 20,
+     "avoid_prec": 0.7,
+     "avoid_recall": 0.21052631578947367,
+     "retrieval_prec": 0.19047619047619047,
+     "retrieval_recall": 0.04878048780487805,
+     "date": "2026-11-09"
+    },
+    {
+     "answers": 42700,
+     "coverage": 0.137423887587822,
+     "plankton_coverage": 0.9761904761904762,
+     "spearman_seen": 0.3876187188075373,
+     "avoid_flagged": 26,
+     "avoid_prec": 0.7307692307692307,
+     "avoid_recall": 0.2619047619047619,
+     "retrieval_prec": 0.23809523809523808,
+     "retrieval_recall": 0.07042253521126761,
+     "date": "2026-11-10"
+    }
+   ]
+  }
+ }
+}
