@@ -4,9 +4,22 @@ Guidance for coding agents working in this repo.
 
 ## Goal
 
-Build a model that names **One in a Krillion** answers to Krillion daily prompts in one shot:
-a real, accepted answer that almost nobody else gave. The near-term proxy goal is a higher game score
-than prompting the base model, without the model inventing answers.
+Build a player that **learns Krillion from each day's revealed answers and gets better as days accumulate**,
+and that **scores high on a set of Krillion prompts when asked** (a daily game is 7 prompts, max 700 points).
+
+1. **Learn the game and store it.** Keep a growing, readable knowledge base built from every revealed day:
+   how scoring works, how players answer each kind of prompt (what is common, what is rare, what is accepted),
+   and written lessons. Rebuild it from data up to day D-1 before playing day D.
+2. **Get better recursively.** After each day's reveal: score what the player submitted, update the knowledge
+   base, and (every few days) retrain the model on all data so far. Success is a rising day-by-day score
+   against a frozen baseline, plus a knowledge base whose tier predictions for the next day improve.
+3. **Play on demand.** Given a set of prompts, return one answer per prompt (plus ranked backups) that
+   maximizes total score: valid first, then as rare as possible, never invented.
+
+**One in a Krillion** (a real, accepted answer almost nobody else gave) stays the long-term target.
+
+Measure all of this by **walk-forward replay**: play each day using only knowledge from earlier days, then
+add that day. Choose designs on val days, report on test days.
 
 ## Read first
 

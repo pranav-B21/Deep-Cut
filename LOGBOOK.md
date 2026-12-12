@@ -387,3 +387,25 @@ Minus 7B base: list max +7.2 [+3.0, +11.6], game pts +11.7 [+3.4, +20.5], greedy
 **Next**
 1. Re-run `scripts/eval_agent` with the final-turn fix (`q7b4_rft_list_it100` + base 7B or Qwen3-4B/8B) to get clean Phase 2 ceiling numbers.
 2. Run Dr. GRPO from `adapters/q7b4_rft_list_it100` (Phase 1 on 7B) and/or begin Stage 3 grounded trajectory harvesting on `train`.
+
+---
+
+## 011 · 2026-12-07 · Claude Code · Goal change: learn the game day by day, play sets of prompts
+
+**Goal:** reframe the project from "one-shot a Krillion" to (1) learn the game from each revealed day and store
+that knowledge, (2) improve as days accumulate, (3) score high on a set of prompts on demand. Krillion stays the
+long-term target. Worked in worktree `.claude/worktrees/goal-learn-game` (branch `goal-learn-game`).
+
+**Done**
+- Measured how well earlier sheets predict later ones (Nov 1-30 held-out prompts vs all earlier days, read-only):
+  Spearman of an answer's old vs new tier is 0.38 across any prompt, 0.52 within the same category, 0.66 on a
+  related prompt (≥5% answer overlap). 83% of later plankton answers were seen before vs 9% of Deep Cut answers.
+  Plankton on a related prompt → Deep Cut only 2% of the time (vs 53% across unrelated prompts: context matters,
+  e.g. "Jaguar"). 62/189 held-out prompts have a related earlier prompt. Daily games have 7 prompts (one day has 6).
+- Rewrote the Goal in `CLAUDE.md` and added the plan to `NEXT_STEPS.md`: knowledge base, walk-forward replay,
+  on-demand player, periodic retraining, daily data check.
+
+**Next**
+1. Build the knowledge base from days < D and test whether its next-day tier predictions improve over time.
+2. Walk-forward replay harness with the 7B list fine-tune as the frozen baseline.
+3. Check whether the community dataset still updates daily.

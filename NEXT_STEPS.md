@@ -1,6 +1,46 @@
 # Next steps
 
-## Where things stand (Nov 30, 2026)
+## New direction (Dec 7, 2026): a player that learns the game day by day
+
+Goal (see `CLAUDE.md`): learn the game from each revealed day, store that knowledge, get better as days
+accumulate, and score high on a set of prompts when asked (a daily game is 7 prompts, max 700).
+
+**Why it should work.** Past sheets predict later ones when the context matches. For Nov 1-30 prompts vs
+everything earlier (Spearman, old tier vs new tier of the same answer):
+
+| matched on | Spearman |
+|---|---|
+| any earlier prompt | 0.38 |
+| same category | 0.52 |
+| a related earlier prompt (≥5% answer overlap) | 0.66 |
+
+83% of later plankton answers were already on an earlier sheet, but only 9% of Deep Cut answers were.
+Answers that were plankton on a related prompt are Deep Cut only 2% of the time. About 1 in 3 new prompts
+(62/189) has a related earlier prompt, and that share should grow with more days. All 12 categories recur.
+So memory mainly tells the player what to avoid and which entities are real; finding new rare answers is still
+the model's job.
+
+**Plan**
+
+1. **Knowledge base** (`knowledge/`, rebuilt deterministically from days < D):
+   - game rules learned from data: tier → points, sheet size and tier mix per category, matcher quirks;
+   - player memory: each answer's popularity, per category and per prompt (an avoid list and a known-real list);
+   - prompt index: past prompts and sheets, to retrieve related ones;
+   - playbook: short per-category lessons a model drafts after each day; keep stats-based parts primary.
+   Check: does it predict the next day's tiers better as it grows? No GPU needed.
+2. **Walk-forward replay harness**: for each day D, build knowledge from days < D, play D's 7 prompts,
+   score, log a per-day total. Baseline: the frozen 7B list fine-tune (`adapters/q7b4_rft_list_it100`).
+3. **Player** (`scripts/play.py`): take a set of prompts, retrieve related prompts, category profile and
+   playbook, generate candidates with the 7B list fine-tune, re-rank with memory (drop known-common, prefer
+   known-real), output one answer plus backups per prompt.
+4. **Periodic retraining**: every N days, rebuild the RFT/list fine-tune on all data so far; compare
+   learning curves with and without it.
+5. **New data**: check whether github.com/Microhx/krillion-answers still updates daily (our copy is from
+   Nov 30). If yes, run the loop daily; if not, replay history only.
+
+Design on val days (Nov 1-10), report on test days (Nov 11-30).
+
+## Where things stood (Nov 30, 2026)
 
 LoRA fine-tuning Qwen2.5-1.5B-Instruct on Krillion answer sheets teaches it to invent answers.
 Held-out test: 128 prompts from Nov 11-30, 16 samples + 1 greedy answer per prompt.
