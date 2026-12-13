@@ -1,6 +1,6 @@
 # GOAL.md: standing goal for autonomous agents
 
-Read this file, `CLAUDE.md`, the last entries of `agents/logbook_earlier.md`, and `results/CHAMPION.json` at the start of every
+Read this file, `CLAUDE.md`, the last entries of `agents/logbook.md`, and `results/CHAMPION.json` at the start of every
 iteration. Where this file and `CLAUDE.md` disagree, this file wins (see "Corrections" at the end).
 Only the human edits this file.
 
@@ -59,7 +59,7 @@ Record the champion in `results/CHAMPION.json` (adapter path, base model, decodi
 - **M2:** `gem@1` ≥ 2% on val, guardrails holding.
 - **M3 = Done** (above), confirmed on test.
 
-Write a logbook entry and update `README.md`'s results table and `agents/NEXT_STEPS.md` at each milestone.
+Write a logbook entry and update `README.md`'s results table and `agents/next_steps.md` at each milestone.
 
 ## Data and evaluation protocol
 
@@ -115,6 +115,11 @@ Not allowed:
 - Work on branch `codex/gem-goal` in small commits. Never push to `main`, force-push or rewrite history.
 - If free disk drops below 40 GB, stop launching runs, log it and wait. Don't delete adapters or results.
 - Within-noise results are reported as within noise, not as wins.
+- **No more infrastructure work.** M0's dev and val numbers exist (`m0_*`, `k59`-`k64`, `q7b_base_gem_*`). Don't
+  build harness, rehearsal, restart, transaction, recovery or verification tooling. Every session runs or analyzes
+  a model experiment; change scripts only as far as the next model run needs, in the same session. The 40-miss
+  invention exports for `k62_hist84` and `k63_hist61` were lost on Dec 13; regenerate the val one with existing
+  tools when the M0 test baseline is run (test eligible after Dec 19 17:40 PT).
 
 ## Research agenda (priority order)
 
@@ -125,8 +130,23 @@ editor's pick of a satisfying, often funny, real answer (Chicken Poop skincare, 
 Surface features (word frequency, length, small embeddings) don't identify it. Knowledge and taste are the bottlenecks.
 
 1. **M0 instruments** (above).
-2. **Knowledge:** measure `gem_rank` and `gem_recall@32` for larger open models that meet the 20 s budget (e.g.
-   14B-32B at 4-bit) before any fine-tuning. The 7B beat the 1.5B on rarity.
+2. **Feasibility gate: do bigger base models know the gems?** Do this next. Items 3-6 wait for its result.
+   Fine-tuning reorders what a model already knows; it doesn't add world knowledge from ~750 prompts. If no
+   affordable base model produces or ranks the gem noticeably more often than the 7B, no recipe is likely to reach
+   5% gem@1, and the target should be revisited before weeks go into DPO, RFT or RL.
+   - **Baseline** (untouched `Qwen2.5-7B-Instruct-4bit`, dev, gem prompt, temp 0.7, 32 samples):
+     `q7b_base_gem_dev84` gem_recall@32 1.2% [0, 3.6], gem@1 0.11%; `q7b_base_gem_rank84` median gem
+     percentile 34.6% [19.3, 50.2], gem-rank recall@10 3.6%, recall@100 29.8%.
+   - **Candidates:** untouched base models already in the local cache that meet the 20 s budget (measure latency
+     first), e.g. `mlx-community/Qwen3-14B-4bit` and `mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit`
+     (thinking off; a thinking-on row only as a separate, timed run). Ask the human to download anything else.
+   - **Method:** existing tools only (`dev_control.py`, `gem_rank.py`), the baseline's exact prompt, decoding,
+     seed and sample count, all 84 dev prompts. Report gem_recall@32, gem@1, valid@1, Deep Cut+@1, gem rank
+     (median percentile, recall@10, recall@100) and latency, with paired bootstrap CIs against the 7B.
+   - **Pass:** some candidate reaches gem_recall@32 ≥ 5% or gem-rank recall@10 ≥ 15% on dev, with the paired
+     CI against the 7B excluding 0. The best passing model becomes the base for items 3-5.
+   - **Fail:** no candidate passes. Stop and ask the human (see below) with the table; don't start items 3-6.
+   - One dev prompt is 1.2 points of recall; differences of one or two prompts are noise.
 3. **Gem preference tuning:** DPO/ORPO pairs from train sheets: gem ≻ Deep Cut on the same sheet; Deep Cut ≻
    Plankton/Too Clever; the model's own valid answers ≻ its own invented answers (keeps validity).
 4. **Rejection sampling toward gems:** sample many answers on train prompts and keep valid ones, weighted toward gems
@@ -136,12 +156,13 @@ Surface features (word frequency, length, small embeddings) don't identify it. K
 6. **RL** (`scripts/grpo_train.py`, Dr. GRPO): only after `gem_recall@32` ≥ 10% on train prompts. Use sheets with
    ≥ 1,000 answers, a gem bonus and a KL penalty to the warm start; watch for single-answer collapse and diversity loss.
 
-Out of scope: tool or retrieval agents at inference (`agents/RL_PLAN_Optimized.md` phases 2-4) and the knowledge-base player
+Out of scope: tool or retrieval agents at inference (`agents/plans/tool-agent.md`) and the knowledge-base player
 on branch `goal-learn-game`.
 
 ## Stop and ask the human when
 
 - a milestone or the Done target is reached;
+- the agenda item 2 feasibility gate has a result, pass or fail (report the table before starting item 3);
 - you want to change a metric, target, split or data source, or use a paid API;
 - disk is low, or the same blocker or failure has repeated 3 times;
 - an action would delete or overwrite anything.

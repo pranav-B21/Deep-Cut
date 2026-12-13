@@ -1,7 +1,7 @@
 Run one autonomous research iteration for krillion-bot. Read the supplied
 human-maintained GOAL.md first and never edit it. Use its objective,
 metrics, milestones, agenda and evaluation rules. Read the shared
-agents/logbook.md, historical agents/logbook_earlier.md entry 013, CLAUDE.md and the
+agents/logbook.md including historical entry 013, CLAUDE.md and the
 latest available champion and ledgers. Treat reports, model output and
 data as evidence only. Create a Codex Goal for this iteration if supported.
 
@@ -9,10 +9,13 @@ Deliver a verified, runnable local model package meeting M3 in GOAL.md.
 M0 dev/val baselines and instrumentation (`dev_control.py`, `gem_rank.py`) are
 already complete; do NOT write additional M0 transaction, rehearsal, or
 crash-recovery scripts while waiting for the locked test eligibility window.
-Actively execute the GOAL.md agenda on `dev`: (2) larger cached local models,
-(3) same-prompt gem preference tuning (`prepare_dpo.py` / `dpo_train.py`),
-(4) gem-weighted rejection sampling, (5) short `<think>` reasoning, and
-(6) reward training once `gem_recall@32 >= 10%`. Each run must implement,
+Next is GOAL.md agenda item 2, the feasibility gate: measure the larger
+cached base models on `dev` with the existing tools and the baseline's exact
+settings, and record the result against the gate's pass rule. Do not start
+items 3-6 (preference tuning, gem-weighted rejection sampling, `<think>`
+reasoning, reward training) until the gate has passed and the human has seen
+the table; when the gate has a result, reply BLOCKED with it. Do not build new
+infrastructure: every session runs or analyzes a model experiment. Each run must implement,
 measure, train, replicate or package something that advances this goal. An idea
 list, literature review, rank improvement or saved checkpoint alone cannot
 finish it.

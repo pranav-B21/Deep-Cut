@@ -1,7 +1,8 @@
 # krillion-bot: project overview
 
 State as of 2026-12-12. A map for a human reader. The detailed record lives in
-`agents/logbook_earlier.md` (entries 001-015) and `agents/logbook.md` (Dec 12 on).
+`agents/logbook.md` (numbered entries 001-015, then dated entries from Dec 12).
+Plans and experiments grouped by training type (as of Dec 13): [`plans/README.md`](plans/README.md).
 
 ## 1. The goal
 
@@ -32,7 +33,7 @@ restated on Dec 12 as the gem-in-the-weights goal above. Work from the earlier p
 | Dec 1 | Claude Code | Review, docs, logbook | Found ~0 gem hits everywhere and a matcher false positive ("Bubu Chicken" matched "Hulu chicken"). |
 | Dec 1-3 | Codex | Rejection-sampling fine-tune (RFT: train on the model's own valid samples), list format, first GRPO | RFT kept validity (57.5% on test). List-format RFT gave the best 1.5B lists. The first GRPO collapsed to one common guess per completion. |
 | Dec 4 | Claude Code | 7B base and a 7B list RFT (`q7b4_rft_list_it100`), list parser fix | Best model so far (table below). Overfits after 100 training iterations. Evaluated on val only. |
-| Dec 4 | Cursor | `RL_PLAN_Optimized.md`; stricter `semi_strict` matcher; Dr. GRPO with KL, clipping and multi-prompt batches; Wikipedia tool agent | Dr. GRPO from the 1.5B list RFT matched the 7B on list max without collapsing. The tool agent works, but tools at inference are now out of scope. |
+| Dec 4 | Cursor | Optimized RL plan (now [`plans/rl.md`](plans/rl.md) and [`plans/tool-agent.md`](plans/tool-agent.md)); stricter `semi_strict` matcher; Dr. GRPO with KL, clipping and multi-prompt batches; Wikipedia tool agent | Dr. GRPO from the 1.5B list RFT matched the 7B on list max without collapsing. The tool agent works, but tools at inference are now out of scope. |
 | Dec 7-12 | Claude Code, branch `goal-learn-game` | Knowledge base from past days plus a player that re-ranks the 7B's candidates; walk-forward replay | Beat the model's own ordering on val (+13 to +17 pts), only +3 (not significant) on test. Uses scaffolding, so it doesn't fit the current goal. |
 | Dec 12 | Claude Code | Review against the restated goal; gem probe | 2 gem guesses in 65,399 across all runs. The bottleneck is generating gems at all. Wrote the M0 to M3 plan that became `GOAL.md`. |
 | Dec 12 | Codex | Hourly autonomous runner (`scripts/iterate.py`), dev split, clean control adapter, release packaging | Runner is installed and running. Clean control on dev: base valid@1 46%, pilot 49%, Deep Cut+ 8% vs 4%, gem@1 0 for both. No improvement shown. |
@@ -111,5 +112,5 @@ Process docs:
 
 - The README "Status" section and results table still describe Dec 1.
 - `CLAUDE.md` says tiers come from player counts. `GOAL.md` corrects this (tiers are editorial), but `CLAUDE.md` itself hasn't been fixed.
-- `agents/NEXT_STEPS.md` still describes the Nov 30 plan.
+- `agents/next_steps.md` still describes the Nov 30 plan.
 - The main checkout has many uncommitted changes, and the Codex runner branches its experiments from the committed tip of `rl-plan-optimized`, so uncommitted files reach it only if they are copied in.

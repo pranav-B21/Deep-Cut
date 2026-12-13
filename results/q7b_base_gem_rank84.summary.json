@@ -1,0 +1,901 @@
+{
+  "name": "q7b_base_gem_rank84",
+  "kind": "gem_rank",
+  "split": "dev",
+  "base_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "adapter": null,
+  "style": "gem",
+  "format": "{answer}",
+  "thinking": false,
+  "cap": 512,
+  "seed": 0,
+  "prompts": 84,
+  "gems": 101,
+  "distractors": 34087,
+  "metrics": {
+    "percentile": [
+      0.345703125,
+      0.193359375,
+      0.5023145721971841
+    ],
+    "mrr": [
+      0.01968608837297821,
+      0.010980006910338616,
+      0.030304868119863892
+    "recall@10": [
+      0.03571428571428571,
+      0.0,
+      0.08333333333333333
+    ],
+    "recall@100": [
+      0.2976190476190476,
+      0.20238095238095238,
+      0.39285714285714285
+    ],
+    "norm_percentile": [
+      0.31429687500000003,
+      0.2275390625,
+      0.400390625
+    ],
+    "norm_mrr": [
+      0.0232398182983131,
+      0.011004317329385659,
+      0.03954331765402842
+    ],
+    "norm_recall@10": [
+      0.05952380952380952,
+      0.011904761904761904,
+      0.11904761904761904
+    ],
+    "norm_recall@100": [
+      0.30952380952380953,
+      0.21428571428571427,
+      0.40476190476190477
+    ]
+  },
+  "seconds": 877.41,
+  "date": "2026-12-13T12:43:20-08:00",
+  "commit": "c3c9092ed8a2d94f8096854a122e7d7b65c193ce",
+  "by_prompt": {
+    "2026-10-18#1": {
+      "percentile": 0.4975369458128079,
+      "mrr": 0.00980392156862745,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.3793103448275862,
+      "norm_mrr": 0.01282051282051282,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-18#2": {
+      "percentile": 0.7276887871853547,
+      "mrr": 0.003134796238244514,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.5789473684210527,
+      "norm_mrr": 0.003937007874015748,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-18#3": {
+      "percentile": 0.857421875,
+      "mrr": 6.849968432616179e-05,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.470703125,
+      "norm_mrr": 0.00012477041147673337,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-18#5": {
+      "percentile": 0.4117647058823529,
+      "mrr": 0.014084507042253521,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.4588235294117647,
+      "norm_mrr": 0.012658227848101266,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-18#6": {
+      "percentile": 0.279296875,
+      "mrr": 0.0011480927533372052,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.30859375,
+      "norm_mrr": 0.0010392098757413505,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-19#2": {
+      "percentile": 0.4230769230769231,
+      "mrr": 0.006024096385542169,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.5538461538461539,
+      "norm_mrr": 0.004608294930875576,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-19#3": {
+      "percentile": 0.005859375,
+      "mrr": 0.15041128084606345,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.001953125,
+      "norm_mrr": 0.34688346883468835,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1
+    },
+    "2026-10-19#4": {
+      "percentile": 0.166015625,
+      "mrr": 0.0019262820874577215,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.400390625,
+      "norm_mrr": 0.0007996039461704125,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-19#6": {
+      "percentile": 0.8045977011494253,
+      "mrr": 0.014084507042253521,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.7816091954022989,
+      "norm_mrr": 0.014492753623188406,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-20#1": {
+      "percentile": 0.1806282722513089,
+      "mrr": 0.014285714285714285,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.21204188481675393,
+      "norm_mrr": 0.012195121951219513,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-20#2": {
+      "percentile": 0.671875,
+      "mrr": 0.0013084723585214263,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.86328125,
+      "norm_mrr": 0.0010186541032660597,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-20#4": {
+      "percentile": 0.6279761904761905,
+      "mrr": 0.0047169811320754715,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.40476190476190477,
+      "norm_mrr": 0.0072992700729927005,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-20#5": {
+      "percentile": 0.072265625,
+      "mrr": 0.0021201442691920675,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.380859375,
+      "norm_mrr": 0.0004029760410279982,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-20#6": {
+      "percentile": 0.8515625,
+      "mrr": 0.00014385481452843717,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.583984375,
+      "norm_mrr": 0.00020975439890206683,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-20#7": {
+      "percentile": 0.20689655172413793,
+      "mrr": 0.03225806451612903,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.35172413793103446,
+      "norm_mrr": 0.019230769230769232,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-21#1": {
+      "percentile": 0.244140625,
+      "mrr": 0.004170671706228312,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.326171875,
+      "norm_mrr": 0.0031250381474383234,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-21#2": {
+      "percentile": 0.673828125,
+      "mrr": 0.0028567921348941535,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.9296875,
+      "norm_mrr": 0.002072203334952242,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-21#3": {
+      "percentile": 0.4099722991689751,
+      "mrr": 0.006711409395973154,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.1994459833795014,
+      "norm_mrr": 0.0136986301369863,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-21#4": {
+      "percentile": 0.05078125,
+      "mrr": 0.016359918200409,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.130859375,
+      "norm_mrr": 0.006412825651302605,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-21#5": {
+      "percentile": 0.37109375,
+      "mrr": 0.004561978758286407,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.14453125,
+      "norm_mrr": 0.011630019989096857,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-21#7": {
+      "percentile": 0.8,
+      "mrr": 0.011235955056179775,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.6,
+      "norm_mrr": 0.014925373134328358,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-22#1": {
+      "percentile": 0.02734375,
+      "mrr": 0.010592519033432638,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.052734375,
+      "norm_mrr": 0.00552057275942379,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-22#2": {
+      "percentile": 0.64453125,
+      "mrr": 0.0010921921063522064,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.654296875,
+      "norm_mrr": 0.0010759082704144137,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-22#3": {
+      "percentile": 0.01171875,
+      "mrr": 0.014418473669388905,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.06640625,
+      "norm_mrr": 0.0025750123218363057,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-22#4": {
+      "percentile": 0.177734375,
+      "mrr": 0.003258593585916766,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.23046875,
+      "norm_mrr": 0.002514858293629353,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-22#6": {
+      "percentile": 0.04918032786885246,
+      "mrr": 0.07692307692307693,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.03278688524590164,
+      "norm_mrr": 0.1111111111111111,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1
+    },
+    "2026-10-22#7": {
+      "percentile": 0.271484375,
+      "mrr": 0.0017079248379639669,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.421875,
+      "norm_mrr": 0.0010997508377008334,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-23#1": {
+      "percentile": 0.00390625,
+      "mrr": 0.09823484267075978,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.015625,
+      "norm_mrr": 0.026512013256006627,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-23#2": {
+      "percentile": 0.21153846153846154,
+      "mrr": 0.043478260869565216,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.057692307692307696,
+      "norm_mrr": 0.14285714285714285,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1
+    },
+    "2026-10-23#3": {
+      "percentile": 0.068,
+      "mrr": 0.05555555555555555,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.06,
+      "norm_mrr": 0.0625,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-23#4": {
+      "percentile": 0.193359375,
+      "mrr": 0.008379705400981997,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.287109375,
+      "norm_mrr": 0.005658959282019541,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-23#5": {
+      "percentile": 0.009765625,
+      "mrr": 0.047006977598237236,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.205078125,
+      "norm_mrr": 0.0023433352250883327,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-23#6": {
+      "percentile": 0.26953125,
+      "mrr": 0.0006690116920246489,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.1328125,
+      "norm_mrr": 0.0013567658095016005,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-23#7": {
+      "percentile": 0.7333333333333333,
+      "mrr": 0.006944444444444444,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.49743589743589745,
+      "norm_mrr": 0.01020408163265306,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-24#1": {
+      "percentile": 0.09375,
+      "mrr": 0.008138351983723296,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.181640625,
+      "norm_mrr": 0.004217046090995948,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-24#2": {
+      "percentile": 0.3203125,
+      "mrr": 0.0027191808467699106,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.33984375,
+      "norm_mrr": 0.0025633066655986222,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-24#3": {
+      "percentile": 0.095703125,
+      "mrr": 0.0009790610957070465,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.298828125,
+      "norm_mrr": 0.00031376432622175047,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-24#4": {
+      "percentile": 0.58984375,
+      "mrr": 0.00011412217313581875,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.166015625,
+      "norm_mrr": 0.00040535127012703644,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-24#5": {
+      "percentile": 0.193359375,
+      "mrr": 0.0026724848889770436,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.248046875,
+      "norm_mrr": 0.002084503831090049,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-24#6": {
+      "percentile": 0.05078125,
+      "mrr": 0.009927097874980612,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.056640625,
+      "norm_mrr": 0.00890930604858356,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-24#7": {
+      "percentile": 0.44419134396355353,
+      "mrr": 0.00510204081632653,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.30296127562642367,
+      "norm_mrr": 0.007462686567164179,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-25#1": {
+      "percentile": 0.9590443686006825,
+      "mrr": 0.0035460992907801418,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.8976109215017065,
+      "norm_mrr": 0.003787878787878788,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-25#2": {
+      "percentile": 0.7009569377990431,
+      "mrr": 0.003401360544217687,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.9545454545454546,
+      "norm_mrr": 0.0025,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-25#3": {
+      "percentile": 0.052734375,
+      "mrr": 0.015895684570009314,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.126953125,
+      "norm_mrr": 0.006664757491343626,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-25#4": {
+      "percentile": 0.515625,
+      "mrr": 0.0005307679548847238,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.443359375,
+      "norm_mrr": 0.0006172273952521712,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-25#5": {
+      "percentile": 0.611328125,
+      "mrr": 0.0003376482404372017,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.732421875,
+      "norm_mrr": 0.00028183946490135345,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-25#7": {
+      "percentile": 0.140625,
+      "mrr": 0.0022524107834166257,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.58984375,
+      "norm_mrr": 0.0005379213542170093,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-26#1": {
+      "percentile": 1.0,
+      "mrr": 0.006896551724137931,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.9652777777777778,
+      "norm_mrr": 0.007142857142857143,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-26#2": {
+      "percentile": 0.734375,
+      "mrr": 0.000389908676077275,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.939453125,
+      "norm_mrr": 0.0003048194212836589,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-26#3": {
+      "percentile": 0.166015625,
+      "mrr": 0.0026806703770216288,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.4140625,
+      "norm_mrr": 0.001076525849235919,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-26#4": {
+      "percentile": 0.88,
+      "mrr": 0.043478260869565216,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.32,
+      "norm_mrr": 0.1111111111111111,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1
+    },
+    "2026-10-26#5": {
+      "percentile": 0.142578125,
+      "mrr": 0.0015270362969369798,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.060546875,
+      "norm_mrr": 0.003588499978973633,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-26#6": {
+      "percentile": 0.8113207547169812,
+      "mrr": 0.022727272727272728,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.7735849056603774,
+      "norm_mrr": 0.023809523809523808,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-26#7": {
+      "percentile": 0.736328125,
+      "mrr": 0.0006665937579743883,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.42578125,
+      "norm_mrr": 0.0011522189215951032,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-27#1": {
+      "percentile": 0.025390625,
+      "mrr": 0.026179884440353837,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.021484375,
+      "norm_mrr": 0.03079328802550069,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-27#2": {
+      "percentile": 0.7036144578313253,
+      "mrr": 0.0034129692832764505,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.5060240963855421,
+      "norm_mrr": 0.004739336492890996,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-27#3": {
+      "percentile": 0.521613832853026,
+      "mrr": 0.005494505494505494,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.8011527377521613,
+      "norm_mrr": 0.0035842293906810036,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-27#5": {
+      "percentile": 0.4609375,
+      "mrr": 0.0038049940546967895,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.26953125,
+      "norm_mrr": 0.006489555871020077,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-27#7": {
+      "percentile": 0.267578125,
+      "mrr": 0.004912637568244404,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.15625,
+      "norm_mrr": 0.008383547288446425,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-28#1": {
+      "percentile": 0.634765625,
+      "mrr": 0.0020312462806769765,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.23046875,
+      "norm_mrr": 0.005574670092765995,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-28#2": {
+      "percentile": 0.1640625,
+      "mrr": 0.00298772232855609,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.42578125,
+      "norm_mrr": 0.0011533505735215937,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-28#3": {
+      "percentile": 0.1875,
+      "mrr": 0.00600375234521576,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.224609375,
+      "norm_mrr": 0.005016804334832496,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-28#4": {
+      "percentile": 0.7763157894736842,
+      "mrr": 0.008403361344537815,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.9342105263157895,
+      "norm_mrr": 0.006993006993006993,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-28#5": {
+      "percentile": 0.6030534351145038,
+      "mrr": 0.0125,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.22137404580152673,
+      "norm_mrr": 0.03333333333333333,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-28#6": {
+      "percentile": 1.0,
+      "mrr": 0.02,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.9387755102040817,
+      "norm_mrr": 0.02127659574468085,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-28#7": {
+      "percentile": 0.5070921985815603,
+      "mrr": 0.006944444444444444,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.48226950354609927,
+      "norm_mrr": 0.0072992700729927005,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-29#1": {
+      "percentile": 0.494140625,
+      "mrr": 0.0005734490834334816,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.400390625,
+      "norm_mrr": 0.0007076250748050922,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-29#2": {
+      "percentile": 0.4765625,
+      "mrr": 0.0011983111302508028,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.578125,
+      "norm_mrr": 0.0009880050017753216,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-29#3": {
+      "percentile": 0.01953125,
+      "mrr": 0.006321612011062821,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.0078125,
+      "norm_mrr": 0.015655577299412915,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-29#4": {
+      "percentile": 0.5304568527918782,
+      "mrr": 0.004761904761904762,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.19035532994923857,
+      "norm_mrr": 0.013157894736842105,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-29#6": {
+      "percentile": 0.115234375,
+      "mrr": 0.0031955063192385708,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.146484375,
+      "norm_mrr": 0.0025155131499432536,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-29#7": {
+      "percentile": 0.017777777777777778,
+      "mrr": 0.2,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.05333333333333334,
+      "norm_mrr": 0.07692307692307693,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-30#2": {
+      "percentile": 0.107421875,
+      "mrr": 0.0008084801993408991,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.06640625,
+      "norm_mrr": 0.0013071828677345397,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-30#3": {
+      "percentile": 0.671875,
+      "mrr": 0.0010797132011809362,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.166015625,
+      "norm_mrr": 0.004355334008183265,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-30#4": {
+      "percentile": 0.064453125,
+      "mrr": 0.0009185174554196117,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.12109375,
+      "norm_mrr": 0.0004890984539903556,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-30#5": {
+      "percentile": 0.8249336870026526,
+      "mrr": 0.003205128205128205,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.8594164456233422,
+      "norm_mrr": 0.003076923076923077,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-30#6": {
+      "percentile": 0.06179775280898876,
+      "mrr": 0.08333333333333333,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.12921348314606743,
+      "norm_mrr": 0.04166666666666666,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-30#7": {
+      "percentile": 0.71875,
+      "mrr": 0.0016575157981974515,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.81640625,
+      "norm_mrr": 0.0014595377370323493,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-31#1": {
+      "percentile": 0.8799126637554585,
+      "mrr": 0.0024752475247524753,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.36681222707423583,
+      "norm_mrr": 0.005917159763313609,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-31#2": {
+      "percentile": 0.974609375,
+      "mrr": 0.000731313650712031,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.3515625,
+      "norm_mrr": 0.002024739789300516,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-31#3": {
+      "percentile": 0.044921875,
+      "mrr": 0.004165378545046291,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.05859375,
+      "norm_mrr": 0.003196563694028919,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0
+    },
+    "2026-10-31#4": {
+      "percentile": 0.189873417721519,
+      "mrr": 0.0625,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.1518987341772152,
+      "norm_mrr": 0.07692307692307693,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-31#5": {
+      "percentile": 0.09154929577464789,
+      "mrr": 0.037037037037037035,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.2535211267605634,
+      "norm_mrr": 0.0136986301369863,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1
+    },
+    "2026-10-31#7": {
+      "percentile": 0.006060606060606061,
+      "mrr": 0.3333333333333333,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.0030303030303030303,
+      "norm_mrr": 0.5,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1
+    }
+  }
+}

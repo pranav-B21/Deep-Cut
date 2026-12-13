@@ -10,8 +10,9 @@ than prompting the base model, without the model inventing answers.
 
 ## Read first
 
-- `GOAL.md` and `agents/logbook.md`: the standing goal, current ideas and latest results. See `agents/logbook_earlier.md` for earlier work.
-- `agents/NEXT_STEPS.md`: the current plan.
+- `GOAL.md` and `agents/logbook.md`: the standing goal, and the full record of work, oldest first, latest results at the end.
+- `agents/plans/README.md`: plans and results for each training type. `agents/overview.md`: project map.
+- `agents/next_steps.md`: next steps (still the Nov 30 plan; `GOAL.md` says to update it at each milestone).
 - `README.md`: overview, results table, how to reproduce.
 
 ## Game facts the code relies on

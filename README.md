@@ -22,8 +22,8 @@ guesses became invented, so the game score did not improve over simply prompting
 | LoRA on all sheet answers | 18% | 56 | 27.8 |
 | LoRA on Deep Cut + Krillion answers | 13% | 69 | 22.5 |
 
-Game-score differences are within the 95% bootstrap intervals. Details: [`agents/logbook_earlier.md`](agents/logbook_earlier.md).
-Plan: [`agents/NEXT_STEPS.md`](agents/NEXT_STEPS.md) (rejection-sampling fine-tune).
+Game-score differences are within the 95% bootstrap intervals. Details: [`agents/logbook.md`](agents/logbook.md).
+Plans and results by training type: [`agents/plans/README.md`](agents/plans/README.md).
 
 ## How it works
 
@@ -70,8 +70,8 @@ directory. The worker inherits the logbook and links to local inputs.
 Before testing, record the hypothesis, expected effect, cost and method.
 Each attempt adds evidence and a decision to the same idea note. The
 runner collects the note in `agents/ideas/<experiment-id>.md` and appends
-the handoff to `agents/logbook.md` in the original checkout. The older
-`agents/logbook_earlier.md` remains available for historical context.
+the handoff to the end of `agents/logbook.md` in the original checkout.
+The same file holds the earlier numbered entries (001-015).
 Code and new results stay uncommitted in their own worktree. Use
 `git worktree list` to locate experiments, including older attempts.
 `CONTINUE` keeps promising checkpoints in their current worktree for

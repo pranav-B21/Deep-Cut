@@ -1,0 +1,184 @@
+# Reinforcement learning (GRPO, Dr. GRPO)
+
+For each train prompt, sample a group of completions, score each against the answer sheet, and push the model
+toward the above-average ones. The reward comes from offline sheet points, with no judge model. This doc replaces
+`RL_PLAN.md` (Dec 1) and phases 0-1 of `RL_PLAN_Optimized.md` (Dec 4), which were deleted on Dec 13. Phases 2-5 of
+the optimized plan are in [tool-agent.md](tool-agent.md). The originals are in git:
+`git show c3c9092:agents/RL_PLAN.md` and `git show c3c9092:agents/RL_PLAN_Optimized.md`.
+
+## Plan
+
+### Original plan (`RL_PLAN.md`, Dec 1)
+
+Goal: get a small model to name rare answers on prompts it has never seen, using past sheets as an automatic
+reward. Train on older days, evaluate on recent ones.
+
+List reward, shared by training and eval:
+
+```text
+guesses = dedupe(parse_final_list(completion))[:K]   # K = 3..5
+reward  = sum(sheet points of guesses) / 100
+        - λ * n_invalid - μ * n_duplicates + β * (any guess is krillion)
+```
+
+- Start with β = 0 until Deep Cut hits are reliable. Strict matching during training so the policy can't game
+  fuzzy aliases.
+- Curriculum: credit Deep Cut and Rare first, then add the Krillion bonus. Optionally down-weight giant sheets.
+- Train on sheets of at most 500 answers early.
+
+| Step | What | Success criterion |
+|---|---|---|
+| 0 | RFT warm start ([rejection-sampling.md](rejection-sampling.md)) | Game pts above obscure (27), valid at least 51% |
+| 1 | List metrics in eval | Re-baseline base, obscure, SFT and RFT on one objective |
+| 2 | Answer-time loop, no training ([base-models.md](base-models.md)) | Beat obscure on list metrics |
+| 3 | List-reward GRPO, 0.5-1.5B, init from RFT | Better list max and Deep Cut rate, no spike in invention |
+| 4 | `<think>` with the same reward | Better exploration without validity collapse |
+| 5 | Search tools with a step penalty ([tool-agent.md](tool-agent.md)) | Krillion-in-list rate up |
+
+Decisions recorded: offline sheet reward over preference models; a list objective over single first-valid;
+RFT before GRPO; tools only after single-turn list GRPO works.
+
+Target format for the later steps. The policy should learn when to stop searching, with a small cost per tool
+step:
+
+```text
+<think>Obvious answers to avoid. Subcategories to try.</think>
+<search>optional query</search>
+<extract>optional facts from the result</extract>
+<answer>
+- candidate 1
+- candidate 2
+</answer>
+```
+
+| Risk | Mitigation |
+|---|---|
+| Krillion sparsity (about 1 per sheet) | Shape the reward with Deep Cut, keep β small, report Krillion hits separately |
+| Invention (the `sft_high` failure) | Invalid penalty, start from RFT, audit misses |
+| Matcher gaming | Strict or semi-strict matching in training, hand audits |
+| Sheet-size shift (train median 120, test 3,870) | Size-matched ablation. The 500-answer cap was later removed |
+| Compute | Short reasoning first, sheet subsets, MLX LoRA |
+| One-trick strategies (always one technical subtype) | Check held-out answer diversity |
+
+### Fixes after the first run (`RL_PLAN_Optimized.md` phases 0-1, Dec 4)
+
+The first GRPO run collapsed. The audit found six causes:
+
+| # | Problem | Fix |
+|---|---|---|
+| 1 | Dividing by group std inflated tiny penalty differences in all-fail groups | Dr. GRPO: advantage = reward minus group mean, no std |
+| 2 | Per-sequence length normalization favored short one-word answers | Normalize by a fixed token count |
+| 3 | One prompt per update, one step per rollout (clipping never active), no KL, no gradient clipping | 8-16 prompts per step, KL to the warm start, gradient norm clip 1.0 |
+| 4 | With a 0.2 invalid penalty, one safe common guess had higher expected reward than five risky rare ones | Convex reward: missing list slots pay the invalid penalty; score 0.7 x best slot + 0.3 x mean slot |
+| 5 | Warm start never wrote lists; strict matching penalized plural and parenthetical variants | Start from list RFT; `semi_strict` matcher |
+| 6 | The 500-answer sheet cap dropped the train sheets most like val and test (medians: train 120, val 2,443, test 3,870) | Remove the cap |
+
+Also planned: outcome-based group filtering (skip groups where nothing is valid), uniqueness-aware advantage
+reweighting (positive advantage times 1/f^α for an answer given f times in the group), and tracking PCMD (pairwise
+correct-mode diversity) to catch collapse.
+
+Convex reward for a single answer, as specified in the plan:
+
+| Outcome | Reward |
+|---|---|
+| Invalid, not found in any tool output | -0.30 |
+| Invalid, found in tool output (likely a missing alias) | -0.10 |
+| Plankton (10) or Too Clever (15) | +0.10 |
+| Schooler (30) | +0.30 |
+| Rare (60) | +0.65 |
+| Deep Cut (85) | +1.00 |
+| Krillion (100) | +1.60, enabled once the valid Deep Cut rate passes 50% |
+
+In list mode (K = 5) the reward is 0.7 x best slot + 0.3 x mean slot, missing slots pay the invalid penalty and
+duplicates cost 0.15. Runs with tools add -0.03 per tool call beyond 2 turns.
+
+Sources cited by the plan: Dr. GRPO, DAPO, phantom advantages
+([arXiv:2609.13866](https://arxiv.org/html/2609.13866)), solution mode collapse and PCMD
+([arXiv:2610.11064](https://arxiv.org/html/2610.11064v2)), uniqueness-aware RL
+([arXiv:2601.08763](https://arxiv.org/html/2601.08763v2)).
+
+### Current gate (`GOAL.md`, Dec 12)
+
+RL only after `gem_recall@32` reaches 10% on train prompts, since RL can only amplify answers the model already
+samples. Then use sheets with at least 1,000 answers, a gem bonus and a KL penalty to the warm start, and watch for
+single-answer collapse. Idea record: [ideas/reward-training.md](../ideas/reward-training.md).
+
+## Experiments
+
+### 1. Smoke test (Dec 1, Codex, entry 003)
+
+6 train and 19 val examples, 2 RFT steps, 4 optimizer updates. `rl_plan_smoke_grpo_val` on 4 val prompts: list
+max 8.75, list validity 37.5%. A pipeline check only.
+
+### 2. GRPO v1: `adapters/grpo_list` (Dec 1-3, Codex, entry 004)
+
+- 1.5B, initialized from `sft_rft_valbest` (single-answer RFT). 300 groups of 8 on train sheets capped at 500
+  answers, Krillion bonus 0. 258 updates; 42 groups had tied rewards.
+
+| Run | Split | List max | Single-guess completions | Deep Cut+ |
+|---|---|---|---|---|
+| `grpo_native_list_val` | val | +5.19 [3.08, 7.44] vs native-list RFT | 976 of 976 | 1.13% (base 2.25%) |
+| `grpo_native_list_test` | test | 14.99 (RFT 12.98, base 13.23) | 2,047 of 2,048 | 1.51% |
+
+- It collapsed to one common guess per completion (Kim Kardashian, Christmas, shovel). List validity rose from
+  33% to 59% because common answers are valid. Training reward peaked near step 150 (0.17) and fell to 0.06.
+
+### 3. Phase 0 cleanup (Dec 4, Cursor, entry 006)
+
+Tightened multi-word fuzzy matching (rejects "Bubu Chicken" for "Hulu chicken"), added the `semi_strict` matcher,
+and added PCMD, multi-answer rate and first-guess Deep Cut+ and Krillion metrics. Implemented the code fixes
+from the table above, plus outcome filtering and uniqueness reweighting, in `krillion/rl.py`, `krillion/reward.py`
+and `scripts/grpo_train.py`. Starting from a list warm start is a run choice, made in experiment 4.
+
+### 4. Dr. GRPO v1: `adapters/dr_grpo_list_v1` (Dec 4, Cursor, entry 008)
+
+- 1.5B, initialized from `sft_rft_list`. 300 prompt groups, 8 prompts per step, 37 optimizer updates, 4 groups
+  skipped by the outcome filter. `semi_strict` matching, convex reward, no sheet cap.
+- Full settings (`adapters/dr_grpo_list_v1/grpo_config.json`): group size 8, temp 1.0, 80 tokens, up to 5
+  guesses, invalid penalty 0.2, duplicate penalty 0.15, Krillion bonus 0, uniqueness alpha 0.3, KL 0.02, clip
+  0.8-1.28, gradient clip 1.0, lr 1e-5, seed 0.
+
+| Val, 61 prompts | List max | Game pts (5) | Multi-answer | Deep Cut+ | Valid unique per list | PCMD |
+|---|---|---|---|---|---|---|
+| `rft_list_format_val` (warm start) | 32.2 [28.5, 35.8] | 36.2 [29.8, 43] | | 5.1% | 1.77 | |
+| `q7b4_rft_list_it100_val` (7B, for reference) | 41.5 [36.5, 46.4] | 44.8 [37.5, 52.1] | 100% | 18.4% | 1.34 | 0.775 |
+| `dr_grpo_list_v1_val` | 41.4 [37.2, 45.6] | 31.1 [24.8, 37.7] | 100% | 9.5% | 2.48 | 0.837 |
+
+- List max rose to the 7B list RFT's level with no collapse (list sum 85.6 vs 55.5 for the warm start). Game
+  points fell below the warm start because lists carried more invalid slots (2.5 vs 1.7).
+
+## What we learned
+
+- The first collapse had visible, fixable causes. With Dr. GRPO, the convex reward and a list warm start, the
+  1.5B no longer collapsed.
+- RL amplifies what the model already samples. Gems were almost never sampled (2 in 65,399 guesses before Dec 12),
+  so RL can't find them yet. This is why `GOAL.md` gates RL on `gem_recall@32`.
+- Small train sheets mark real rare answers as invalid (train sheets in July had a median of 58 answers), which
+  punishes rarity and likely fed the v1 collapse. Use sheets with at least 1,000 answers for any "not on sheet"
+  penalty.
+
+## Not yet run
+
+- Dr. GRPO from the 7B list RFT (`q7b4_rft_list_it100`). Planned in entries 007, 008 and 010, never run.
+- Gem-bonus RL once `gem_recall@32` reaches 10% on train prompts.
+- `<think>` plus RL (step 4 above).
+
+## How to rerun
+
+From the repository root with `.venv` active. Settings come from `adapters/*/grpo_config.json`.
+
+```bash
+# Dr. GRPO v1 (list RFT warm start; the other flags are the trainer defaults)
+python -m scripts.grpo_train --rft-adapter adapters/sft_rft_list --output adapters/dr_grpo_list_v1 \
+  --steps 300 --save-every 50
+python -m scripts.evaluate --name dr_grpo_list_v1_val --style list --adapter adapters/dr_grpo_list_v1 --split val
+```
+
+Native list mode scores each completion on its own. Single-answer modes pool one list per prompt from the samples
+and also report the older first-valid game score. The trainer and `evaluate.py` both accept `--krillion-bonus` and
+`--scale-by-sheet-size`.
+
+GRPO v1 ran on the trainer as of commit `b01a741`, before the Dr. GRPO changes, so today's `--algo grpo` doesn't
+reproduce it. Its settings are in `adapters/grpo_list/grpo_config.json`: warm start `sft_rft_valbest`, 300 groups of
+8, sheet cap 500, invalid penalty 0.2, duplicate penalty 0.1, Krillion bonus 0, lr 1e-5, seed 0. To rerun it, check
+out `scripts/grpo_train.py`, `krillion/rl.py` and `krillion/reward.py` from `b01a741`.

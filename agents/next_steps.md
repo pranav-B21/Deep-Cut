@@ -1,5 +1,7 @@
 # Next steps
 
+> This is the Nov 30 plan. Its RFT step ran (see [`plans/rejection-sampling.md`](plans/rejection-sampling.md)), and its "Later" items are in [`plans/base-models.md`](plans/base-models.md). Current status of every training track: [`plans/README.md`](plans/README.md).
+
 ## Where things stand (Nov 30, 2026)
 
 LoRA fine-tuning Qwen2.5-1.5B-Instruct on Krillion answer sheets teaches it to invent answers.
@@ -29,7 +31,7 @@ Success: game points above the "be obscure" baseline (27) without the valid rate
 
 ## After RFT: list-reward GRPO
 
-Full design: [`RL_PLAN.md`](RL_PLAN.md). Offline sheet points as reward, held-out recent prompts, list submission, invalidity penalty, optional Krillion-in-list bonus, then thinking/tools once single-turn GRPO works. Do not init GRPO from raw `sft_high`.
+Full design: [`plans/rl.md`](plans/rl.md). Offline sheet points as reward, held-out recent prompts, list submission, invalidity penalty, optional Krillion-in-list bonus, then thinking/tools once single-turn GRPO works. Do not init GRPO from raw `sft_high`.
 
 ## Later
 
