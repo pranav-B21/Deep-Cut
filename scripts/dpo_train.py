@@ -176,6 +176,7 @@ def main():
     ap.add_argument("--lora-layers", type=int, default=16)
     ap.add_argument("--lora-rank", type=int, default=16)
     ap.add_argument("--lora-scale", type=float, default=20.0)
+    ap.add_argument("--lora-keys", help="Optional comma-separated module keys for LoRA")
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--grad-checkpoint", action="store_true")
     ap.add_argument("--thinking", action="store_true")
@@ -234,6 +235,8 @@ def main():
     if args.init_adapter is None:
         model.freeze()
         lora_params = {"rank": args.lora_rank, "dropout": 0.0, "scale": args.lora_scale}
+        if args.lora_keys:
+            lora_params["keys"] = [k.strip() for k in args.lora_keys.split(",") if k.strip()]
         linear_to_lora_layers(model, args.lora_layers, lora_params)
         adapter_cfg = {
             "fine_tune_type": "lora",

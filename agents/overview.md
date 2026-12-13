@@ -33,7 +33,7 @@ restated on Dec 12 as the gem-in-the-weights goal above. Work from the earlier p
 | Dec 1 | Claude Code | Review, docs, logbook | Found ~0 gem hits everywhere and a matcher false positive ("Bubu Chicken" matched "Hulu chicken"). |
 | Dec 1-3 | Codex | Rejection-sampling fine-tune (RFT: train on the model's own valid samples), list format, first GRPO | RFT kept validity (57.5% on test). List-format RFT gave the best 1.5B lists. The first GRPO collapsed to one common guess per completion. |
 | Dec 4 | Claude Code | 7B base and a 7B list RFT (`q7b4_rft_list_it100`), list parser fix | Best model so far (table below). Overfits after 100 training iterations. Evaluated on val only. |
-| Dec 4 | Cursor | Optimized RL plan (now [`plans/rl.md`](plans/rl.md) and [`plans/tool-agent.md`](plans/tool-agent.md)); stricter `semi_strict` matcher; Dr. GRPO with KL, clipping and multi-prompt batches; Wikipedia tool agent | Dr. GRPO from the 1.5B list RFT matched the 7B on list max without collapsing. The tool agent works, but tools at inference are now out of scope. |
+| Dec 4 | Cursor | Optimized RL plan (now [`plans/rl.md`](plans/rl.md) and [`plans/wiki-tool-agent.md`](plans/wiki-tool-agent.md)); stricter `semi_strict` matcher; Dr. GRPO with KL, clipping and multi-prompt batches; Wikipedia tool agent | Dr. GRPO from the 1.5B list RFT matched the 7B on list max without collapsing. The tool agent works, but tools at inference are now out of scope. |
 | Dec 7-12 | Claude Code, branch `goal-learn-game` | Knowledge base from past days plus a player that re-ranks the 7B's candidates; walk-forward replay | Beat the model's own ordering on val (+13 to +17 pts), only +3 (not significant) on test. Uses scaffolding, so it doesn't fit the current goal. |
 | Dec 12 | Claude Code | Review against the restated goal; gem probe | 2 gem guesses in 65,399 across all runs. The bottleneck is generating gems at all. Wrote the M0 to M3 plan that became `GOAL.md`. |
 | Dec 12 | Codex | Hourly autonomous runner (`scripts/iterate.py`), dev split, clean control adapter, release packaging | Runner is installed and running. Clean control on dev: base valid@1 46%, pilot 49%, Deep Cut+ 8% vs 4%, gem@1 0 for both. No improvement shown. |
@@ -55,23 +55,30 @@ produced a gem.
 
 ## 5. What is running right now
 
-- The Codex runner (launchd, hourly, 45-minute sessions) is on experiment `20261212-195931-e8b05968`, in a worktree
-  under `~/Library/Application Support/KrillionCodex/experiments/`. It is doing M0: 32 samples per prompt on the
-  84 dev prompts for the clean pilot (`k59_clean84`) plus a new `gem_rank` scorer. The smoke run found 0 gems in
-  128 samples.
-- Controls: `.venv/bin/python scripts/iterate.py status | pause | resume | uninstall`.
-- Only one GPU job can run at a time. Pause the runner before launching your own MLX jobs, since concurrent
-  jobs have caused Metal out-of-memory errors.
+As of Dec 13, 15:00:
+- Codex runner: installed and **paused** since 12:19 Dec 13. When resumed, its next task is the `GOAL.md` item 2
+  feasibility gate (bigger base models' gem recall and rank on dev). Controls:
+  `.venv/bin/python scripts/iterate.py status | pause | resume | uninstall`.
+- `sft-high-scale` (1.5B vs 7B after `sft_high`): 1.5B trained, 1 of 6 evals done; the rest is scheduled to start at
+  23:00 Dec 13 (`.worktrees/sft-high-scale/scripts/schedule_overnight.sh`, log
+  `.worktrees/sft-high-scale/results/sft_high_scale_pipeline.log`). Keep the runner paused overnight.
+  Cancel with `pkill -f schedule_overnight.sh; pkill -f run_sft_high_scale.sh`.
+- `grpo-7b`: on hold, not run.
+- Only one GPU job at a time. Check `pgrep -fl "mlx_lm|evaluate.py|dev_control|gem_rank|dpo_train|grpo_train"`
+  before launching; concurrent jobs have caused Metal out-of-memory errors and slow each other down.
 
 ## 6. Branches and worktrees
 
 | branch | where | what |
 |---|---|---|
 | `main` | | Initial SFT experiment plus the merged RL pipeline (PR #1) |
-| `rl-plan-optimized` | main checkout | Current base. Has a large uncommitted change set (GOAL.md, agents/, M0 scripts) |
-| `codex/gem-goal` | `.worktrees/gem-goal` | Codex's M0 work: dev split, clean pilot adapter, ledger, release preview |
-| `codex/krillion-20261212-195931-e8b05968` | KrillionCodex experiments dir | Runner's current experiment |
-| `goal-learn-game` | `.claude/worktrees/goal-learn-game` | Knowledge-base player. Out of scope under the current goal |
+| `rl-plan-optimized` | | Consolidated base (`c3c9092`, Dec 13): M0 tools, DPO tools, agent docs |
+| `planning` | main checkout | Docs and plans on top of `c3c9092` (`417e532`) |
+| `sft-high-scale` | `.worktrees/sft-high-scale` | 1.5B vs 7B invention after `sft_high` (uncommitted: configs, scripts, idea note) |
+| `grpo-7b` | `.worktrees/grpo-7b` | 7B Dr. GRPO, on hold (uncommitted: idea note, run script) |
+| `codex/wiki-training` | `.worktrees/wiki-training` | Another session's Wikipedia training-data work |
+| `codex/gem-goal`, `codex/krillion-20261212-195931-e8b05968` | removed Dec 13 | M0 work; no commits of their own, artifacts copied into `c3c9092` |
+| `goal-learn-game` | removed Dec 13 (branch kept) | Knowledge-base player. Out of scope under the current goal |
 | `finetune-rarity-experiment`, `rl-pipeline` | | Older branches |
 
 ## 7. What code to read, in order

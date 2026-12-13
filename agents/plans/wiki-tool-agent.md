@@ -1,4 +1,4 @@
-# Tool and retrieval agent (Wikipedia)
+# Wikipedia tool agent
 
 A model that searches a local Wikipedia tool during play, checks candidates, then answers. Out of scope under
 `GOAL.md`, which allows nothing but the model at inference. `GOAL.md` does allow `WikiToolBox` at training time
@@ -90,7 +90,11 @@ Built `krillion/tools.py` (`WikiToolBox`, SQLite cache, Wikipedia API, `wordfreq
   prompts and left with no guesses.
 - Fixes after these runs (entry 010): automatic title resolution in `wiki_list` (9 of 16 calls had guessed
   nonexistent list titles), stripping stray `</think>` text, and a final answer-only turn at the turn limit.
-  Nothing was re-run after these fixes.
+  The original 16-prompt evaluation was never repeated with these fixes.
+
+The [goal-conditioned exploration study](goal-conditioned-rl.md#goal-conditioned-wikipedia-exploration)
+used a separate 84-prompt development set and scored the first answer. Its results and the proposed
+hindsight replay experiment are in the [goal-conditioned RL plan](goal-conditioned-rl.md).
 
 ## What we learned
 

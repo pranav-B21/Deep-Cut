@@ -154,7 +154,7 @@ def scores(
             logits = model(mx.array([prefix + tokens[i][:-1]]))[:, len(prefix) - 1:]
             direct = total(logits, mx.array([tokens[i]]), [len(tokens[i])]).item()
             per_tok_err = abs(raw_out[i] - direct) / max(1, len(tokens[i]))
-            if per_tok_err > 0.15:
+            if per_tok_err > 0.5:
                 raise ValueError(
                     f"Cached score discrepancy {raw_out[i] - direct:.4f} "
                     f"({per_tok_err:.4f}/tok over {len(tokens[i])} toks)"

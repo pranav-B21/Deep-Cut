@@ -243,7 +243,7 @@ docs (`CLAUDE.md`, `README.md`, this logbook).
 **Done**
 - Audited `krillion/rl.py`, `krillion/reward.py`, `krillion/match.py`, `scripts/grpo_train.py`, `scripts/prepare_rft.py`, `scripts/prepare_list_rft.py`, `adapters/grpo_list/training.jsonl`, and dataset sheet statistics across splits.
 - Conducted web research on Krillion scoring mechanics, GRPO failure modes (Dr. GRPO, DAPO, phantom advantages, mode collapse / PCMD, uniqueness-aware RL), search/retrieval RL (Search-R1, R1-Searcher, ZeroSearch), and agentic RL harnesses (`verifiers` + `renderers`, Tinker, VerlTool, SkyRL-Agent, OpenPipe ART).
-- Created branch `rl-plan-optimized` and wrote `RL_PLAN_Optimized.md` (now [plans/rl.md](plans/rl.md) and [plans/tool-agent.md](plans/tool-agent.md)).
+- Created branch `rl-plan-optimized` and wrote `RL_PLAN_Optimized.md` (now [plans/rl.md](plans/rl.md) and [plans/wiki-tool-agent.md](plans/wiki-tool-agent.md)).
 
 **Key findings**
 - **Premise correction:** Krillion tiers are editorially/publisher-assigned, not live player percentages; `One in a Krillion` (100 pts) is a designated satisfying/quirky gem rather than a random 1-player needle, making it learnable via retrieval + editorial-taste reranking.
@@ -750,3 +750,55 @@ Decision: build
 Next: Retain `results/k69_live4.summary.json` and `results/k69_live4.live/M0.restart.db`. Verify invention-label recovery against the actual 40-miss export before scaling.
 
 Test eligibility remains deferred until after December 19 at 17:40:22 Pacific. M0 remains incomplete. No promotion or M3 release occurred.
+
+## 2026-12-13 · Claude Code · Plans for three untried directions; plans index by status
+
+Docs only, no runs.
+
+- Wrote three plans for what has never been tried: [plans/bigger-models.md](plans/bigger-models.md) (RFT on Qwen3-14B
+  or Qwen3-30B-A3B once the feasibility gate passes), [plans/steering-vector.md](plans/steering-vector.md) (probe,
+  then activation steering toward gems; idea note [ideas/steering-vector.md](ideas/steering-vector.md)) and
+  [plans/reasoning-traces.md](plans/reasoning-traces.md) (`GOAL.md` item 5, extending
+  [ideas/reasoning.md](ideas/reasoning.md)). Each has a hypothesis, expected effect, cost, method and decision rules
+  set before running.
+- Regrouped [plans/README.md](plans/README.md) by status: in progress, pending, paused or stopped, done exploring,
+  not started, plus loose ends from the logbook.
+- Found while checking: the Qwen3-30B-A3B download was still incomplete at 13:15 (17.2 GB total). No full-size 7B
+  RFT trained only on dev-train prompts exists, and every pending track needs one as a control.
+
+## 2026-12-13 · Claude Code (`krillion experiments` session) · Size comparison started, 7B Dr. GRPO on hold, feasibility gate
+
+**1.5B vs 7B after `sft_high`** · [ideas/sft-high-scale.md](ideas/sft-high-scale.md) · branch `sft-high-scale`
+
+Repeats run 001's high-tier SFT on a fresh 1.5B and on the 7B-4bit, both trained on the 657 dev-train prompts
+(`data/sft/sft_high_dev657`), and compares invention on the 84 dev prompts. Hypothesis, prediction and decision rule
+were recorded before running.
+- `adapters/q15_sft_high_dev657` trained (12:53-13:55): train loss 2.59 → 1.89, dev loss 2.78 at step 200 and 2.86
+  at step 1,000.
+- `scale_q15_base_dev`: valid 44.9% [38.0, 52.1], 21.7 pts per valid guess, Deep Cut+ 4.0% of valid, game pts
+  21.3 [16.4, 26.6]. Close to run 001's `base_plain` on test (51%, 24, 4%, 22.3).
+- Failures: the first launch (12:38) lost its worktree to the repo cleanup after ~2 min. Later the pipeline exited
+  silently twice because `gpu_guard.sh` returned a failing status when the GPU was free on the first check; fixed.
+  Training also slowed ~45% while another session's Qwen3-14B eval shared the GPU.
+- Paused by the human at 14:57. The remaining 5 evals and the 7B training (~4.5 h) are scheduled for 23:00.
+
+**Next** Label 6 × 30 audits after the overnight run and apply the decision rule.
+
+**7B Dr. GRPO** · [ideas/grpo-7b.md](ideas/grpo-7b.md) · branch `grpo-7b`
+
+Set up with the 1.5B run's exact trainer settings from `q7b4_rft_list_it100`, then put on hold by the human before
+it started: it is deferred to the runner under `GOAL.md`'s RL gate (gem_recall@32 ≥ 10% on train). Not run.
+
+**`GOAL.md` change (human decision)** Agenda item 2 became a feasibility gate: measure bigger cached base models'
+gem recall and rank on dev against the 7B (`q7b_base_gem_dev84`: gem_recall@32 1.2%; gem-rank recall@10 3.6%).
+Pass at gem_recall@32 ≥ 5% or gem-rank recall@10 ≥ 15% with the paired CI excluding 0. Items 3-6 wait for it, and
+the runner stops and reports the table either way. Also added: no more runner infrastructure work.
+`scripts/iteration_goal.md` was updated to match and copied into the runner's state folder.
+
+**What the Dec 13 consolidation lost** The runner's two branches had no commits of their own, so only copied files
+survived. Kept: every ledger run's summary, the core M0 and DPO tools, `adapters/m0_clean_pilot_01`, the runner's
+idea note. Lost: per-sample outputs (`.jsonl`) for all 13 ledger runs; the 40-miss invention exports
+`k62_hist84.invention.jsonl` and `k63_hist61.invention.jsonl` (needed for the M0 invention guardrail; regenerate
+with the test baseline); and runner scripts not carried over (`m0_sample.py`, which produced `k63_hist61`,
+`dev_invention.py`, `historical_overlap.py`, and the k65-k69 restart/transaction rehearsal tools). The runner's own
+"Next" line still points at `k69_live4` files that no longer exist. No backup exists.

@@ -62,8 +62,13 @@ Set up Dec 13 by the `krillion-experiments` Claude session. Run 001 only tested 
 - Caveats: the 7B is 4-bit and the 1.5B is bf16, so size and quantization are confounded. Dev sheets are small
   (median 925 answers), so many real answers miss the sheet. In the Codex audit of 40 dev misses from the 7B
   RFT adapter, 21 were real answers missing from the sheet.
-- Status: the experiment's worktree was removed during the Dec 13 consolidation before training saved a
-  checkpoint. `data/sft/sft_high_dev657` survives. `adapters/q15_sft_high_dev657` holds only a config. The idea
-  note, configs and run script need to be recreated on `rl-plan-optimized`.
-- Suggested eval: `scripts/dev_control.py --split dev --style plain --samples 16 --temp 1.0`. It saves 40 seeded
-  misses for the invention audit and gives paired deltas with `--against`.
+- Status (Dec 13, 15:00): recreated on branch `sft-high-scale` (worktree `.worktrees/sft-high-scale`, idea note
+  [ideas/sft-high-scale.md](../ideas/sft-high-scale.md)). The 1.5B fine-tune is trained
+  (`adapters/q15_sft_high_dev657`, plus `_it200`): train loss 2.59 → 1.89, dev loss 2.78 at step 200 and 2.86 at
+  1,000. One of six evals is done. `scale_q15_base_dev`: valid 44.9% [38.0, 52.1], 21.7 pts per valid guess,
+  Deep Cut+ 4.0% of valid, game pts 21.3 [16.4, 26.6], close to run 001's `base_plain` on test. The rest runs
+  overnight from 23:00 (`scripts/schedule_overnight.sh`): the 1.5B fine-tune evals, the 7B base eval, 7B training
+  (~4.5 h) and the 7B evals. Results by about 6 am Dec 14, then 6 × 30 hand-labeled misses.
+- Eval harness: `scripts/evaluate.py --split dev --style plain --samples 16 --temp 1.0 --match-mode semi_strict`
+  (`--split dev` added on the branch), the same harness as run 001, so the cells compare with it directly.
+  `scripts/audit_sample.py` saves 30 seeded misses per run for the invention audit.

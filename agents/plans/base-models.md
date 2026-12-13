@@ -88,10 +88,11 @@ on 1 prompt.
 ## Not yet run
 
 - Larger models (Qwen2.5-14B or 32B at 4-bit, Qwen3) within the 20 s budget. Measure `gem_rank` and
-  `gem_recall@32` first ([ideas/checkpoint-comparison.md](../ideas/checkpoint-comparison.md)).
+  `gem_recall@32` first ([ideas/checkpoint-comparison.md](../ideas/checkpoint-comparison.md)). Fine-tuning one
+  after the gate passes: [bigger-models.md](bigger-models.md).
 - A few-shot terse prompt as a fairer baseline, since 30% of base misses were real answers wrapped in sentences
   (Nov 30 plan, `next_steps.md` "Later").
 - A steering vector toward rare answers: mean activation difference between rare and common answers to the same
-  prompts, scored with the same harness (`next_steps.md` "Later").
+  prompts, scored with the same harness (`next_steps.md` "Later"). Plan: [steering-vector.md](steering-vector.md).
 - A hot/cold typing assistant from base-model log P(answer | prompt), which had Spearman 0.82 with tier in an
   early probe (`next_steps.md` "Later").

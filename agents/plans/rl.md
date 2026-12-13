@@ -3,7 +3,7 @@
 For each train prompt, sample a group of completions, score each against the answer sheet, and push the model
 toward the above-average ones. The reward comes from offline sheet points, with no judge model. This doc replaces
 `RL_PLAN.md` (Dec 1) and phases 0-1 of `RL_PLAN_Optimized.md` (Dec 4), which were deleted on Dec 13. Phases 2-5 of
-the optimized plan are in [tool-agent.md](tool-agent.md). The originals are in git:
+the optimized plan are in [wiki-tool-agent.md](wiki-tool-agent.md). The originals are in git:
 `git show c3c9092:agents/RL_PLAN.md` and `git show c3c9092:agents/RL_PLAN_Optimized.md`.
 
 ## Plan
@@ -33,7 +33,7 @@ reward  = sum(sheet points of guesses) / 100
 | 2 | Answer-time loop, no training ([base-models.md](base-models.md)) | Beat obscure on list metrics |
 | 3 | List-reward GRPO, 0.5-1.5B, init from RFT | Better list max and Deep Cut rate, no spike in invention |
 | 4 | `<think>` with the same reward | Better exploration without validity collapse |
-| 5 | Search tools with a step penalty ([tool-agent.md](tool-agent.md)) | Krillion-in-list rate up |
+| 5 | Search tools with a step penalty ([wiki-tool-agent.md](wiki-tool-agent.md)) | Krillion-in-list rate up |
 
 Decisions recorded: offline sheet reward over preference models; a list objective over single first-valid;
 RFT before GRPO; tools only after single-turn list GRPO works.
@@ -157,9 +157,32 @@ and `scripts/grpo_train.py`. Starting from a list warm start is a run choice, ma
   punishes rarity and likely fed the v1 collapse. Use sheets with at least 1,000 answers for any "not on sheet"
   penalty.
 
+## Before RL restarts: the gem signal
+
+Checked against the code on Dec 13. `GOAL.md` item 6 sets the gate (gem_recall@32 ≥ 10% on train prompts), and
+this doc and [ideas/reward-training.md](../ideas/reward-training.md) repeat it. The rest of this section isn't
+written down anywhere else.
+
+Nobody is working toward the gate. The Codex runner has been paused since 12:19 Dec 13. When unpaused, its brief
+(`scripts/iteration_goal.md`) has it run the feasibility gate (item 2) and then stop for the human. RL comes after
+items 3-5 (DPO, gem-weighted RFT, reasoning traces), which are the steps meant to raise gem recall.
+
+| Gap | Detail | Needed before RL |
+|---|---|---|
+| The gate can't be measured | `dev_control.py` and `gem_rank.py` accept only `--split dev` or `val`. Nothing samples train prompts | A train-prompt option, and a definition of which prompts (the 62 dev-train sheets with ≥ 1,000 answers are the natural set) and which model (the RL warm start) |
+| The 10% bar isn't derived | A prompt that just clears gem_recall@32 has a gem rate near 1 in 32 per sample. With groups of 8, that prompt puts a gem in a group 22% of the time. At exactly 10% recall, about 7 of 300 groups would contain a gem; groups of 32 raise that to about 19. Today's 7B (3 gems, all on 1 of 84 dev prompts) would give about 2 | Size the groups for the gem rate, or accept that RL at the gate mostly trains Deep Cuts |
+| A gem pays little more than a Deep Cut | Convex reward: Deep Cut 1.00, gem 1.60. The plan above says 1.60 switches on once the Deep Cut rate passes 50%; the code applies it always. `--krillion-bonus`, added on top, was 0 in every run | Choose the bonus on dev (`GOAL.md`: "a controlled gem bonus") |
+| The reward scores lists; the goal scores the first answer | 0.7 x best slot + 0.3 x mean slot, so a gem in slot 5 pays the same as in slot 1. Dr. GRPO v1 raised list max and lost first-answer game points | Reward the first answer, or weight slot 1 |
+| Exact sheet match is the only gem indicator | One gem in a sheet of hundreds to thousands of answers, so the signal is binary and rare. No denser gem-likeness score exists | Optional: a training-time score applied only to on-sheet answers, such as the Stage 0 probe in [steering-vector.md](steering-vector.md) or a DPO adapter's implicit reward. Scoring only valid answers keeps it from paying for invention |
+| The trainer's prompt set | `grpo_train.py` uses all 755 train prompts, including the 84 dev prompts, so an RL adapter would be contaminated on dev. It has a maximum sheet size (`--sheet-cap`) but no minimum | Train on dev-train only while iterating. Add a 1,000-answer minimum for the "not on sheet" penalty (`GOAL.md` data rule). That leaves 62 dev-train prompts with 98 gems, so 300 groups revisit each prompt about 5 times |
+
 ## Not yet run
 
-- Dr. GRPO from the 7B list RFT (`q7b4_rft_list_it100`). Planned in entries 007, 008 and 010, never run.
+- [Goal-conditioned RL with hindsight experience replay](goal-conditioned-rl.md) will test answer
+  selection with a separate off-policy learner. The prior Wikipedia experiment used frozen weights.
+- Dr. GRPO from the 7B list RFT (`q7b4_rft_list_it100`). Planned in entries 007, 008 and 010, never run. Set up
+  Dec 13 on branch `grpo-7b` ([ideas/grpo-7b.md](../ideas/grpo-7b.md), `scripts/run_grpo_7b.sh`, the 1.5B run's
+  exact settings) and put on hold by the human before it started: deferred to the runner under `GOAL.md`'s RL gate.
 - Gem-bonus RL once `gem_recall@32` reaches 10% on train prompts.
 - `<think>` plus RL (step 4 above).
 

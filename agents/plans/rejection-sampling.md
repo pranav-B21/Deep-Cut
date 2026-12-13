@@ -106,7 +106,8 @@ crossing zero. No improvement; kept as a clean control.
   kept samples toward gems and Deep Cuts, and train the first answer to be the pick.
 - Short reasoning traces (`GOAL.md` agenda 5, [ideas/reasoning.md](../ideas/reasoning.md)): a brief `<think>`
   that rules out common answers, brainstorms real quirky candidates and picks one. Train by rejection sampling on
-  train prompts whose final answer was a Deep Cut or gem. Must stay under 20 s per prompt.
+  train prompts whose final answer was a Deep Cut or gem. Must stay under 20 s per prompt. Plan:
+  [reasoning-traces.md](reasoning-traces.md).
 - Expert iteration: sample, keep verified high-tier answers, retrain, and repeat only while dev improves
   (`agents/research.md`, after Anthony et al.).
 - Before a val promotion, retrain the winning recipe on all of train (`GOAL.md`).
