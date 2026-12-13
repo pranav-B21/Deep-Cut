@@ -65,3 +65,18 @@ def test_save_writes_playbook(sheets, tmp_path):
     out = kb.save(tmp_path)
     assert (out / "playbook.md").read_text().startswith("# Krillion playbook")
     assert (out / "calibration.json").exists() and (out / "categories.json").exists()
+
+
+def test_popularity_rows_feed_memory_but_not_calibration(sheets):
+    pop = Sheet("2026-01-05#1", "2026-01-05", 1, "Name a big cat", "Animals",
+                {"Lion": ("plankton", 10), "Margay": ("krillion", 100)},
+                source="popularity", counts={"Lion": 90, "Margay": 10})
+    sheets = {**sheets, pop.key: pop}
+    kb = KnowledgeBase(sheets, "2026-01-06", calib_days=1)
+    calibrated = sum(sum(c.values()) for c in kb.calib.values())
+    assert calibrated == 2  # only the last official day (2026-01-04), not the popularity day
+    assert kb.sheet_ranks[pop.key]["margay"] == 4  # derived "krillion" capped at deepcut
+    assert kb.share["lion"]["Animals"] == [0.9]
+    assert "given by 90.00% of players" in kb.predict("Lion", "Name a big cat", "Animals").reason
+    with pytest.raises(ValueError):
+        KnowledgeBase({pop.key: pop}, "2026-01-06")

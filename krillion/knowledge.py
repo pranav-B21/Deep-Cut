@@ -63,7 +63,8 @@ class Prediction:
 
 class KnowledgeBase:
     def __init__(self, sheets: dict[str, Sheet], as_of: str, *, calib_days: int = 30,
-                 history_days: int | None = None, related_k: int = 3, related_min_sim: float = 0.35):
+                 history_days: int | None = None, related_k: int = 3, related_min_sim: float = 0.35,
+                 answer_min_share: float = 0.2):
         past = sheets_before(sheets, as_of)
         if history_days is not None:
             keep = set(days(past)[-history_days:])
@@ -73,7 +74,13 @@ class KnowledgeBase:
         assert all(s.date < as_of for s in past.values())
         self.as_of = as_of
         self.related_k, self.related_min_sim = related_k, related_min_sim
-        self.points = self._learn_points(past)
+        self.answer_min_share = answer_min_share  # > 1 disables answer-overlap retrieval
+        official = {k: v for k, v in past.items() if v.source == "official"}
+        if not official:
+            raise ValueError(f"no official sheets before {as_of}")
+        self.points = self._learn_points(official)
+        # share[norm][category] = list of submission shares on popularity sheets (Dec 2026 on)
+        self.share: dict[str, dict[str | None, list[float]]] = defaultdict(dict)
         # memory[norm][category] = [count, sum of ranks]
         self.memory: dict[str, dict[str | None, list[float]]] = defaultdict(dict)
         self.sheet_ranks: dict[str, dict[str, int]] = {}
@@ -84,7 +91,8 @@ class KnowledgeBase:
         self.calib: dict[tuple[str, str | None], Counter] = defaultdict(Counter)
 
         ordered = days(past)
-        calib_from = set(ordered[-calib_days:]) if calib_days else set()
+        # Calibrate only against the game's own tiers (official days), never derived ones.
+        calib_from = set(days(official)[-calib_days:]) if calib_days else set()
         by_day = defaultdict(list)
         for s in past.values():
             by_day[s.date].append(s)
@@ -112,11 +120,18 @@ class KnowledgeBase:
 
     def _add(self, s: Sheet):
         ranks = {}
+        total = sum(s.counts.values())
         for ans, (tier, _) in s.answers.items():
             n = normalize(ans)
             if not n:
                 continue
             r = RANK[tier]
+            if s.source == "popularity":
+                # Derived tiers call ~95% of submissions "krillion"; cap at deepcut so popularity
+                # rows share the official buckets (common / schooler / rare / deep).
+                r = min(r, RANK["deepcut"])
+                if total and ans in s.counts:
+                    self.share[n].setdefault(s.category, []).append(s.counts[ans] / total)
             if n in ranks:
                 r = max(r, ranks[n])
             ranks[n] = r
@@ -150,6 +165,29 @@ class KnowledgeBase:
                 sim += 0.05
             if sim >= self.related_min_sim:
                 scored.append((key, round(sim, 3)))
+        scored.sort(key=lambda x: -x[1])
+        return scored[: k or self.related_k]
+
+    def related_by_answers(self, norms: list[str], k: int | None = None, min_hits: int = 3,
+                           min_share: float | None = None) -> list[tuple[str, float]]:
+        """Past prompts whose sheets contain many of these (normalized) candidate answers.
+
+        Works when wording differs ("toy brand" vs "boy band" read alike; "Name a big cat" and
+        "Name an animal in the Panthera genus" don't), using the player's own candidates.
+        """
+        if "_by_answer" not in self.__dict__:
+            index = defaultdict(list)
+            for key, ranks in self.sheet_ranks.items():
+                for n in ranks:
+                    index[n].append(key)
+            self._by_answer = index
+        min_share = self.answer_min_share if min_share is None else min_share
+        norms = list(dict.fromkeys(n for n in norms if n))
+        if not norms or min_share > 1:
+            return []
+        hits = Counter(key for n in norms for key in self._by_answer.get(n, ()))
+        scored = [(key, round(h / len(norms), 3)) for key, h in hits.items()
+                  if h >= min_hits and h / len(norms) >= min_share]
         scored.sort(key=lambda x: -x[1])
         return scored[: k or self.related_k]
 
@@ -194,6 +232,9 @@ class KnowledgeBase:
             reason = f"seen on {n} past sheet(s) {where}, usually {bucket(old)}"
         else:
             reason = "never seen before"
+        shares = [x for v in self.share.get(norm, {}).values() for x in v]
+        if shares:
+            reason += f"; given by {max(shares):.2%} of players on {len(shares)} recent prompt(s)"
         return Prediction(level, probs, round(value, 2), reason)
 
     def distribution(self, level: str, b: str | None) -> tuple[dict[str, float], float]:

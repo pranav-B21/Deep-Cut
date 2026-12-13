@@ -1,0 +1,252 @@
+{
+ "name": "smoke_replay",
+ "start": "2026-11-01",
+ "end": "2026-11-01",
+ "warmup_days": [
+  "2026-10-31"
+ ],
+ "candidates": "q7b4_rft_list_it100_s4_t1.0_seed0",
+ "match_mode": "semi_strict",
+ "infer_category": false,
+ "prompts": 7,
+ "days": 1,
+ "official": {
+  "prompts": 7,
+  "mean_candidates": 10.7,
+  "pool_has_valid": 0.857,
+  "model@1": {
+   "points_per_prompt": [
+    37.8571,
+    12.1429,
+    72.8571
+   ],
+   "day_score_per_7": 265.0,
+   "accepted": 0.571,
+   "accepted_first_try": 0.571,
+   "deepcut_or_better": 0.429,
+   "krillion": 0
+  },
+  "model@3": {
+   "points_per_prompt": [
+    37.8571,
+    12.1429,
+    72.8571
+   ],
+   "day_score_per_7": 265.0,
+   "accepted": 0.571,
+   "accepted_first_try": 0.571,
+   "deepcut_or_better": 0.429,
+   "krillion": 0
+  },
+  "model@5": {
+   "points_per_prompt": [
+    50.7143,
+    27.1429,
+    74.2857
+   ],
+   "day_score_per_7": 355.0,
+   "accepted": 0.857,
+   "accepted_first_try": 0.571,
+   "deepcut_or_better": 0.429,
+   "krillion": 0
+  },
+  "consensus@1": {
+   "points_per_prompt": [
+    23.5714,
+    2.8571,
+    47.8571
+   ],
+   "day_score_per_7": 165.0,
+   "accepted": 0.571,
+   "accepted_first_try": 0.571,
+   "deepcut_or_better": 0.143,
+   "krillion": 0
+  },
+  "consensus@3": {
+   "points_per_prompt": [
+    23.5714,
+    2.8571,
+    47.8571
+   ],
+   "day_score_per_7": 165.0,
+   "accepted": 0.571,
+   "accepted_first_try": 0.571,
+   "deepcut_or_better": 0.143,
+   "krillion": 0
+  },
+  "consensus@5": {
+   "points_per_prompt": [
+    36.4286,
+    15.7143,
+    59.2857
+   ],
+   "day_score_per_7": 255.0,
+   "accepted": 0.857,
+   "accepted_first_try": 0.571,
+   "deepcut_or_better": 0.143,
+   "krillion": 0
+  },
+  "kb_frozen@1": {
+   "points_per_prompt": [
+    11.4286,
+    1.4286,
+    28.5714
+   ],
+   "day_score_per_7": 80.0,
+   "accepted": 0.429,
+   "accepted_first_try": 0.429,
+   "deepcut_or_better": 0.0,
+   "krillion": 0
+  },
+  "kb_frozen@3": {
+   "points_per_prompt": [
+    28.5714,
+    10.0,
+    45.8571
+   ],
+   "day_score_per_7": 200.0,
+   "accepted": 0.714,
+   "accepted_first_try": 0.286,
+   "deepcut_or_better": 0.0,
+   "krillion": 0
+  },
+  "kb_frozen@5": {
+   "points_per_prompt": [
+    28.5714,
+    10.0,
+    45.8571
+   ],
+   "day_score_per_7": 200.0,
+   "accepted": 0.714,
+   "accepted_first_try": 0.0,
+   "deepcut_or_better": 0.0,
+   "krillion": 0
+  },
+  "kb@1": {
+   "points_per_prompt": [
+    11.4286,
+    1.4286,
+    28.5714
+   ],
+   "day_score_per_7": 80.0,
+   "accepted": 0.429,
+   "accepted_first_try": 0.429,
+   "deepcut_or_better": 0.0,
+   "krillion": 0
+  },
+  "kb@3": {
+   "points_per_prompt": [
+    28.5714,
+    10.0,
+    45.8571
+   ],
+   "day_score_per_7": 200.0,
+   "accepted": 0.714,
+   "accepted_first_try": 0.286,
+   "deepcut_or_better": 0.0,
+   "krillion": 0
+  },
+  "kb@5": {
+   "points_per_prompt": [
+    28.5714,
+    10.0,
+    45.8571
+   ],
+   "day_score_per_7": 200.0,
+   "accepted": 0.714,
+   "accepted_first_try": 0.0,
+   "deepcut_or_better": 0.0,
+   "krillion": 0
+  },
+  "oracle@1": {
+   "points_per_prompt": [
+    58.5714,
+    32.1071,
+    81.4286
+   ],
+   "day_score_per_7": 410.0,
+   "accepted": 0.857,
+   "accepted_first_try": 0.857,
+   "deepcut_or_better": 0.571,
+   "krillion": 0
+  },
+  "oracle@3": {
+   "points_per_prompt": [
+    58.5714,
+    32.1071,
+    81.4286
+   ],
+   "day_score_per_7": 410.0,
+   "accepted": 0.857,
+   "accepted_first_try": 0.857,
+   "deepcut_or_better": 0.571,
+   "krillion": 0
+  },
+  "oracle@5": {
+   "points_per_prompt": [
+    58.5714,
+    32.1071,
+    81.4286
+   ],
+   "day_score_per_7": 410.0,
+   "accepted": 0.857,
+   "accepted_first_try": 0.857,
+   "deepcut_or_better": 0.571,
+   "krillion": 0
+  },
+  "paired": {
+   "kb-model@1": [
+    -26.4286,
+    -55.0,
+    -3.5714
+   ],
+   "kb-model@3": [
+    -9.2857,
+    -49.2857,
+    30.7143
+   ],
+   "kb-model@5": [
+    -22.1429,
+    -53.5714,
+    5.0
+   ],
+   "kb-consensus@1": [
+    -12.1429,
+    -36.4286,
+    0.0
+   ],
+   "kb-consensus@3": [
+    5.0,
+    -27.8571,
+    34.2857
+   ],
+   "kb-consensus@5": [
+    -7.8571,
+    -36.4286,
+    12.8571
+   ],
+   "kb-kb_frozen@1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kb-kb_frozen@3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kb-kb_frozen@5": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "per_day": {
+   "2026-11-01": {
+    "model": 355,
+    "kb_frozen": 200,
+    "kb": 200
+   }
+  }
+ }
+}
