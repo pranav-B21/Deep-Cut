@@ -10,8 +10,8 @@ than prompting the base model, without the model inventing answers.
 
 ## Read first
 
-- `GOAL.md` and `agents/logbook.md`: the standing goal, current ideas and latest results. See `LOGBOOK.md` for earlier work.
-- `NEXT_STEPS.md`: the current plan.
+- `GOAL.md` and `agents/logbook.md`: the standing goal, current ideas and latest results. See `agents/logbook_earlier.md` for earlier work.
+- `agents/NEXT_STEPS.md`: the current plan.
 - `README.md`: overview, results table, how to reproduce.
 
 ## Game facts the code relies on

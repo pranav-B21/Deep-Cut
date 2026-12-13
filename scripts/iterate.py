@@ -22,6 +22,10 @@ BRANCH = "rl-plan-optimized"
 INTERVAL = 3600
 LIMIT = 45 * 60
 POLL = 30
+RESEARCH_TOOLS = (
+    "prepare_dev.py", "audit_training.py", "dev_control.py", "gem_rank.py",
+    "prepare_dpo.py", "dpo_train.py", "model_release.py", "play.py",
+)
 
 
 def output(*args, cwd=None):
@@ -57,12 +61,21 @@ def experiment(root):
         tree = trees / name
         output("/usr/bin/git", "worktree", "add", "-b", f"codex/krillion-{name}",
                str(tree), f"refs/heads/{BRANCH}", cwd=root)
+        # A new idea starts at the committed tip. Carry the installed utilities
+        # even if the user hasn't committed the runner yet.
+        for filename in RESEARCH_TOOLS:
+            source, target = STATE / filename, tree / "scripts" / filename
+            if source.is_file() and not target.exists() and not target.is_symlink():
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(source, target)
         # Entry 013 may still be uncommitted in the original checkout.
         previous = STATE / "previous"
         source = trees / previous.read_text().strip() if previous.exists() else root
-        log = source / "LOGBOOK.md"
-        if log.is_file() and not log.is_symlink() and not (tree / "LOGBOOK.md").is_symlink():
-            shutil.copyfile(log, tree / "LOGBOOK.md")
+        log = source / "agents/logbook_earlier.md"
+        target = tree / "agents/logbook_earlier.md"
+        if log.is_file() and not log.is_symlink() and not target.is_symlink():
+            target.parent.mkdir(exist_ok=True)
+            shutil.copyfile(log, target)
         # Inputs stay outside the writable workspace. Outputs belong to this tree.
         for relative in (".venv", "data/raw"):
             if (root / relative).is_dir():
@@ -110,8 +123,9 @@ def environment():
 
 
 def command(codex, report):
-    return [str(codex), "-a", "never", "exec", "--ignore-user-config",
-            "--color", "never", "-s", "workspace-write",
+    return [str(codex), "--search", "exec", "--approve-for-me", "--ignore-user-config",
+            "--color", "never",
+            "-c", "agents.max_concurrent_threads_per_session=2",
             "-c", 'shell_environment_policy.set={ GIT_ALLOW_PROTOCOL = "", PYTHONPATH = "." }',
             "-c", 'forced_login_method="chatgpt"', "-o", str(report), "-"]
 
@@ -154,6 +168,22 @@ def collect_note(root, tree, relative, original, event):
             if not any(line.startswith(prefix) and line.removeprefix(prefix).strip()
                        for line in text.splitlines()):
                 raise RuntimeError(f"Append **{label}** with details to agents/{relative} before advancing.")
+        actions = {"CONTINUE": {"build", "refine", "replicate", "promote", "package"},
+                   "PROGRESS": {"pivot"}, "DONE": {"release"}}
+        decisions = [line.removeprefix("**Decision**").strip() for line in addition.splitlines()
+                     if line.startswith("**Decision**")]
+        if not decisions or decisions[-1] not in actions[event]:
+            raise RuntimeError(f"Record a **Decision** consistent with {event}. Keep promising work in place.")
+
+
+def verify_release(tree):
+    # Verify with the installed copy, independently of the worker's handoff.
+    checker = Path(__file__).with_name("model_release.py")
+    check = subprocess.run([sys.executable, "-I", checker, "verify"], cwd=tree,
+                           capture_output=True, text=True, timeout=60)
+    if check.returncode:
+        raise RuntimeError(f"Release not verified. {check.stderr.strip()[-400:]}")
+    return check.stdout.strip()
 
 
 def document_run(root, tree, expected, codex, env):
@@ -184,8 +214,17 @@ def document_run(root, tree, expected, codex, env):
             event, _, summary = result.partition("\n")
             try:
                 collect_note(root, tree, relative, original, event.strip())
+                if event.strip() == "DONE":
+                    package = verify_release(tree)
+                    result += f"\nVerified local package: {package}"
+                    summary += f"\nVerified local package: {package}"
+                champion = tree / "results/CHAMPION.json"
+                if champion.is_file() and not champion.is_symlink():
+                    candidate = json.loads(champion.read_text())
+                    if candidate.get("promoted_on_val") is True and candidate.get("adapter_path"):
+                        save("champion", tree.name)
             except (OSError, RuntimeError, UnicodeError):
-                journal(root, tree, "Documentation incomplete", "Check the worktree note before retrying.")
+                journal(root, tree, "Documentation incomplete", "Check the note and release evidence before retrying.")
                 raise
             journal(root, tree, event.strip(), summary)
     if not on_base:
@@ -212,6 +251,15 @@ def execute(root, tree, expected, codex, env):
                f"Shared history (read only): {root / 'agents/logbook.md'}\n")
     if (root / "GOAL.md").is_file():
         prompt += f"Read the human-maintained goal first (read only): {root / 'GOAL.md'}\n"
+    pilot = root / ".worktrees/gem-goal"
+    if pilot.is_dir():
+        prompt += f"Clean M0 pilot and development ledger (read only): {pilot}\n"
+    for name in ("research.md", "release.md"):
+        if (root / "agents" / name).is_file():
+            prompt += f"Read this project guide: {root / 'agents' / name}\n"
+    champion = STATE / "champion"
+    if champion.exists():
+        prompt += f"Last promoted worktree (read only): {tree.parent / champion.read_text().strip()}\n"
     previous = STATE / "previous"
     if previous.exists():
         prompt += f"Previous experiment (read only): {tree.parent / previous.read_text().strip()}\n"
@@ -342,7 +390,8 @@ def install():
     if PLIST.exists():
         sys.exit("Already installed. Uninstall before replacing the agent.")
     STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
-    for source in (Path(__file__), Path(__file__).with_name("iteration_goal.md")):
+    for source in (Path(__file__), Path(__file__).with_name("iteration_goal.md"),
+                   *(Path(__file__).with_name(name) for name in RESEARCH_TOOLS)):
         shutil.copyfile(source, STATE / source.name)
     job = {
         "Label": LABEL,
@@ -377,7 +426,7 @@ def main():
         print("Loaded" if loaded else "Not loaded", STATE)
         if not PLIST.exists():
             return
-        for name in ("experiment", "previous"):
+        for name in ("experiment", "previous", "champion"):
             if (STATE / name).exists():
                 identifier = (STATE / name).read_text().strip()
                 print(name, f"codex/krillion-{identifier}", STATE / "experiments" / identifier)

@@ -2,7 +2,7 @@
 
 Branch: `finetune-rarity-experiment`
 Status: phases 0–3 evaluated on the full chronological holdout. The single-answer RFT warm start led to one-answer GRPO outputs. A list-format warm start restored multi-answer output.
-Related: [`NEXT_STEPS.md`](NEXT_STEPS.md) (RFT first), [`LOGBOOK.md`](LOGBOOK.md) (SFT results)
+Related: [`NEXT_STEPS.md`](NEXT_STEPS.md) (RFT first), [`logbook_earlier.md`](logbook_earlier.md) (SFT results)
 
 ## Goal
 
@@ -208,4 +208,4 @@ python -m scripts.evaluate --name base_obscure_80token_val --style obscure \
 
 The initial RFT checkpoint used for this ablation was selected at microbatch 200
 of the run with batch size 8 and four-way gradient accumulation. See the
-[logbook](LOGBOOK.md) for training details and paired comparisons.
+[logbook](logbook_earlier.md) for training details and paired comparisons.

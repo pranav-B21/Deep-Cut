@@ -48,8 +48,9 @@ if sys.argv[1:] == ['login', 'status']:
 assert 'OPENAI_API_KEY' not in os.environ
 assert os.environ['GIT_ALLOW_PROTOCOL'] == ''
 assert Path.cwd().parent.name == 'experiments'
-assert sys.argv[1:4] == ['-a', 'never', 'exec']
-assert sys.argv[sys.argv.index('-s') + 1] == 'workspace-write'
+assert sys.argv[1:4] == ['--search', 'exec', '--approve-for-me']
+assert 'agents.max_concurrent_threads_per_session=2' in sys.argv
+assert '--dangerously-bypass-approvals-and-sandbox' not in sys.argv
 assert 'forced_login_method="chatgpt"' in sys.argv
 report = Path(sys.argv[sys.argv.index('-o') + 1])
 prompt = sys.stdin.read()
@@ -61,12 +62,17 @@ if {document}:
         out.write('**Expected effect** Better rank.\\n**Cost** One short GPU job.\\n')
         out.write('**Evidence** Ran a controlled fixture.\\n**Next** Verify.\\n')
 {action}
+if {document} and report.exists() and not idea.is_symlink():
+    action = dict(CONTINUE="refine", PROGRESS="pivot", DONE="release").get(report.read_text().splitlines()[0])
+    with idea.open('a') as out:
+        out.write('**Decision** ' + str(action) + '\\n')
 """)
     path.chmod(0o700)
     return path
 
 
 def test_iteration_handoff_and_cadence(state, monkeypatch):
+    monkeypatch.setattr(iterate, "verify_release", lambda tree: "fixture")
     clock = [100]
     monkeypatch.setattr(iterate.time, "time", lambda: clock[0])
     cli = fake_cli(state, r"""
@@ -161,8 +167,10 @@ def test_repeated_crashes_stop_without_fourth_run(state, monkeypatch):
 
 
 def test_worktree_per_idea_and_no_git_transport(state, monkeypatch):
+    monkeypatch.setattr(iterate, "verify_release", lambda tree: "fixture")
     monkeypatch.setattr(iterate, "INTERVAL", 0)
-    (state / "LOGBOOK.md").write_text("Existing research")
+    (state / "agents").mkdir(exist_ok=True)
+    (state / "agents/logbook_earlier.md").write_text("Existing research")
     for folder in (".venv", "data/raw", "data/sft/rft", "adapters/baseline"):
         (state / folder).mkdir(parents=True)
     cli = fake_cli(state, r"""
@@ -172,10 +180,10 @@ assert Path('adapters/baseline').is_dir()
 assert Path('data/raw').is_dir()
 if 'Next idea' in prompt:
     assert not Path('first.py').exists()
-    assert 'First result' in Path('LOGBOOK.md').read_text()
+    assert 'First result' in Path('agents/logbook_earlier.md').read_text()
     report.write_text('DONE\nVerified')
 elif Path('first.py').exists():
-    Path('LOGBOOK.md').write_text('First result')
+    Path('agents/logbook_earlier.md').write_text('First result')
     report.write_text('PROGRESS\nNext idea')
 else:
     Path('first.py').touch()
@@ -192,7 +200,7 @@ else:
     assert first != second and initial_branch != next_branch
     assert (state / "paused").read_text() == "DONE"
     assert iterate.branch(state) == iterate.BRANCH
-    assert (state / "LOGBOOK.md").read_text() == "Existing research"
+    assert (state / "agents/logbook_earlier.md").read_text() == "Existing research"
     assert not (state / "first.py").exists()
     history = (state / "agents/logbook.md").read_text()
     assert history.count(" · Started · ") == 2
@@ -242,3 +250,22 @@ def test_linked_note_is_never_collected(state):
         iterate.run_once(state, cli)
     assert other.read_text() == "private text"
     assert all("private text" not in p.read_text() for p in (state / "agents").rglob("*.md"))
+
+
+def test_done_requires_actual_release(state):
+    cli = fake_cli(state, "report.write_text('DONE\\nLooks good')")
+    iterate.tick(state, cli)
+    assert "Release not verified" in (state / "last.txt").read_text()
+    assert not (state / "paused").exists()
+    assert (state / "experiment").exists()
+
+
+def test_positive_decision_cannot_rotate(state):
+    tree, _ = iterate.experiment(state)
+    rel = "ideas/example.md"
+    iterate.note_path(state, rel).write_text("")
+    note = iterate.note_path(tree, rel)
+    labels = ("Hypothesis", "Expected effect", "Method", "Cost", "Evidence", "Next")
+    note.write_text("".join(f"**{key}** test\n" for key in labels) + "**Decision** replicate\n")
+    with pytest.raises(RuntimeError, match="Keep promising work"):
+        iterate.collect_note(state, tree, rel, "", "PROGRESS")

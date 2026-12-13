@@ -10,6 +10,6 @@ Proposed 2026-12-12 · [Agent logbook](../logbook.md)
 
 **Method** Build editorial training pairs excluding dev, val and test. Compare gem versus Deep Cut, then consider validity-preserving pairs. Restrict penalties for unlisted answers to sheets with at least 1,000 answers. Compare the tuned and unchanged models under identical generation settings.
 
-**Evidence** [Historical entry 013](../../LOGBOOK.md) found few sampled gems and uneven training-sheet coverage. The preference experiment is pending.
+**Evidence** [Historical entry 013](../logbook_earlier.md) found few sampled gems and uneven training-sheet coverage. The preference experiment is pending.
 
 **Next** Audit pair counts, split boundaries and label quality before the pilot.

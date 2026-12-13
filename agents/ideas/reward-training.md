@@ -10,6 +10,6 @@ Proposed 2026-12-12 · [Agent logbook](../logbook.md)
 
 **Method** Require gem_recall@32 of at least 10% on eligible training prompts. Use sheets with at least 1,000 answers, a KL penalty to the warm start and a controlled gem bonus. Select checkpoints on dev and track diversity and validity.
 
-**Evidence** [Earlier work](../../LOGBOOK.md) documented collapse under reward training. The recall prerequisite has not been established for this proposal.
+**Evidence** [Earlier work](../logbook_earlier.md) documented collapse under reward training. The recall prerequisite has not been established for this proposal.
 
 **Next** Defer training until recall qualifies. Document the measurement supporting any decision to proceed.

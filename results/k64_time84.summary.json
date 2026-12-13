@@ -1,0 +1,41 @@
+{
+  "revision": "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed",
+  "adapter_config_sha256": "38c6b3ba16450f14a02049618f6462de53be2d5b01d35dacd7397072a66b1f61",
+  "prompts_sha256": "ece64ff30637c1bc1c54e9421c3d63cb1f2ad67a7773b649fc7a1e0535ec40c8",
+  "common_sha256": "55ef977a3f15419ebdde01026305b004174d92e619c01630d4190cb2f10097f7",
+  "name": "k64_time84",
+  "split": "dev",
+  "prompts": 84,
+  "seed": 0,
+  "samples": 1,
+  "purpose": "latency_only",
+  "base_model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+  "adapter": "adapters/q7b4_rft_list_it100",
+  "adapter_sha256": "3e6ddb322b3e69a850466934aea37276296cae71fad5d9f21d4ba3f26f56a5f4",
+  "decoding": {
+    "style": "list",
+    "temp": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 80
+  },
+  "play_sha256": "70812a6f9ecf2f9005b75dbf58a7fe09407239372cd7d7976a7a97f1631667f0",
+  "script_sha256": "722c7233c99958c6cb5599fe432dc0da5630453451fa3036115609945e17559e",
+  "metrics": {
+    "seconds": [
+      1.0370195346878885,
+      0.9804749681960121,
+      1.0963142176306324
+    ],
+    "timely": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "max_seconds": 1.8992687079589814,
+  "empty": 0,
+  "timeouts": 0,
+  "trace_sha256": "2c4262c9f5db422742374d7a16e6deca1c75d6fd3f174be1c65f04e79dc53005",
+  "date": "2026-12-13T04:49:55.517906-08:00",
+  "commit": "9df908b0fd9e0f547fd392f974484ea187849a18"
+}

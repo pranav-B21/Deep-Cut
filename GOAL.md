@@ -1,6 +1,6 @@
 # GOAL.md: standing goal for autonomous agents
 
-Read this file, `CLAUDE.md`, the last entries of `LOGBOOK.md`, and `results/CHAMPION.json` at the start of every
+Read this file, `CLAUDE.md`, the last entries of `agents/logbook_earlier.md`, and `results/CHAMPION.json` at the start of every
 iteration. Where this file and `CLAUDE.md` disagree, this file wins (see "Corrections" at the end).
 Only the human edits this file.
 
@@ -59,7 +59,7 @@ Record the champion in `results/CHAMPION.json` (adapter path, base model, decodi
 - **M2:** `gem@1` ≥ 2% on val, guardrails holding.
 - **M3 = Done** (above), confirmed on test.
 
-Write a logbook entry and update `README.md`'s results table and `NEXT_STEPS.md` at each milestone.
+Write a logbook entry and update `README.md`'s results table and `agents/NEXT_STEPS.md` at each milestone.
 
 ## Data and evaluation protocol
 
@@ -136,7 +136,7 @@ Surface features (word frequency, length, small embeddings) don't identify it. K
 6. **RL** (`scripts/grpo_train.py`, Dr. GRPO): only after `gem_recall@32` ≥ 10% on train prompts. Use sheets with
    ≥ 1,000 answers, a gem bonus and a KL penalty to the warm start; watch for single-answer collapse and diversity loss.
 
-Out of scope: tool or retrieval agents at inference (`RL_PLAN_Optimized.md` phases 2-4) and the knowledge-base player
+Out of scope: tool or retrieval agents at inference (`agents/RL_PLAN_Optimized.md` phases 2-4) and the knowledge-base player
 on branch `goal-learn-game`.
 
 ## Stop and ask the human when

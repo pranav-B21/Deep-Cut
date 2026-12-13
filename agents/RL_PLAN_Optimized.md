@@ -2,7 +2,7 @@
 
 Branch: `rl-plan-optimized`  
 Date: 2026-12-04  
-Related: [`RL_PLAN.md`](RL_PLAN.md), [`LOGBOOK.md`](LOGBOOK.md), [`NEXT_STEPS.md`](NEXT_STEPS.md), [`CLAUDE.md`](CLAUDE.md)
+Related: [`RL_PLAN.md`](RL_PLAN.md), [`logbook_earlier.md`](logbook_earlier.md), [`NEXT_STEPS.md`](NEXT_STEPS.md), [`CLAUDE.md`](../CLAUDE.md)
 
 ## Goal
 

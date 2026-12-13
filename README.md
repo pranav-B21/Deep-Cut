@@ -22,8 +22,8 @@ guesses became invented, so the game score did not improve over simply prompting
 | LoRA on all sheet answers | 18% | 56 | 27.8 |
 | LoRA on Deep Cut + Krillion answers | 13% | 69 | 22.5 |
 
-Game-score differences are within the 95% bootstrap intervals. Details: [`LOGBOOK.md`](LOGBOOK.md).
-Plan: [`NEXT_STEPS.md`](NEXT_STEPS.md) (rejection-sampling fine-tune).
+Game-score differences are within the 95% bootstrap intervals. Details: [`agents/logbook_earlier.md`](agents/logbook_earlier.md).
+Plan: [`agents/NEXT_STEPS.md`](agents/NEXT_STEPS.md) (rejection-sampling fine-tune).
 
 ## How it works
 
@@ -50,7 +50,9 @@ python scripts/compare.py
 
 The [agent logbook](agents/logbook.md) links the research agenda and
 chronological handoffs. Follow the [standing goal](GOAL.md) and
-[iteration brief](scripts/iteration_goal.md). Start with the M0 instruments.
+[iteration brief](scripts/iteration_goal.md). The [training research](agents/research.md)
+informs which experiments to pursue. The [release checklist](agents/release.md)
+describes how to package and verify the winning model locally.
 For a single
 interactive [Codex Goal](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex),
 pause any scheduled worker, wait for it to finish and use
@@ -69,11 +71,12 @@ Before testing, record the hypothesis, expected effect, cost and method.
 Each attempt adds evidence and a decision to the same idea note. The
 runner collects the note in `agents/ideas/<experiment-id>.md` and appends
 the handoff to `agents/logbook.md` in the original checkout. The older
-root `LOGBOOK.md` remains available for historical context.
+`agents/logbook_earlier.md` remains available for historical context.
 Code and new results stay uncommitted in their own worktree. Use
 `git worktree list` to locate experiments, including older attempts.
-`CONTINUE` keeps the current worktree for follow-up runs. `PROGRESS`
-requests a fresh one next time. The worker disables Git transport with
+`CONTINUE` keeps promising checkpoints in their current worktree for
+controlled follow-ups. `PROGRESS` requires an explicit pivot decision
+before creating a fresh worktree. The worker disables Git transport with
 `GIT_ALLOW_PROTOCOL` set to an empty string. Never push.
 
 ```bash
@@ -89,13 +92,15 @@ can interrupt work and leave partial edits. Pause before working in the
 same files. The status command shows the latest handoff and next eligible
 start.
 
-Each `codex exec` call uses workspace-write with no interactive escalations.
+Each `codex exec` call uses workspace-write with automatic approval review,
+including for local Metal access. Live web search is enabled for public
+research. Up to two subagents may help with research, tests and review.
+Only the primary worker runs GPU jobs. Inference uses one offline model.
 The brief requests a native Goal when available. The schedule and continuity
 use launchd, the logbook and the previous handoff independently of Goal support.
 The brief restricts experiments to local resources, prohibits publishing
 and separates dev iteration, validation promotion and locked test evaluation.
-These research rules are
-instructions to Codex. Review local changes before committing.
+These research rules are instructions to Codex. Review local changes before committing.
 
 ```bash
 .venv/bin/python scripts/iterate.py pause      # finish the current run
@@ -103,7 +108,7 @@ instructions to Codex. Review local changes before committing.
 .venv/bin/python scripts/iterate.py uninstall  # stop immediately and remove the login job
 ```
 
-Verified completion or exhausted experiments pause quietly. A blocker or
+Verified local release completion pauses the runner. A milestone review, blocker or
 three consecutive execution failures pause the worker and request a local
 macOS notification. Check `status` if notifications are disabled. The
 private runner copy, brief, schedule, last report, `latest.log` and
