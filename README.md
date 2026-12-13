@@ -20,8 +20,8 @@ guesses became invented, so the game score did not improve over simply prompting
 | LoRA on all sheet answers | 18% | 56 | 27.8 |
 | LoRA on Deep Cut + Krillion answers | 13% | 69 | 22.5 |
 
-Game-score differences are within the 95% bootstrap intervals. Details: [`LOGBOOK.md`](LOGBOOK.md).
-Plan: [`NEXT_STEPS.md`](NEXT_STEPS.md) (rejection-sampling fine-tune).
+Game-score differences are within the 95% bootstrap intervals. Details: [`agents/LOGBOOK.md`](agents/LOGBOOK.md).
+Plan: [`agents/NEXT_STEPS.md`](agents/NEXT_STEPS.md) (rejection-sampling fine-tune).
 
 ## How it works
 
