@@ -387,3 +387,70 @@ Minus 7B base: list max +7.2 [+3.0, +11.6], game pts +11.7 [+3.4, +20.5], greedy
 **Next**
 1. Re-run `scripts/eval_agent` with the final-turn fix (`q7b4_rft_list_it100` + base 7B or Qwen3-4B/8B) to get clean Phase 2 ceiling numbers.
 2. Run Dr. GRPO from `adapters/q7b4_rft_list_it100` (Phase 1 on 7B) and/or begin Stage 3 grounded trajectory harvesting on `train`.
+
+---
+
+## 013 · 2026-12-12 · Claude Code · Review against the restated goal (fine-tune for gems); gem recall and gem probe
+
+**Goal:** the user restated the goal: fine-tune a model (SFT or RL) with a high hit rate on the 100-point gem, not an
+API or tool-agent harness. Review all work so far against that. (Entries 011-012 live on branch `goal-learn-game`,
+which reframed the goal as a day-by-day knowledge-base player; numbered 013 here to avoid a clash.)
+
+**Done** (read-only on code; CPU only, since a `goal-learn-game` replay job held the GPU)
+- Read every logbook entry, both RL plans, the code, and the `goal-learn-game` worktree diff.
+- Read the dataset README/DATA-NOTICE and the scoring pages (via fetch). The krillion.game/.games pages are
+  tribute clones of krillion.io, so their rules are second-hand: tiers are editorial, one "designated gem" per prompt
+  chosen as "a satisfying discovery, not only because it is the rarest word"; unlisted answers go to an AI checker.
+- Counted gem hits (semi_strict) in every saved run's outputs (`results/*.jsonl`, 33 runs).
+- Gem probe (scratch scripts, not committed): logistic regression on train sheets, gem vs other answers, features =
+  wordfreq Zipf, length, capitalization, MiniLM embeddings of answer and prompt×answer. Ranked each val sheet
+  (gem + up to 3,000 sampled other answers).
+
+**Results**
+- **Gem recall is ~0.** 2 gem guesses in 65,399 across all runs (0.003%); a gem appeared among a prompt's samples
+  for 2 of ~2,700 prompt-runs. The bottleneck is generating the gem at all, not ranking.
+- **Shallow features don't find gems.** Median gem percentile rank 27-42% (random 50%); gem in top 1% of its sheet
+  for 0-3% of val prompts; estimated rank-1 for 0/61. Gem quality looks like world knowledge + humor
+  (Chicken Poop skincare, Prancercise, Til Death Do Us Blart, Safety coffin), which needs an LLM judge.
+- **Gem labels are finite.** Dec 1+ rows are `source: popularity` with dataset-derived tiers (~92% "krillion"), not
+  the game's. Editorial gems exist only Jul 16-Nov 30; test (137 gems) is the only gem-labeled held-out set.
+- **Train sheets are partial early on:** median size Jul 58, Aug 69, Sep 255, Oct 589, Nov 3,330. On small sheets a
+  real obscure answer scores as invalid, so sheet-based RL reward punishes rarity there (likely part of the
+  GRPO-v1 collapse). Train sheets with ≥1,000 answers: 104 prompts, 148 gems.
+- Expected-score check: Deep Cut 85 vs gem 100. A 2% gem rate adds ~0.3 pts/prompt; Deep Cut rate dominates score.
+
+**Conclusions**
+- The best model is still the 7B list RFT (`q7b4_rft_list_it100`, val only, never run on test).
+- RL can't discover gems it never samples; prefer SFT-family methods (RFT, preference tuning) and a bigger base
+  model for knowledge. Use RL after gems show up in samples.
+- The agent/WikiToolBox track (RL_PLAN_Optimized phases 2-4) conflicts with the restated goal.
+
+**Next**
+1. Continuous gem metric on val: score each sheet's answers under the model (gem prompt), report gem rank percentile.
+2. Same metric for Qwen2.5-7B vs a larger 4-bit model (e.g. 14B) to test whether knowledge moves gem rank.
+3. Gem preference tuning (DPO: gem ≻ Deep Cut on the same sheet, valid ≻ own invented sample), Oct+ sheets.
+4. Test-split run of `q7b4_rft_list_it100` as the reported baseline.
+
+---
+
+## 014 · 2026-12-12 · Codex · Autonomous iteration setup
+
+**Goal** — let a local Codex worker inspect results and choose the next verified experiment for the fine-tuning goal in entry 013.
+
+**Done** — added the macOS runner in `scripts/iterate.py`, the research brief in `scripts/iteration_goal.md`, offline tests, and controls in README.md. Each eligible run uses the previous handoff, logbook and validation results. The runner checks power and branch, limits run time and pauses on completion, a blocker or three failed runs.
+
+**Evidence** — the frozen val split contains 62 100-point krillion answers across all 61 prompts. The saved `q7b4_rft_list_it100_val` first-guess gem rate is 0. No new training or test evaluation. The offline suite passed 42 tests including simulated handoff, deadline, power interruption, authentication and failure paths. The generated plist passed `plutil -lint` and the isolated worker waited for AC on battery. Automatic approval review blocked a live Codex CLI check over project data. This entry records offline verification only.
+
+**Next** — after activation, build a reproducible validation gem-rank probe for cached models. Track actual generated gem hits and validity separately from ranking.
+
+---
+
+## 015 · 2026-12-12 · Codex · Isolate experimental ideas
+
+**Goal** — keep each new idea on a separate local Git branch and worktree. Never push.
+
+**Done** — the runner reuses the assigned worktree for unfinished work and creates a fresh `codex/krillion-*` branch for the next idea. It carries forward the logbook, points the worker to the prior experiment, and disables Git transport in its environment. New code and outputs stay in the experiment worktree for local review.
+
+**Evidence** — 43 tests passed. Temporary Git repositories verified branch separation, continuation, local import resolution, and blocked Git transport. All 28 original project tests also passed inside an isolated test worktree. No research run or push occurred.
+
+**Next** — the first research task remains the validation gem-rank probe from entry 013.

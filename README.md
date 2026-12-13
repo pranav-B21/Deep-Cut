@@ -4,6 +4,8 @@ Experiments in getting a language model to give **One in a Krillion** answers in
 Krillion, the daily game where rarer valid answers score more
 (Plankton 10 · Schooler 30 · Rare 60 · Deep Cut 85 · One in a Krillion 100).
 
+See [Unattended Mac research](#unattended-mac-research) for the Codex iteration loop and controls.
+
 ## Status (2026-12-01)
 
 No model here names Krillion-tier answers yet: 2 genuine hits in 8,192 sampled guesses across all runs.
@@ -43,3 +45,68 @@ mlx_lm.lora -c configs/lora.yaml --data data/sft/sft_high --adapter-path adapter
 python scripts/evaluate.py --name sft_high --adapter adapters/sft_high
 python scripts/compare.py
 ```
+
+## Unattended Mac research
+
+The [agent logbook](agents/logbook.md) links the research agenda and
+chronological handoffs. Follow the [standing goal](GOAL.md) and
+[iteration brief](scripts/iteration_goal.md). Start with the M0 instruments.
+For a single
+interactive [Codex Goal](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex),
+pause any scheduled worker, wait for it to finish and use
+`/goal Create a local branch and worktree for one idea, follow GOAL.md and scripts/iteration_goal.md, document the idea in agents/ideas/, verify it and append the outcome to agents/logbook.md. Never push.`
+
+To schedule ongoing work on macOS, run these commands from the repository
+on `rl-plan-optimized` with the local data, models, Python environment and
+a ChatGPT-authenticated Codex CLI available. Installing starts a login agent
+that edits local experiment worktrees and sends relevant project context to OpenAI.
+Runs count toward Codex usage.
+
+Each new idea gets a local `codex/krillion-*` branch based on the committed
+`rl-plan-optimized` tip and a worktree in the runner's private `experiments/`
+directory. The worker inherits the logbook and links to local inputs.
+Before testing, record the hypothesis, expected effect, cost and method.
+Each attempt adds evidence and a decision to the same idea note. The
+runner collects the note in `agents/ideas/<experiment-id>.md` and appends
+the handoff to `agents/logbook.md` in the original checkout. The older
+root `LOGBOOK.md` remains available for historical context.
+Code and new results stay uncommitted in their own worktree. Use
+`git worktree list` to locate experiments, including older attempts.
+`CONTINUE` keeps the current worktree for follow-up runs. `PROGRESS`
+requests a fresh one next time. The worker disables Git transport with
+`GIT_ALLOW_PROTOCOL` set to an empty string. Never push.
+
+```bash
+.venv/bin/python scripts/iterate.py install
+.venv/bin/python scripts/iterate.py status
+```
+
+The agent checks power and branch every 30 seconds. It prevents idle sleep
+while eligible, allows display sleep and restarts at login or after a crash.
+Stay logged in, plugged in and connected with the lid open. It starts at
+most once per hour with a 45-minute limit. Unplugging or switching branches
+can interrupt work and leave partial edits. Pause before working in the
+same files. The status command shows the latest handoff and next eligible
+start.
+
+Each `codex exec` call uses workspace-write with no interactive escalations.
+The brief requests a native Goal when available. The schedule and continuity
+use launchd, the logbook and the previous handoff independently of Goal support.
+The brief restricts experiments to local resources, prohibits publishing
+and separates dev iteration, validation promotion and locked test evaluation.
+These research rules are
+instructions to Codex. Review local changes before committing.
+
+```bash
+.venv/bin/python scripts/iterate.py pause      # finish the current run
+.venv/bin/python scripts/iterate.py resume     # honor the hourly limit
+.venv/bin/python scripts/iterate.py uninstall  # stop immediately and remove the login job
+```
+
+Verified completion or exhausted experiments pause quietly. A blocker or
+three consecutive execution failures pause the worker and request a local
+macOS notification. Check `status` if notifications are disabled. The
+private runner copy, brief, schedule, last report, `latest.log` and
+`service.log` remain in `~/Library/Application Support/KrillionCodex/`
+after uninstall. Reinstall to pick up runner or brief edits. Existing pause
+state survives reinstall.

@@ -10,7 +10,7 @@ than prompting the base model, without the model inventing answers.
 
 ## Read first
 
-- `LOGBOOK.md`: what has been tried, results, and open questions. **Add an entry for every session** (see below).
+- `GOAL.md` and `agents/logbook.md`: the standing goal, current ideas and latest results. See `LOGBOOK.md` for earlier work.
 - `NEXT_STEPS.md`: the current plan.
 - `README.md`: overview, results table, how to reproduce.
 
@@ -69,6 +69,9 @@ A full eval (128 prompts × 17 generations) takes ~1-1.5 min on the base model. 
 
 ## Logbook
 
-Append to `LOGBOOK.md` at the end of each session, newest last, in the existing format: date, agent, goal,
-what was done, results (with numbers and run names), conclusions, and next steps. Log failed and abandoned
-attempts too. Record surprises and bugs found, even if not fixed.
+Document each new idea under `agents/ideas/` and link it from `agents/logbook.md`.
+Before testing, record the hypothesis, expected effect, cost and method. Use a
+separate local branch and worktree per idea. Never push. Append a dated entry
+for each attempt with run names, results, failures, conclusions and next steps.
+For scheduled runs follow `scripts/iteration_goal.md`. The runner collects the
+idea note and handoff from the assigned worktree.
