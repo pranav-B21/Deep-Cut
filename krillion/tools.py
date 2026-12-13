@@ -262,13 +262,8 @@ class WikiToolBox:
             ]
         return []
 
-    def wiki_list(self, title: str, sort_by: str = "obscure", limit: int = 20, with_meta: bool = False) -> dict:
-        """Extract candidate items from a Wikipedia 'List of ...' or 'Category:...' page.
-
-        If the exact title is missing or has very few links, automatically resolves via
-        Wikipedia search so slight title mismatches still return useful candidates.
-        """
-        limit = max(1, min(int(limit), 40))
+    def list_links(self, title: str) -> tuple[str, list[str], list[str]]:
+        """Resolve a list and return its source, deduplicated links and fallback suggestions."""
         requested = title.strip()
         resolved = requested
         suggested: list[str] = []
@@ -295,7 +290,13 @@ class WikiToolBox:
                     if len(items) >= 5:
                         break
 
-        deduped = list(dict.fromkeys(items))
+        return resolved, list(dict.fromkeys(items)), suggested
+
+    def wiki_list(self, title: str, sort_by: str = "obscure", limit: int = 20, with_meta: bool = False) -> dict:
+        """Return a bounded sample for the agent, resolving missing list titles via search."""
+        limit = max(1, min(int(limit), 40))
+        requested = title.strip()
+        resolved, deduped, suggested = self.list_links(requested)
         scored = [{"title": t, "wordfreq_zipf": phrase_zipf(t)} for t in deduped]
         if sort_by == "obscure":
             # Prefer genuinely obscure English-readable terms (0 < Zipf <= 3.5 first, then 0.0, then common).

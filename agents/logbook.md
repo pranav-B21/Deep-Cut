@@ -750,3 +750,31 @@ Decision: build
 Next: Retain `results/k69_live4.summary.json` and `results/k69_live4.live/M0.restart.db`. Verify invention-label recovery against the actual 40-miss export before scaling.
 
 Test eligibility remains deferred until after December 19 at 17:40:22 Pacific. M0 remains incomplete. No promotion or M3 release occurred.
+
+## 2026-12-13 · [Wikipedia training data](ideas/wiki-training.md)
+
+On codex/wiki-training, test whether public Wikipedia lists add verified
+Deep Cuts and gems beyond saved Qwen2.5-7B rejection samples. Expect new
+positives on narrow topics. Budget a few minutes of CPU and cached public
+list downloads, no GPU. Start with four prompts, then check training
+coverage. Keep all held-out prompts out of selection and training.
+
+### Results · Wikipedia as a training source
+
+The four-prompt smoke run wiki_smoke4 found 35 new Deep Cuts and one new
+gem. Across 218 mapped training prompts, 177 gained at least one verified
+high-tier answer over the saved 7B samples. Before capping and holding
+out training prompts, the difference was 3,022 Deep Cuts and 77 gems.
+
+wiki_v1 and wiki_v2 had 250 distinct new answers. Varying ties in wiki_v3
+gave 259. Preferring less repeated answers across prompts in wiki_v4 gave
+280, keeping all 73 added training gems. The final control has 561 rows
+and the augmented dataset has 879. The sovereign-states list supplied
+104 additions, including 29 gems. [Method and limitations](plans/tool-agent.md).
+
+wiki_v4_repeat reproduced every file offline. Checked all four chat files
+against the clean sheets and verified identical 60-row monitoring sets,
+no duplicate prompt-answer pairs and zero training/monitoring prompt
+overlap. All 93 tests passed, including the separate MLX loss test on CPU.
+No GPU run, evaluation or promotion. The larger-model feasibility decision
+is pending. Gameplay improvement remains unmeasured.

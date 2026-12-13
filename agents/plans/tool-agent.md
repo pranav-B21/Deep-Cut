@@ -104,3 +104,52 @@ Built `krillion/tools.py` (`WikiToolBox`, SQLite cache, Wikipedia API, `wordfreq
   out of scope while `GOAL.md` forbids tools at inference.
 - Still allowed under `GOAL.md`: using `WikiToolBox` at training time, for example to keep real answers that small
   sheets miss when building RFT or preference data.
+
+## Training-only experiment, Dec 13
+
+[prepare_wiki.py](../../scripts/prepare_wiki.py) uses the list retrieval part of
+the agent offline. [The hand-written map](../../configs/wiki_lists.json)
+assigns 80 public lists to 218 of the 657 training prompts by topic. The
+tool resolves approximate page titles and takes the first API page of
+links (up to 500 per list). Page links can include incidental mentions.
+A normalized exact match on the prompt's editorial sheet establishes
+eligibility. An unmatched title is ignored. The model sees only the usual
+gem prompt and one canonical answer. No article text, tools, or traces
+enter training or gameplay.
+
+On the 218 mapped prompts, the saved 7B samples contained 217 Deep Cuts
+and 17 gems. Wikipedia links matched 3,103 Deep Cuts and 81 gems, of which
+3,022 and 77 respectively were absent from those samples. The two sources
+have very different candidate budgets. These figures measure training
+coverage only. They do not estimate a model's accuracy.
+
+To reproduce from the project root with the virtual environment active,
+use fresh output paths. Add `--fetch` on an empty cache to request public
+lists. In the isolated worktree add
+`--source ../../data/sft/q7b4_rft_obscure/train.jsonl` to both commands.
+
+```bash
+python -m scripts.prepare_wiki --limit 4 --output data/sft/wiki_check4
+python -m scripts.prepare_wiki --output data/sft/wiki_check
+```
+
+The output contains two MLX datasets, `control/` and `augmented/`, a
+`summary.json` and a separate `evidence.jsonl` recording each candidate's
+origin, selection and holdout status. Keep the cache and exports local.
+Both datasets reserve the same 10% of eligible model-sampled prompts for
+loss monitoring. The separate dev, val and test partitions remain untouched.
+The augmented set adds at most two new answers per prompt, prioritizing
+gems, then less repeated answers and uncommon word frequencies. A title
+can contribute to several prompts.
+
+| Local export | Training rows | Prompts | Deep Cuts | Gems |
+|---|---:|---:|---:|---:|
+| wiki_v4/control | 561 | 282 | 527 | 34 |
+| wiki_v4/augmented | 879 | 365 | 772 | 107 |
+
+104 of the 318 added pairs come from the sovereign-states list. Track
+geography separately when interpreting effects. Once the larger-model
+feasibility decision in GOAL.md allows tuning, compare the same base,
+seed, update count and decoding on dev with both datasets. A third
+control with the same number and tiers of extra answers sampled directly
+from the same training sheets would isolate the value of Wikipedia filtering.

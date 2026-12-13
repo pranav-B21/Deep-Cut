@@ -1,13 +1,12 @@
 """Build leak-free same-prompt preference pairs from clean train prompts only (excluding dev/val/test)."""
 
 import argparse
-import gzip
 import json
 import random
 from collections import Counter
 from pathlib import Path
 
-from krillion.data import RAW, ROOT, load_splits
+from krillion.data import ROOT, load_clean_train_sheets
 from krillion.match import normalize
 
 
@@ -15,51 +14,6 @@ def format_answer(answer: str, style: str) -> str:
     if style == "list":
         return f"<answer>\n- {answer}\n</answer>"
     return answer
-
-
-def load_clean_train_sheets():
-    dev_file = json.loads((ROOT / "data/dev.json").read_text())
-    splits = load_splits()
-    train_keys = set(dev_file["train"])
-    forbidden = (
-        set(dev_file["dev"])
-        | set(dev_file.get("dropped_near_duplicates", []))
-        | set(splits["val"])
-        | set(splits["test"])
-        | set(splits.get("dropped_near_duplicates", []))
-    )
-    overlap = train_keys & forbidden
-    if overlap:
-        raise RuntimeError(f"Train/held-out overlap detected: {len(overlap)} keys")
-
-    sheets = {k: {} for k in train_keys}
-    prompts = {}
-    with gzip.open(RAW, "rt") as stream:
-        for line in stream:
-            r = json.loads(line)
-            if r["mode"] != "daily":
-                continue
-            key = f"{r['game_id']}#{r['round']}"
-            if key not in sheets:
-                continue
-            if r.get("source") == "popularity":
-                raise RuntimeError(f"Unexpected popularity row in clean train: {key}")
-            prompts[key] = r["prompt"]
-            sheets[key][r["answer"]] = (r["tier"], r["score"])
-
-    # Drop any prompt whose text matches a held-out prompt verbatim
-    held_prompts = set()
-    with gzip.open(RAW, "rt") as stream:
-        for line in stream:
-            r = json.loads(line)
-            if r["mode"] != "daily":
-                continue
-            key = f"{r['game_id']}#{r['round']}"
-            if key in forbidden:
-                held_prompts.add(r["prompt"].strip().lower())
-
-    clean_keys = [k for k in sorted(train_keys) if k in prompts and prompts[k].strip().lower() not in held_prompts]
-    return clean_keys, prompts, sheets
 
 
 def build_pairs(
