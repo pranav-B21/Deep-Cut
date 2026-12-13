@@ -778,3 +778,9 @@ no duplicate prompt-answer pairs and zero training/monitoring prompt
 overlap. All 93 tests passed, including the separate MLX loss test on CPU.
 No GPU run, evaluation or promotion. The larger-model feasibility decision
 is pending. Gameplay improvement remains unmeasured.
+
+## 2026-12-13 · [Goal-conditioned Wikipedia exploration](ideas/wiki-goals.md)
+
+Test adaptive versus fixed-budget search and direct answering on dev.
+Primary comparison is Deep Cut+@1 under the Deep Cut goal. Only the
+exploratory agent uses external titles. No change to standalone deployment.
