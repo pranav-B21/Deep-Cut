@@ -1,0 +1,74 @@
+{
+  "run": "wiki_goals_q7b_dev84",
+  "prompts": 84,
+  "title_availability": {
+    "pool": {
+      "valid": 78,
+      "deepcut": 66,
+      "gem": 4
+    },
+    "initial": {
+      "valid": 42,
+      "deepcut": 19,
+      "gem": 1
+    },
+    "fixed": {
+      "valid": 54,
+      "deepcut": 29,
+      "gem": 1
+    },
+    "union_of_actions": {
+      "valid": 65,
+      "deepcut": 52,
+      "gem": 1
+    }
+  },
+  "adaptive": {
+    "valid": {
+      "valid": 53,
+      "deepcut": 29,
+      "gem": 1,
+      "blind_B": 69,
+      "action_changed": 20,
+      "both_parsed": 83,
+      "parsed_changed": 19,
+      "different_answer_vs_fixed": 21,
+      "different_title_set_vs_fixed": 82,
+      "matched_followup": 14,
+      "deepcut_gained": 2,
+      "deepcut_lost": 1,
+      "blind_A": 14,
+      "blind_C": 1
+    },
+    "deepcut": {
+      "valid": 55,
+      "deepcut": 38,
+      "gem": 1,
+      "blind_B": 16,
+      "action_changed": 31,
+      "both_parsed": 84,
+      "parsed_changed": 31,
+      "different_answer_vs_fixed": 31,
+      "different_title_set_vs_fixed": 83,
+      "matched_followup": 13,
+      "deepcut_gained": 4,
+      "deepcut_lost": 6,
+      "blind_C": 68
+    },
+    "gem": {
+      "valid": 51,
+      "deepcut": 39,
+      "gem": 1,
+      "blind_C": 84,
+      "action_changed": 3,
+      "both_parsed": 84,
+      "parsed_changed": 3,
+      "different_answer_vs_fixed": 43,
+      "different_title_set_vs_fixed": 83,
+      "matched_followup": 11,
+      "deepcut_gained": 3,
+      "deepcut_lost": 4
+    }
+  },
+  "answer_changed_across_goals": 73
+}

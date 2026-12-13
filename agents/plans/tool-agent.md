@@ -153,3 +153,17 @@ feasibility decision in GOAL.md allows tuning, compare the same base,
 seed, update count and decoding on dev with both datasets. A third
 control with the same number and tiers of extra answers sampled directly
 from the same training sheets would isolate the value of Wikipedia filtering.
+
+## Goal-conditioned exploration, Dec 13
+
+[Full experiment and limitations](../ideas/wiki-goals.md) · [Model results](../../results/wiki_goals_q7b_dev84.summary.json)
+
+Tested a frozen base 7B on all 84 dev prompts, varying the goal and letting
+it choose the frequency band for a second Wikipedia title draw. This was
+a separate research run. The standalone model and its training data did
+not change. For the Deep Cut goal, adaptive search returned a qualifying
+title on 38 prompts versus 29 with fixed search. The first-answer hit
+counts were 10 adaptive, 12 fixed and 3 direct. There was no clear
+advantage over fixed search and no gem hits. The current bottleneck for
+Deep Cuts is selecting a correct candidate, while gem coverage is sparse
+even before selection.

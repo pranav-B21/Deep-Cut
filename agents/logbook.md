@@ -784,3 +784,21 @@ is pending. Gameplay improvement remains unmeasured.
 Test adaptive versus fixed-budget search and direct answering on dev.
 Primary comparison is Deep Cut+@1 under the Deep Cut goal. Only the
 exploratory agent uses external titles. No change to standalone deployment.
+
+### Results · Goal-conditioned Wikipedia exploration
+
+Runs wiki_goals_pilot4 and wiki_goals_q7b_dev84 at 46735c6 completed with
+17.2 and 516.5 seconds of generation. No validation or test run. For the
+Deep Cut goal the 7B produced 3/84 Deep Cut+ hits directly, 12/84 with
+fixed titles and 10/84 with adaptive titles. Adaptive minus fixed was
+−2.4 percentage points (paired 95% CI −9.5 to +4.8). No gem hits.
+Changing goals changed the action on 79 prompts. Withholding the initial
+titles changed 31 Deep Cut actions and three gem actions. The follow-up
+completed on GPU after a slow CPU attempt. The 96 non-MLX tests passed.
+The unrelated MLX loss unit test was excluded during concurrent model work.
+
+[Detailed findings](ideas/wiki-goals.md) show higher candidate coverage
+with adaptive search, no established gain in submissions and sensitivity
+to alias matching. Keep fixed search as the simpler research baseline.
+Evaluate candidate selection with the same evidence before training a
+search policy. The standalone model is unchanged.
