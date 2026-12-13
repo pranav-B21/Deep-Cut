@@ -452,3 +452,59 @@ Consequences: Dec+ days are not accepted-answer sheets (validity of an absent an
 are not the game's, and all future data will be in this format. The counts are, however, a direct popularity signal.
 
 **Next:** decide how to use popularity data (see conversation), then the player (step 4) and replay (step 5).
+
+---
+
+## 013 · 2026-12-12 · Claude Code · Steps 4-5: popularity memory, learning player, walk-forward replay
+
+**Goal:** Option A for the Dec 1 data change (official data for tiers and scoring; popularity data for player memory
+and a separate popularity metric), then the player and walk-forward replay from `LEARNING_PLAN.md`.
+
+**Done**
+- `KnowledgeBase`: popularity rows (Dec on) enter answer memory with derived tiers capped at deepcut and submission
+  shares (`share`); calibration uses official days only. Test added.
+- `krillion/player.py`: candidates from 16 sampled lists of the 7B list fine-tune (`q7b4_rft_list_it100`);
+  `choose()` picks the K attempts maximizing expected first-accepted score (order by value; exact DP; brute-force test).
+  `OutcomeModel` learns P(accepted) and points-if-accepted per (evidence level, sample agreement) from the player's own
+  revealed guesses, with the knowledge base's sheet-based estimate as prior. Answer-overlap retrieval (`related_by_answers`).
+- `scripts/replay.py` (policies: model order, consensus, kb_frozen, kb growing, oracle; K = 1, 3, 5; semi-strict
+  matching; 7 warm-up days; candidates cached in `results/candidates/`), `scripts/play.py` (on-demand). 58 tests pass.
+
+**Results** (points per prompt; paired diffs with 95% bootstrap CIs)
+
+Val, Nov 1-10, 70 prompts (design):
+- `replay_val_v1`: K=5 model 40.6, consensus 43.2, kb 57.6, oracle 76.0. kb − model +13 to +17 at every K (CIs > 0).
+- Retrieval sweeps (`replay_val_noans`, `_ans04`, `_sim05`) within ±3: kept defaults.
+- Diagnosis: sheet-based values overrate model candidates (predicted 77-84 if accepted, actual 43-63), because sheets
+  are dominated by the rare tail and model candidates come from the popular end. Added the OutcomeModel:
+  `replay_val_v2_outcome` K=3 50.8, K=5 55.1 (noise vs v1); kb − kb_frozen at K=5 +4.7 [0.0, +9.5].
+
+Test, Nov 11-30, 140 prompts (`replay_test_v2`, frozen at Nov 11):
+
+| K | model | consensus | kb_frozen | kb (growing) | oracle |
+|---|---|---|---|---|---|
+| 1 | 23.6 | 28.0 | 29.9 | 28.8 | 75.7 |
+| 3 | 39.9 | 35.9 | 42.0 | 42.1 | 75.7 |
+| 5 | 44.7 | 38.0 | 49.8 | 47.7 | 75.7 |
+
+- Day score at K=5: model 313, consensus 266, kb_frozen 349, kb 334, oracle 530 (of 700).
+- kb − model: +5.2 [−0.9, +11.3] at K=1, +2.3 [−3.3, +7.9] at K=3, +3.0 [−2.8, +8.9] at K=5. Not significant.
+- kb − consensus: +6.2 [+1.9, +10.6] at K=3, +9.7 [+5.1, +14.4] at K=5.
+- kb − kb_frozen: −1.1, +0.1, −2.1, all CIs include 0. Per-day gaps swing ±165 with no trend.
+
+December, 84 prompts, popularity data (`replay_dec_v2`; derived tiers, secondary): kb − model +14.1 [+4.6, +23.2] at K=1,
++10.8 [+3.0, +19.6] at K=3. At K=3 the kb's first found answer has median share 0.51% of submissions vs 1.17% for
+consensus and 0.77% for model order; answers given by ≤5 players: kb 3.6%, oracle pool 14.3%. Growing vs frozen ≈ 0.
+
+**Conclusions**
+- The knowledge base reliably beats picking the most-agreed answers, and beats the model's own order on val and
+  December, but only by a non-significant ~3 points on test.
+- **No evidence yet of getting better day by day.** Growing vs frozen is noise over 10-20 days on top of ~100 days of
+  history. The KB check (entry 012) does show gains from 30 to 108 days of history, so the effect is slow.
+- The biggest gap is ranking within the pool: oracle 530/700 vs 334 on test.
+
+**Next**
+1. A learned ranker (online logistic / small GBM) on richer features: kb value, level, agreement, zipf, category,
+   sheet-size prior; trained on the player's own labeled history.
+2. Periodic retraining of the 7B list fine-tune on new days (step 6) as the main "gets better" lever.
+3. More samples per prompt if the pool is the limit.
