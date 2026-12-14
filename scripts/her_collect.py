@@ -5,7 +5,6 @@ import json
 import subprocess
 import time
 from datetime import datetime
-from pathlib import Path
 
 from krillion.data import ROOT
 from krillion.generation import generate
@@ -29,7 +28,7 @@ def training_data():
 
 def recall(answers, sheet, mode):
     matcher = SheetMatcher(sheet)
-    return any(hit and hit[1] == "krillion" for a in answers if (hit := matcher.lookup(a, mode=mode)))
+    return any(hit[1] == "krillion" for a in answers if (hit := matcher.lookup(a, mode=mode)))
 
 
 def main():
