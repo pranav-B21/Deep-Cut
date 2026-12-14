@@ -802,3 +802,11 @@ idea note. Lost: per-sample outputs (`.jsonl`) for all 13 ledger runs; the 40-mi
 with the test baseline); and runner scripts not carried over (`m0_sample.py`, which produced `k63_hist61`,
 `dev_invention.py`, `historical_overlap.py`, and the k65-k69 restart/transaction rehearsal tools). The runner's own
 "Next" line still points at `k69_live4` files that no longer exist. No backup exists.
+
+## 2026-12-14 · [Goal-conditioned HER training](ideas/her-training.md)
+
+User-requested selector experiment. Hypothesis: replaying lower-tier successes
+from failed gem attempts improves Deep Cut+ selection on identical candidate
+sets. Start with four train prompts, then 62 eligible train prompts using
+the clean 30B DPO warm start. Estimate 15–30 minutes of local generation
+and under a minute of CPU value fitting. No change to the deployed player.
