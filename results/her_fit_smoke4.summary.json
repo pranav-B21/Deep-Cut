@@ -1,0 +1,67 @@
+{
+  "name": "her_fit_smoke4",
+  "kind": "her_selector_train",
+  "split": "train",
+  "prompts": 4,
+  "base_model": "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit",
+  "adapter": "adapters/dpo_q30b_gem_v1",
+  "date": "2026-12-14T11:47:21-08:00",
+  "commit": "55a30eb77a5db839cb12bc2ab0094db3126b3fc2",
+  "pool": "her_pool_smoke4",
+  "config": {
+    "steps": 300,
+    "batch_size": 64,
+    "lr": 0.003,
+    "seed": 0
+  },
+  "gem_prompts": {
+    "strict": 1,
+    "semi_strict": 1
+  },
+  "originals": {
+    "valid": {
+      "episodes": 32,
+      "successes": 11,
+      "unique_successes": 9
+    },
+    "deepcut": {
+      "episodes": 32,
+      "successes": 11,
+      "unique_successes": 7
+    },
+    "gem": {
+      "episodes": 64,
+      "successes": 4,
+      "unique_successes": 1
+    }
+  },
+  "relabeled": {
+    "valid": {
+      "episodes": 7,
+      "successes": 7,
+      "unique_successes": 7
+    },
+    "deepcut": {
+      "episodes": 9,
+      "successes": 9,
+      "unique_successes": 6
+    },
+    "gem": {
+      "episodes": 0,
+      "successes": 0,
+      "unique_successes": 0
+    }
+  },
+  "arms": {
+    "ordinary": {
+      "loss_first_20": 0.6387577639304798,
+      "loss_last_20": 0.05075897569861859,
+      "sha256": "abe7fb5b7939d327f332da22c2e59e6a6ebe8045dc9ed91fbf36e64bf73fea0a"
+    },
+    "her": {
+      "loss_first_20": 0.5834999791223133,
+      "loss_last_20": 0.10871312132915437,
+      "sha256": "99b248062a0b1197bdb80e8f85a125a0d43d690e306fc55e3734f20c0f813e9c"
+    }
+  }
+}

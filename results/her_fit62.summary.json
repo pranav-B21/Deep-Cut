@@ -1,0 +1,73 @@
+{
+  "name": "her_fit62",
+  "kind": "her_selector_train",
+  "split": "train",
+  "prompts": 62,
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "adapters/her_proposal",
+  "date": "2026-12-14T11:59:36-08:00",
+  "commit": "75b8bbcc9ab21ef87d31707dd345a2e5742b1815",
+  "pool": "her_proposal_train62",
+  "config": {
+    "steps": 300,
+    "batch_size": 64,
+    "lr": 0.003,
+    "seed": 0
+  },
+  "sensitivity_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "gem_prompts": {
+    "strict": 55,
+    "semi_strict": 55
+  },
+  "originals": {
+    "valid": {
+      "episodes": 496,
+      "successes": 437,
+      "unique_successes": 169
+    },
+    "deepcut": {
+      "episodes": 496,
+      "successes": 390,
+      "unique_successes": 126
+    },
+    "gem": {
+      "episodes": 992,
+      "successes": 371,
+      "unique_successes": 72
+    }
+  },
+  "relabeled": {
+    "valid": {
+      "episodes": 187,
+      "successes": 187,
+      "unique_successes": 51
+    },
+    "deepcut": {
+      "episodes": 379,
+      "successes": 379,
+      "unique_successes": 89
+    },
+    "gem": {
+      "episodes": 0,
+      "successes": 0,
+      "unique_successes": 0
+    }
+  },
+  "arms": {
+    "ordinary": {
+      "loss_first_20": 0.6431951475723144,
+      "loss_last_20": 0.42702404141771744,
+      "sha256": "e5a69149494400047995017de6989a991a653285ac6b5d4035224bea2509b4b5"
+    },
+    "her": {
+      "loss_first_20": 0.6187276219290887,
+      "loss_last_20": 0.2552689822761872,
+      "sha256": "4fbfd40e7e26af3a26b1379ae2eedad1f2dcbdc4c9a6833afb623a4a0e3014c0"
+    }
+  }
+}

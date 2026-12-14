@@ -1,0 +1,27 @@
+{
+  "name": "her_proposal_train62",
+  "kind": "her_candidates",
+  "split": "train",
+  "prompts": 62,
+  "date": "2026-12-14T11:59:23-08:00",
+  "commit": "75b8bbcc9ab21ef87d31707dd345a2e5742b1815",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "adapters/her_proposal",
+  "adapter_sha256": "fbf33b83e8921a82f9500e0b18b6b109dba1466c40eb4a67b5f2eb7f9fe9d1ad",
+  "samples": 32,
+  "seed": 0,
+  "style": "gem",
+  "temp": 0.7,
+  "top_p": 0.95,
+  "max_tokens": 32,
+  "generation_seconds": 91.97,
+  "gem_prompts": {
+    "strict": 55,
+    "semi_strict": 55
+  },
+  "gem_recall_at_32": {
+    "strict": 0.8870967741935484,
+    "semi_strict": 0.8870967741935484
+  },
+  "sha256": "8c599404db5a80a6e7502702ed6df6b5cf9089149ee762e8cb8d62364627f8f8"
+}

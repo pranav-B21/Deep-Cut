@@ -176,10 +176,15 @@ items 3-5 (DPO, gem-weighted RFT, reasoning traces), which are the steps meant t
 | Exact sheet match is the only gem indicator | One gem in a sheet of hundreds to thousands of answers, so the signal is binary and rare. No denser gem-likeness score exists | Optional: a training-time score applied only to on-sheet answers, such as the Stage 0 probe in [steering-vector.md](steering-vector.md) or a DPO adapter's implicit reward. Scoring only valid answers keeps it from paying for invention |
 | The trainer's prompt set | `grpo_train.py` uses all 755 train prompts, including the 84 dev prompts, so an RL adapter would be contaminated on dev. It has a maximum sheet size (`--sheet-cap`) but no minimum | Train on dev-train only while iterating. Add a 1,000-answer minimum for the "not on sheet" penalty (`GOAL.md` data rule). That leaves 62 dev-train prompts with 98 gems, so 300 groups revisit each prompt about 5 times |
 
+## Goal-conditioned selection with hindsight replay
+
+On Dec 14, we trained two one-step value models on 1,984 actions from 62 prompts. With the Deep Cut
+goal, HER selected 3 qualifying answers on 84 dev prompts and ordinary replay selected 2. The
+paired 95% interval included zero and all four other seeds tied. We stopped before distillation.
+See the [design](goal-conditioned-rl.md) and [training report](../ideas/her-training.md).
+
 ## Not yet run
 
-- [Goal-conditioned RL with hindsight experience replay](goal-conditioned-rl.md) will test answer
-  selection with a separate off-policy learner. The prior Wikipedia experiment used frozen weights.
 - Dr. GRPO from the 7B list RFT (`q7b4_rft_list_it100`). Planned in entries 007, 008 and 010, never run. Set up
   Dec 13 on branch `grpo-7b` ([ideas/grpo-7b.md](../ideas/grpo-7b.md), `scripts/run_grpo_7b.sh`, the 1.5B run's
   exact settings) and put on hold by the human before it started: deferred to the runner under `GOAL.md`'s RL gate.

@@ -23,7 +23,6 @@ when the 7B training starts, around 13:45-14:00.
 
 | Track | Doc | Waiting on | State |
 |---|---|---|---|
-| Goal-conditioned RL with hindsight experience replay (HER) | [goal-conditioned-rl.md](goal-conditioned-rl.md) | Measure training `gem_recall@32` against the 10% RL gate | Next in this track. Compare answer selection with and without HER on identical candidate sets. |
 | M0 test baseline of `q7b4_rft_list_it100` | [evaluation.md](evaluation.md) | Test lock, until after Dec 19, 17:40 PT | Dev and val numbers exist. Regenerate the lost val 40-miss invention export in the same run |
 | Gem-weighted RFT (`GOAL.md` item 4) | [rejection-sampling.md](rejection-sampling.md) | Feasibility gate | Code exists; RFT made the best model so far |
 | Fine-tuning a model bigger than 7B | [bigger-models.md](bigger-models.md) | Gate must pass | New plan, Dec 13 |
@@ -43,6 +42,7 @@ when the 7B training starts, around 13:45-14:00.
 
 | Track | Doc | Outcome |
 |---|---|---|
+| Goal-conditioned RL with hindsight experience replay (HER) | [Plan](goal-conditioned-rl.md) and [training report](../ideas/her-training.md) | Inconclusive. HER picked 3/84 Deep Cut+ answers versus 2/84 with ordinary replay. Four more seeds tied. No gem hits or distillation. |
 | Goal-conditioned Wikipedia search, 7B | [goal-conditioned-rl.md](goal-conditioned-rl.md#goal-conditioned-wikipedia-exploration) | Under the Deep Cut goal, adaptive search found qualifying titles on 38/84 dev prompts versus 29/84 for fixed search. First-answer hits were 10 versus 12, with no clear winner. No gem hits. |
 | Plain SFT on sheet answers, 1.5B (`sft_all`, `sft_high`) | [sft.md](sft.md) | Negative. Validity fell from 51% to 13% and about 61% of guesses were invented |
 | Base models and prompts, 1.5B and 7B | [base-models.md](base-models.md) | Baselines set. The 7B knows more; the obscure prompt trades validity for rarity; the gem sits near the 35th percentile of its sheet |

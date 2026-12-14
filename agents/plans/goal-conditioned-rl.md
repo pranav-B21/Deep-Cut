@@ -1,16 +1,21 @@
 # Goal-conditioned reinforcement learning with hindsight experience replay
 
-**Next experiment in this track.** Can the model learn to choose a better first answer from the
-candidates it already finds? Test hindsight experience replay (HER) on answer selection first.
-The [Wikipedia exploration study](#goal-conditioned-wikipedia-exploration) is complete. HER training
-has not started.
+**Dec 14, 2026 · Training complete, result inconclusive.** On 84 dev prompts, the selector
+trained with hindsight experience replay (HER) chose 3 Deep Cut+ answers versus 2 with ordinary
+replay. The paired gain was 1.19 percentage points (95% CI 0.00 to 3.57). Four further seeds tied
+at 2 each. Only one candidate set contained a gem. No method selected it. We stopped before
+distillation and left the standalone player unchanged. See the [training report](../ideas/her-training.md)
+and [paired results](../../results/her_dev84.summary.json).
+
+The [Wikipedia exploration study](#goal-conditioned-wikipedia-exploration) motivated this experiment.
+The selectors used model-generated candidates without Wikipedia.
 
 With the Deep Cut goal, adaptive search found a qualifying title on 38 of 84 prompts. The model
 submitted one of those titles on only 9. Holding the candidates fixed lets us test selection without
 also changing what the search finds. Gem coverage is a separate problem. Only four prompts had a
 designated gem anywhere in the cached page links.
 
-## Next experiment
+## Selector experiment design
 
 ### Check the available training signal
 
@@ -150,8 +155,8 @@ Only four prompts had an exact gem anywhere in the cached page links, and only o
 reachable through the three search actions.
 
 Under the Deep Cut goal, the model submitted an exact qualifying title on 9 of the 38 prompts where
-adaptive search supplied one, versus 8 of 29 for fixed search. This is why the [next experiment](#next-experiment)
-holds the candidate list constant.
+adaptive search supplied one, versus 8 of 29 for fixed search. This motivated [holding the candidate list constant](#selector-experiment-design)
+in the replay comparison.
 
 The full report and data are on branch `codex/wiki-goals` at `ee2def2`. The four-prompt pilot
 (`wiki_goals_pilot4`) overlaps the full run and adds no independent observations.

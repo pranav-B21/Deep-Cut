@@ -826,3 +826,23 @@ samples. Use 1.5B Instruct, 64 steps of rank-16 LoRA at 0.00015, batch 16,
 seed 0, with monitoring prompts from the remaining train partition. Allow
 roughly 5 minutes of GPU time plus train and dev sampling. Selection uses
 only train recall. This check measures in-sample availability, not transfer.
+
+### Completed selector training and evaluation
+
+The 1.5B proposal trained on 241 examples. After her_proposal_smoke4 and
+her_proposal_fit4, her_proposal_train62 reached 55/62 gem recall at 32.
+These prompts were in the supervised fit. The separate 30B her_pool_dev84
+run finished with gems on 2/84 and supplied no examples for training.
+
+her_fit62 trained ordinary and HER selectors on identical 1,984 logged
+actions, with 566 hindsight copies available to HER. Saved five matched
+pairs of checkpoints under `adapters/her_fit62`. On her_proposal_dev84,
+only 20/84 pools had a Deep Cut+ and one had a gem. Under the Deep Cut
+goal, her_dev84 scored 3/84 for HER, 2/84 for ordinary replay and 2/84 for
+the frozen generator. HER gained 1.19 percentage points (paired 95% CI
+0.00 to 3.57). All other seeds tied at 2/84. No gem hits.
+
+Inconclusive. No distillation, promotion, validation or test evaluation.
+Next, check out-of-fold training coverage to distinguish memorization
+from generation on new prompts. See the [report](ideas/her-training.md)
+and [dev summary](../results/her_dev84.summary.json).

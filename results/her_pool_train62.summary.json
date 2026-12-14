@@ -1,0 +1,27 @@
+{
+  "name": "her_pool_train62",
+  "kind": "her_candidates",
+  "split": "train",
+  "prompts": 62,
+  "date": "2026-12-14T11:49:21-08:00",
+  "commit": "38ade8661f9865bbd0a4a12c49388fcedcdca765",
+  "base_model": "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit",
+  "adapter": "adapters/dpo_q30b_gem_v1",
+  "adapter_sha256": "57264671e5b5eea215eab43d35651f735bf9573410202455ab62a6ae0485d3be",
+  "samples": 32,
+  "seed": 0,
+  "style": "gem",
+  "temp": 0.7,
+  "top_p": 0.95,
+  "max_tokens": 32,
+  "generation_seconds": 240.48,
+  "gem_prompts": {
+    "strict": 5,
+    "semi_strict": 5
+  },
+  "gem_recall_at_32": {
+    "strict": 0.08064516129032258,
+    "semi_strict": 0.08064516129032258
+  },
+  "sha256": "5feaab4c83e0c1a610d05e51b41b6be1398292a5d8564363715f84c8bb15f439"
+}
