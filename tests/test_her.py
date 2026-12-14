@@ -47,3 +47,34 @@ def test_paired_sampling_and_goal_heads():
     scores = predict(params, x)[0]
     assert np.isfinite(losses).all() and losses[-1] < losses[0]
     assert scores[0, 1] > scores[1, 1] and scores[1, 2] > scores[0, 2]
+
+
+def test_evaluation_keeps_unreachable_prompts_in_denominator():
+    from scripts.her_eval import evaluate
+    pools = [dict(key=k, answers=["Apple", "Pear"]) for k in ("a", "b")]
+    sheets = {"a": {"Pear": ("deepcut", 85)}, "b": {"Apple": ("rare", 60)}}
+    actions = {"her": np.ones((2, 3), dtype=int), "ordinary": np.zeros((2, 3), dtype=int)}
+    result = evaluate(pools, sheets, actions, "semi_strict")
+    assert result["her"]["deepcut"]["hits"] == 1
+    assert result["her"]["deepcut"]["conversion"] == 1
+    assert result["her"]["deepcut"]["deepcut+@1"][0] == .5
+    assert result["her"]["gem"]["conversion"] is None
+    assert result["her_minus_ordinary"]["deepcut"]["deepcut+@1"][0] == .5
+    assert result["her_minus_ordinary"]["deepcut"]["valid@1"][0] == 0
+    assert result["deepcut_gained_lost"] == [1, 0]
+
+
+def test_pool_validation_rejects_leakage(tmp_path, monkeypatch):
+    from scripts import her_train
+    import hashlib
+    import json
+    monkeypatch.setattr(her_train, "RESULTS", tmp_path)
+    candidate = dict(key="devkey", prompt="Fruit", answers=["Apple"]*32, logp=[-1.]*32)
+    raw = json.dumps(candidate).encode()
+    (tmp_path / "p.jsonl").write_bytes(raw)
+    (tmp_path / "p.summary.json").write_text(json.dumps(dict(split="dev", sha256=hashlib.sha256(raw).hexdigest())))
+    with pytest.raises(ValueError, match="provenance"):
+        her_train.load_pools("p", "train", ["devkey"], {"devkey": "Fruit"})
+    with pytest.raises(ValueError, match="canonical"):
+        her_train.load_pools("p", "dev", ["wrongkey"], {"devkey": "Fruit"})
+    assert her_train.load_pools("p", "dev", ["devkey"], {"devkey": "Fruit"})[0] == [candidate]
