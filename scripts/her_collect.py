@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--split", choices=["train", "dev"], default="train")
     parser.add_argument("--limit", type=int, choices=[4])
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--proposal", action="store_true", help="Use the supervised 1.5B warm start")
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Choose an alphanumeric name")
@@ -54,7 +55,9 @@ def main():
 
     import mlx.core as mx
     from mlx_lm import load
-    model, tokenizer = load(MODEL, adapter_path=str(ADAPTER))
+    base = "Qwen/Qwen2.5-1.5B-Instruct" if args.proposal else MODEL
+    adapter = ROOT / "adapters/her_proposal" if args.proposal else ADAPTER
+    model, tokenizer = load(base, adapter_path=str(adapter))
     mx.random.seed(args.seed)
     start = time.monotonic()
     counts = {"strict": 0, "semi_strict": 0}
@@ -73,12 +76,12 @@ def main():
             mx.clear_cache()
             if i % 8 == 0 or i == len(keys):
                 print(i, len(keys), counts, round(time.monotonic()-start, 1), flush=True)
-    with (ADAPTER / "adapters.safetensors").open("rb") as data:
+    with (adapter / "adapters.safetensors").open("rb") as data:
         sha = hashlib.file_digest(data, "sha256").hexdigest()
     summary = dict(name=args.name, kind="her_candidates", split=args.split, prompts=len(keys),
                    date=datetime.now().astimezone().isoformat(timespec="seconds"),
                    commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-                   base_model=MODEL, adapter=str(ADAPTER.relative_to(ROOT)), adapter_sha256=sha,
+                   base_model=base, adapter=str(adapter.relative_to(ROOT)), adapter_sha256=sha,
                    samples=DRAWS, seed=args.seed, style="gem", temp=0.7, top_p=0.95, max_tokens=32,
                    generation_seconds=round(time.monotonic()-start, 2), gem_prompts=counts,
                    gem_recall_at_32={k: v / len(keys) for k,v in counts.items()},

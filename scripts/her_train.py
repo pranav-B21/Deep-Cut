@@ -69,7 +69,8 @@ def main():
                    base_model=source["base_model"], adapter=source["adapter"],
                    date=datetime.now().astimezone().isoformat(timespec="seconds"),
                    commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-                   pool=args.pool, config=config, gem_prompts=counts, originals=stats(originals, pools),
+                   pool=args.pool, config=config, sensitivity_seeds=list(range(args.seed+1, args.seed+5)),
+                   gem_prompts=counts, originals=stats(originals, pools),
                    relabeled=stats(hindsight, pools), arms={})
     dest.mkdir(parents=True)
     with (dest / "episodes.jsonl").open("x") as out:
@@ -85,6 +86,11 @@ def main():
         np.savez(path, **params)
         with np.load(path) as saved:
             np.testing.assert_allclose(predict(params, x), predict(saved, x))
+        # Sensitivity seeds vary the optimizer batches and initialization only.
+        for offset in range(1, 5):
+            repeat, _ = fit(x, originals, hindsight, her=arm == "her",
+                            **dict(config, seed=args.seed + offset))
+            np.savez(dest / f"{arm}_plus{offset}.npz", **repeat)
         summary["arms"][arm] = dict(loss_first_20=float(np.mean(losses[:20])),
                                     loss_last_20=float(np.mean(losses[-20:])),
                                     sha256=hashlib.sha256(path.read_bytes()).hexdigest())

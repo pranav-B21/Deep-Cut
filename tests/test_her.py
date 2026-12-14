@@ -78,3 +78,13 @@ def test_pool_validation_rejects_leakage(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="canonical"):
         her_train.load_pools("p", "dev", ["wrongkey"], {"devkey": "Fruit"})
     assert her_train.load_pools("p", "dev", ["devkey"], {"devkey": "Fruit"})[0] == [candidate]
+
+
+def test_her_can_never_make_an_unobserved_gem():
+    for g in range(3):
+        for points in [0, 10, 15, 30, 60, 85, 100]:
+            e = Episode(0, 2, g, points)
+            r = e.hindsight()
+            if r:
+                assert r.goal < g and r.goal < 2 and e.reward == 0
+                assert (r.pool, r.action, r.points, r.reward) == (0, 2, points, 1)

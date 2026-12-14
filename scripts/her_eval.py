@@ -139,6 +139,16 @@ def main():
                   seed=info["seed"], goals=GOALS)
     for mode in ("semi_strict", "strict"):
         report[mode] = evaluate(pools, sheets, actions, mode)
+    report["sensitivity"] = []
+    for offset, seed in enumerate(train.get("sensitivity_seeds", []), 1):
+        alternate = {}
+        for arm in ("ordinary", "her"):
+            with np.load(ROOT / "adapters" / args.fit / f"{arm}_plus{offset}.npz") as params:
+                alternate[arm] = predict(params, x).argmax(axis=1)
+        m = evaluate(pools, sheets, alternate, "semi_strict")
+        report["sensitivity"].append(dict(seed=seed, ordinary=m["ordinary"]["deepcut"]["hits"],
+                                          her=m["her"]["deepcut"]["hits"],
+                                          delta=m["her_minus_ordinary"]["deepcut"]))
     delta = report["semi_strict"]["her_minus_ordinary"]["deepcut"]
     report["distill"] = delta["deepcut+@1"][1] > 0 and delta["valid@1"][0] >= -.02
     with path.open("x") as out:

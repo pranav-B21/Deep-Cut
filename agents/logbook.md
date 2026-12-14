@@ -810,3 +810,19 @@ from failed gem attempts improves Deep Cut+ selection on identical candidate
 sets. Start with four train prompts, then 62 eligible train prompts using
 the clean 30B DPO warm start. Estimate 15–30 minutes of local generation
 and under a minute of CPU value fitting. No change to the deployed player.
+
+### Training signal check, first generator
+
+her_pool_smoke4 produced a gem on 1/4. her_fit_smoke4 verified both small
+value networks on CPU with 128 actions and 16 hindsight copies.
+her_pool_train62 produced 14 gem draws on only 5/62 prompts (8.1% under
+either matcher), below the 7/62 criterion. Deep Cut+ coverage was 51/62.
+No full run from this generator without an explicit exception.
+
+Fallback hypothesis: a small supervised proposal trained on clean training
+gems plus up to three accepted Rare or Deep Cut teacher draws per prompt
+can provide a less sparse replay pool. Freeze it before drawing unfiltered
+samples. Use 1.5B Instruct, 64 steps of rank-16 LoRA at 0.00015, batch 16,
+seed 0, with monitoring prompts from the remaining train partition. Allow
+roughly 5 minutes of GPU time plus train and dev sampling. Selection uses
+only train recall. This check measures in-sample availability, not transfer.
