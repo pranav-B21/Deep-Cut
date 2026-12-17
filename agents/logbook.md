@@ -885,3 +885,9 @@ Docs only, no runs. Branch `krillion-rules`.
 
 **Next** Check whether `wordfreq` Zipf scores predict tier on train sheets (CPU only). If they do, they could
 label answers on small sheets where absence means unknown.
+
+## 2026-12-17 · Claude Code · [Clean 7B list-RFT control](ideas/rft-clean657.md) · branch `rft-clean657`
+
+Started. The champion's recipe trained only on dev-train prompts (315 lists, 24 held out for monitoring), checkpoints
+100 and 200 evaluated on dev against `k61_base84`. Hypothesis, expected effect and decision rule are in the idea
+note. Running alongside CPU-only Wave 1 work (audit labels, gem-rank length check, wordfreq-vs-tier, docs).
