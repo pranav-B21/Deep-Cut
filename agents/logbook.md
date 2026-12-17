@@ -962,3 +962,11 @@ wrong prompt barely changes the ranking. DPO on dev-train gem pairs taught a mos
 that transfers to unseen dev gems, with length controlled: most of its gain disappears under the wrong prompt. So
 preference training can teach gem taste in ranking. It did not show up in generation (gem_recall@32 2/84, validity
 42% → 16%), so the next question is how to keep the ranking gain without the validity collapse.
+
+## 2026-12-17 · Claude Code · M0 test baseline prepared (not run) · branch `m0-test`
+
+`dev_control.py --split test` now exists behind `GOAL.md`'s lock: it refuses before 2026-12-19 17:40:22 PT, needs
+`--test-reason`, forbids `--limit` and `--against`, and appends to the new `results/TEST_LEDGER.md`.
+`scripts/run_m0_test.sh` evaluates the champion `q7b4_rft_list_it100` once on the 128 test prompts (list, temp 0.7,
+32 samples, `semi_strict`, the val protocol of `k63_hist61`), which also writes the 40 misses for the invention audit
+that replaces the lost `k63_hist61` labels. Run it after the unlock.

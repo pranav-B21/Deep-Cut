@@ -1,4 +1,4 @@
-"""Compare MLX checkpoints and base models on dev (or val). No test mode exists here."""
+"""Compare MLX checkpoints and base models on dev or val; test only behind GOAL.md's lock (--split test)."""
 
 import argparse
 import datetime as dt
@@ -17,6 +17,8 @@ from krillion.match import SheetMatcher
 from krillion.prompts import clean_output, parse_final_list
 
 DEFAULT_MODEL = "mlx-community/Qwen2.5-7B-Instruct-4bit"
+# GOAL.md: test at most once per 7 days; the last test replay was Dec 12, so the M0 baseline unlocks then.
+TEST_UNLOCK = dt.datetime.fromisoformat("2026-12-19T17:40:22-08:00")
 
 
 def load_dev(limit, seed):
@@ -42,9 +44,9 @@ def load_dev(limit, seed):
 def load_split(split, limit, seed):
     if split == "dev":
         return load_dev(limit, seed)
-    if split != "val":
-        raise ValueError("dev_control supports only dev and val")
-    keys = load_splits()["val"]
+    if split not in ("val", "test"):
+        raise ValueError("Unknown split")
+    keys = load_splits()[split]
     if limit:
         keys = random.Random(seed).sample(keys, limit)
     sheets = {key: {} for key in keys}
@@ -100,7 +102,7 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--adapter")
-    parser.add_argument("--split", default="dev", choices=["dev", "val"])
+    parser.add_argument("--split", default="dev", choices=["dev", "val", "test"])
     parser.add_argument("--style", default="list", choices=["list", "gem", "obscure", "plain"])
     parser.add_argument("--max-tokens", type=int, default=80)
     parser.add_argument("--samples", type=int, help="Samples per prompt (default: 1 if temp==0 else 32)")
@@ -110,7 +112,12 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--temp", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--test-reason", help="Required with --split test; logged in results/TEST_LEDGER.md")
     args = parser.parse_args()
+    if args.split == "test":
+        now = dt.datetime.now().astimezone()
+        if now < TEST_UNLOCK or not args.test_reason or args.limit or args.against:
+            parser.error(f"test is locked until {TEST_UNLOCK.isoformat()}, needs --test-reason, no --limit/--against")
 
     if not args.name.replace("_", "").isalnum() or not np.isfinite(args.temp) or args.temp < 0:
         parser.error("Invalid run name or temperature")
@@ -210,6 +217,11 @@ def main():
         json.dump(dict(run, by_prompt=rows), stream, indent=2)
     with (ROOT / "results/LEDGER.jsonl").open("a") as stream:
         stream.write(json.dumps(run) + "\n")
+    if args.split == "test":
+        with (ROOT / "results/TEST_LEDGER.md").open("a") as stream:
+            stream.write(f"- {run['date']} · `{args.name}` · adapter `{args.adapter}` · {args.test_reason} · "
+                         f"valid@1 {run['metrics']['valid@1'][0]:.4f}, deepcut+@1 {run['metrics']['deepcut+@1'][0]:.4f}, "
+                         f"gem@1 {run['metrics']['gem@1'][0]:.4f}\n")
     print(json.dumps(run, indent=2))
 
 
