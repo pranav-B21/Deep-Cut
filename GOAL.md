@@ -2,22 +2,27 @@
 
 Read this file, `CLAUDE.md`, the last entries of `agents/logbook.md`, and `results/CHAMPION.json` at the start of every
 iteration. Where this file and `CLAUDE.md` disagree, this file wins (see "Corrections" at the end).
-Only the human edits this file.
+Only the human edits this file. (2026-12-17: the target change below was written by Claude Code at the human's
+explicit instruction, after Checkpoint 1 in `agents/next_steps.md`.)
 
 ## Objective
 
-Fine-tune a **local open-weight model** so that, given a held-out Krillion prompt, **the single answer it submits is the
-prompt's designated 100-point "One in a Krillion" gem** as often as possible, without inventing answers and without
-losing validity or Deep Cut rate.
+Fine-tune a **local open-weight model** so that, given a held-out Krillion prompt, **the single answer it submits is
+a real Deep Cut or better (≥ 85 points)** as often as possible, without inventing answers or losing validity. Naming
+the designated 100-point gem is the research stretch goal.
+
+Why the change (Dec 17): a frontier model answering from memory gets gem@1 6.0% on dev, every local model ~0.1%, so a
+5% gem target is a frontier-knowledge target; the gem is hand-picked for fun and worth only 15 points more than a Deep
+Cut; and ~96% of accepted answers on held-out sheets are Deep Cuts (`agents/krillion-game.md`).
 
 **Done** when, on the `test` split:
-- `gem@1` ≥ **5%**, with a 95% bootstrap lower bound > 1%;
-- `valid@1` and `deepcut+@1` no worse than the M0 champion's test values;
+- `deepcut+@1` ≥ **20%**, with the paired CI against the M0 champion's test value excluding 0;
+- `valid@1` no worse than the M0 champion's test value;
 - invention rate on a 40-miss audit no worse than the M0 champion.
 
-Stretch: `gem@1` ≥ 10%. For scale: across all runs before this goal, 2 of 65,399 guesses were gems (0.003%).
-The targets were set before the gem rank had been measured. The agent may argue in the logbook that a target is wrong,
-but must not change it.
+Stretch: `gem@1` ≥ 5% with a 95% bootstrap lower bound > 1% (the original target). For scale: across all runs before
+Dec 12, 2 of 65,399 guesses were gems (0.003%). The agent may argue in the logbook that a target is wrong, but must
+not change it.
 
 ## The deliverable
 
@@ -36,17 +41,16 @@ Paired bootstrap for comparisons.
 
 | metric | definition | role |
 |---|---|---|
-| `gem@1` | P(submitted answer is a `krillion`-tier entry). Per prompt, estimated from 32 independent generations at the deployment decoding settings (the single greedy output if temperature is 0), then averaged over prompts. | **north star** |
-| `gem_rank` | Per prompt, score the gem(s) and up to 2,000 other sheet answers (fixed-seed sample) by the model's total log-probability of writing that exact string as its first answer, in the deployment format (thinking disabled). Report the median gem percentile, estimated recall@10 and @100 (percentile × sheet size), and MRR. | **dev metric**: continuous, moves before hits appear |
+| `deepcut+@1` | Submitted answer scores ≥ 85. Per prompt, estimated from 32 independent generations at the deployment decoding settings (the single greedy output if temperature is 0), then averaged over prompts. | **north star** |
+| `gem@1` | P(submitted answer is a `krillion`-tier entry), estimated the same way. | stretch |
+| `gem_rank` | Per prompt, score the gem(s) and up to 2,000 other sheet answers (fixed-seed sample) by the model's total log-probability of writing that exact string as its first answer, in the deployment format (thinking disabled). Report the median gem percentile, estimated recall@10 and @100 (percentile × sheet size), and MRR. Base models score at the level of a length-only ranker; use the length-banded `gem_rank_lm` (`scripts/gem_rank_lm.py`) with its shuffled-prompt control for gem-taste claims. | dev metric for the gem stretch |
 | `gem_recall@32` | Share of prompts where any of the 32 generations is a gem. | shows whether the model can produce gems at all |
 | `valid@1` | Submitted answer is on the sheet. | guardrail |
-| `deepcut+@1` | Submitted answer scores ≥ 85. | guardrail |
 | `invented@1` | Miss rate × share of misses labeled `I`, from a 40-miss audit (labels in `CLAUDE.md`, `"labeler": "agent"`). | guardrail |
 | `game_score` | Points of the first valid answer among the first 5 distinct answers, per prompt and per 7-prompt day. | secondary |
 
-**Champion promotion** (on `val`): the candidate beats the champion on `gem@1` with a paired CI excluding 0. While
-both are near 0, a `gem_rank` median-percentile improvement with a paired CI excluding 0 counts instead. In both
-cases every guardrail must hold (point estimate at most 2 percentage points below the champion; invention no higher).
+**Champion promotion** (on `val`): the candidate beats the champion on `deepcut+@1` with a paired CI excluding 0
+(or on `gem@1`, if both are well above 0). Every guardrail must hold (point estimate at most 2 percentage points below the champion; invention no higher).
 Record the champion in `results/CHAMPION.json` (adapter path, base model, decoding settings, run names, metrics, commit).
 
 ## Milestones
@@ -55,8 +59,8 @@ Record the champion in `results/CHAMPION.json` (adapter path, base model, decodi
   `results/LEDGER.jsonl` (one line per evaluation: run, split, metrics, date, commit). Measure the current champion,
   `adapters/q7b4_rft_list_it100` on `mlx-community/Qwen2.5-7B-Instruct-4bit`, on dev and val, then **once on test**.
   That test result is the baseline.
-- **M1:** `gem_recall@32` ≥ 15% on val (the model sometimes produces the gem).
-- **M2:** `gem@1` ≥ 2% on val, guardrails holding.
+- **M1:** `deepcut+@1` ≥ 15% on val, guardrails holding (the M0 champion has 9.3%).
+- **M2:** `deepcut+@1` ≥ 20% on val, guardrails holding.
 - **M3 = Done** (above), confirmed on test.
 
 Write a logbook entry and update `README.md`'s results table and `agents/next_steps.md` at each milestone.
