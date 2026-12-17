@@ -53,7 +53,7 @@ step:
 
 | Risk | Mitigation |
 |---|---|
-| Krillion sparsity (about 1 per sheet) | Shape the reward with Deep Cut, keep β small, report Krillion hits separately |
+| Krillion sparsity (about 1 per sheet; counts in [krillion-game.md](../krillion-game.md#the-gem-one-in-a-krillion)) | Shape the reward with Deep Cut, keep β small, report Krillion hits separately |
 | Invention (the `sft_high` failure) | Invalid penalty, start from RFT, audit misses |
 | Matcher gaming | Strict or semi-strict matching in training, hand audits |
 | Sheet-size shift (train median 120, test 3,870) | Size-matched ablation. The 500-answer cap was later removed |

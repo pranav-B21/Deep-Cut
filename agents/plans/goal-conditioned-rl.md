@@ -15,7 +15,7 @@ designated gem anywhere in the cached page links.
 ### Check the available training signal
 
 Use the 657 training keys in `data/dev.json`, excluding dev, validation, test and dropped duplicates.
-The [project rules](../../GOAL.md) restrict RL to sheets with at least 1,000 answers. A Dec 13 check
+The [project rules](../../GOAL.md) restrict RL to sheets with at least 1,000 answers (why: [krillion-game.md](../krillion-game.md#the-dataset-we-use)). A Dec 13 check
 of the editorial sheets and the local `wiki_v4/evidence.jsonl` yielded these counts.
 
 | Training data | Prompts | Deep Cut pairs | Gem pairs |

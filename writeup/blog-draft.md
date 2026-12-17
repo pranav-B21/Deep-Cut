@@ -119,7 +119,8 @@ By December, 2 gems in 65,399 guesses was the whole record, across every model a
 Then I looked at how the game picks its gems. As far as I can tell from the game's rules, the gem isn't simply the rarest
 answer. It's an editor's pick of a satisfying, often funny find. Gems in the data include a chicken-poop skincare
 brand, Prancercise and *Til Death Do Us Blart*. [Confirm how tiers and gems are assigned from the official site.
-The source so far is second-hand, and an earlier version of this project assumed tiers came from player counts.]
+The source so far is second-hand, and an earlier version of this project assumed tiers came from player counts.
+What we know and where it comes from: agents/krillion-game.md.]
 
 That matters in two ways. Rarity alone won't find the gem, so training toward "more obscure" is aiming at the wrong
 target. And for points, the gem barely matters. A Deep Cut pays 85 and the gem 100, so hitting the gem 2% of the

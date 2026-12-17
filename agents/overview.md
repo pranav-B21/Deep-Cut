@@ -17,6 +17,8 @@ restated on Dec 12 as the gem-in-the-weights goal above. Work from the earlier p
 
 ## 2. Facts about the game and data that shape everything
 
+Summary only. Sources, measurements and open questions are in [krillion-game.md](krillion-game.md).
+
 | fact | consequence |
 |---|---|
 | Tiers are editorial. Each prompt has one designated gem, picked as a satisfying or funny find, not just the rarest answer. | Gems need knowledge plus taste. Word frequency, length and small embeddings don't find them (entry 013). |
@@ -112,11 +114,13 @@ Out of scope under the current goal:
 
 Process docs:
 
-14. `GOAL.md` is the standing objective and rules (human-edited only); `scripts/iteration_goal.md` is the brief each Codex session gets; `agents/release.md` covers packaging.
+14. `agents/krillion-game.md` is the reference for the game's rules, tiers, matching and dataset facts.
+15. `GOAL.md` is the standing objective and rules (human-edited only); `scripts/iteration_goal.md` is the brief each Codex session gets; `agents/release.md` covers packaging.
 
 ## 8. Known loose ends
 
 - The README "Status" section and results table still describe Dec 1.
-- `CLAUDE.md` says tiers come from player counts. `GOAL.md` corrects this (tiers are editorial), but `CLAUDE.md` itself hasn't been fixed.
+- Fixed Dec 17: `CLAUDE.md` said tiers come from player counts. It now matches `GOAL.md` and points to
+  [krillion-game.md](krillion-game.md).
 - `agents/next_steps.md` still describes the Nov 30 plan.
 - The main checkout has many uncommitted changes, and the Codex runner branches its experiments from the committed tip of `rl-plan-optimized`, so uncommitted files reach it only if they are copied in.
