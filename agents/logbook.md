@@ -962,3 +962,8 @@ wrong prompt barely changes the ranking. DPO on dev-train gem pairs taught a mos
 that transfers to unseen dev gems, with length controlled: most of its gain disappears under the wrong prompt. So
 preference training can teach gem taste in ranking. It did not show up in generation (gem_recall@32 2/84, validity
 42% → 16%), so the next question is how to keep the ranking gain without the validity collapse.
+
+## 2026-12-17 · Claude Code · Wave 2 E: [Deep-Cut-first RFT round 2](ideas/rft-dc-first.md) · branch `rft-dc-first`
+
+Started after Checkpoint 1 (the human approved E and F). Hypothesis, expected effect, method and decision rule are
+in the idea note. Shared pool: the control's own lists on the 657 dev-train prompts (branch `wave2-pool`).
