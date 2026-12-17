@@ -896,3 +896,14 @@ Cuts. **Conclusion:** for training data the bottleneck is validity, not tier. A 
 be treated as ~85 (Zipf ≤ 2.0: precision 0.97 for Deep Cut) or ~81 otherwise. Zipf must never replace an
 existence check, since invented strings also score Zipf 0. Side finding: `phrase_zipf` strips accented letters
 ("Mbappé" → "mbapp"), affecting 3.3% of train answers.
+
+## 2026-12-17 · Claude Code (subagent) · [Gem rank vs length](ideas/gem-rank-length.md)
+
+CPU only. Rebuilt every run's exact gem-rank candidate sets (counts match the summaries) and compared against
+prompt-blind rankers (character length 34.4%, token count, a string-feature model, word rarity). Untouched 7B, 14B
+and 30B do not beat a length ranker (all paired CIs cross 0). **`dpo_q30b_gem_v1` does:** median 14.2% vs length
+−20.2 points [−36.1, −8.6], vs string features −15.4 [−28.8, −5.0], and its gain over the 30B base holds on
+prompts where the gem is long (23% vs 38%). The Dec 14 conclusion "the gate measured nothing but length" holds for
+base models, not for the DPO adapter. Open: whether DPO learned prompt-specific knowledge or a general "gem-looking
+string" prior. Next: length-banded metric `gem_rank_lm` plus a shuffled-prompt control on the GPU (~45-60 min for
+the 30B pair).
