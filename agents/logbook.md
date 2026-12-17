@@ -907,3 +907,13 @@ prompts where the gem is long (23% vs 38%). The Dec 14 conclusion "the gate meas
 base models, not for the DPO adapter. Open: whether DPO learned prompt-specific knowledge or a general "gem-looking
 string" prior. Next: length-banded metric `gem_rank_lm` plus a shuffled-prompt control on the GPU (~45-60 min for
 the 30B pair).
+
+## 2026-12-17 · Claude Code · Length-banded gem rank with a shuffled-prompt control · branch `gem-rank-lm`
+
+Follows [gem-rank-length](ideas/gem-rank-length.md). **Hypothesis:** `dpo_q30b_gem_v1`'s gem-rank gain is
+prompt-specific knowledge, not a learned "gem-looking string" prior. **Test:** score the 30B base and DPO on the same
+dev candidate sets, matched and with each prompt's candidates scored under another dev prompt (fixed derangement);
+`gem_rank_lm` compares each gem only with distractors of similar length (±2 chars; exact-token variant too).
+**Expected:** if knowledge, DPO's matched-minus-shuffled gain is negative with a CI excluding 0 and larger than
+base's; if only a prior, DPO beats base equally with and without the right prompt. **Cost:** ~45-60 min GPU after the
+RFT control finishes. Reproduction check: matched runs should equal the old rank84 rows.
