@@ -1,0 +1,2877 @@
+{
+  "name": "dpo_q30b_gem_v1_lm84",
+  "kind": "gem_rank_lm",
+  "split": "dev",
+  "base_model": "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit",
+  "adapter": "/Users/pranavbelligundu/Documents/GitHub/krillion-bot/adapters/dpo_q30b_gem_v1",
+  "style": "gem",
+  "format": "{answer}",
+  "thinking": false,
+  "cap": 512,
+  "seed": 0,
+  "shuffle_prompts": false,
+  "shuffle_seed": null,
+  "band": {
+    "chars": 2,
+    "min_size": 32,
+    "best_gem": "min over gems"
+  },
+  "prompts": 84,
+  "gems": 101,
+  "distractors": 34087,
+  "metrics": {
+    "percentile": [
+      0.1416015625,
+      0.060546875,
+      0.22420402069372591
+    ],
+    "mrr": [
+      0.07139540718555246,
+      0.03993895645337245,
+      0.11094189346953882
+    ],
+    "recall@10": [
+      0.17857142857142858,
+      0.09523809523809523,
+      0.2619047619047619
+    ],
+    "recall@100": [
+      0.5357142857142857,
+      0.42857142857142855,
+      0.6428571428571429
+    ],
+    "norm_percentile": [
+      0.15168887867647057,
+      0.095703125,
+      0.2516458918539326
+    ],
+    "norm_mrr": [
+      0.09280338448435292,
+      0.044869267729979935,
+      0.14695055319313105
+    ],
+    "norm_recall@10": [
+      0.17857142857142858,
+      0.09523809523809523,
+      0.2619047619047619
+    ],
+    "norm_recall@100": [
+      0.47619047619047616,
+      0.36904761904761907,
+      0.5833333333333334
+    ]
+  },
+  "lm_metrics": {
+    "gem_rank_lm": {
+      "median": [
+        0.1533437826541275,
+        0.0978276455405793,
+        0.2221579305650102
+      ],
+      "mean": [
+        0.2456055592499508,
+        0.19240071907630946,
+        0.30012727659709393
+      ]
+    },
+    "gem_rank_lm_tok": {
+      "median": [
+        0.13294329432943294,
+        0.07691090555014607,
+        0.23390342052313884
+      ],
+      "mean": [
+        0.23880226228482138,
+        0.18803836922275152,
+        0.2925965736211742
+      ]
+    },
+    "norm_gem_rank_lm": {
+      "median": [
+        0.16904761904761906,
+        0.0958904109589041,
+        0.23541666666666666
+      ],
+      "mean": [
+        0.23498826495084607,
+        0.18693756351767316,
+        0.28574228597963836
+      ]
+    },
+    "norm_gem_rank_lm_tok": {
+      "median": [
+        0.12363636363636363,
+        0.0754746835443038,
+        0.23390342052313884
+      ],
+      "mean": [
+        0.23115345276101182,
+        0.18306124204686203,
+        0.2825257691493438
+      ]
+    }
+  },
+  "band_stats": {
+    "gem_rank_lm": {
+      "median_band": 107.0,
+      "p10_band": 35.3,
+      "fallback_prompts": 7
+    },
+    "gem_rank_lm_tok": {
+      "median_band": 81.0,
+      "p10_band": 32.0,
+      "fallback_prompts": 14
+    },
+    "norm_gem_rank_lm": {
+      "median_band": 107.0,
+      "p10_band": 35.3,
+      "fallback_prompts": 7
+    },
+    "norm_gem_rank_lm_tok": {
+      "median_band": 81.0,
+      "p10_band": 32.0,
+      "fallback_prompts": 14
+    }
+  },
+  "scores_file": "dpo_q30b_gem_v1_lm84.scores.jsonl",
+  "seconds": 292.83,
+  "date": "2026-12-17T12:41:06-08:00",
+  "commit": "3ec9e16d747bf3319a8407199d473189031d8638",
+  "script_sha256": "7d4a13fd2aba245c0e8af0bddf72de42a27124bfd9f46cfd5bb202813f007561",
+  "adapter_sha256": "57264671e5b5eea215eab43d35651f735bf9573410202455ab62a6ae0485d3be",
+  "against": "dpo_q30b_gem_v1_rank84",
+  "paired_delta": {
+    "percentile": [
+      0.0,
+      -0.009615384615384609,
+      0.027931611761083747
+    ],
+    "mrr": [
+      -0.015901986824832737,
+      -0.0413442905964481,
+      0.0013555584787061394
+    ],
+    "recall@10": [
+      0.011904761904761918,
+      0.0,
+      0.035714285714285726
+    ],
+    "recall@100": [
+      0.011904761904761862,
+      0.0,
+      0.03571428571428581
+    ],
+    "norm_percentile": [
+      -0.0029411764705882526,
+      -0.010888110632183909,
+      0.01943984759852216
+    ],
+    "norm_mrr": [
+      -0.0019316948846959808,
+      -0.0046575420257268,
+      0.00022732656421647115
+    ],
+    "norm_recall@10": [
+      -0.01190476190476189,
+      -0.035714285714285726,
+      0.0
+    ],
+    "norm_recall@100": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "by_prompt": {
+    "2026-10-18#1": {
+      "percentile": 0.16748768472906403,
+      "mrr": 0.02857142857142857,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.21182266009852216,
+      "norm_mrr": 0.022727272727272728,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.18309859154929578,
+      "norm_gem_rank_lm": 0.21839080459770116,
+      "gem_rank_lm_tok": 0.19444444444444445,
+      "norm_gem_rank_lm_tok": 0.19444444444444445
+    },
+    "2026-10-18#2": {
+      "percentile": 0.39359267734553777,
+      "mrr": 0.005780346820809248,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.42105263157894735,
+      "norm_mrr": 0.005405405405405406,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.49242424242424243,
+      "norm_gem_rank_lm": 0.4621212121212121,
+      "gem_rank_lm_tok": 0.4444444444444444,
+      "norm_gem_rank_lm_tok": 0.4444444444444444
+    },
+    "2026-10-18#3": {
+      "percentile": 0.05078125,
+      "mrr": 0.0011553337154358904,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.0078125,
+      "norm_mrr": 0.007462251501195126,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.03409090909090909,
+      "norm_gem_rank_lm": 0.005681818181818182,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-18#5": {
+      "percentile": 0.2411764705882353,
+      "mrr": 0.023809523809523808,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.16470588235294117,
+      "norm_mrr": 0.034482758620689655,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.2702702702702703,
+      "norm_gem_rank_lm": 0.23333333333333334,
+      "gem_rank_lm_tok": 0.28888888888888886,
+      "norm_gem_rank_lm_tok": 0.28888888888888886
+    },
+    "2026-10-18#6": {
+      "percentile": 0.060546875,
+      "mrr": 0.005274163808111087,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.05859375,
+      "norm_mrr": 0.005449011302441412,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.05142857142857143,
+      "norm_gem_rank_lm": 0.05142857142857143,
+      "gem_rank_lm_tok": 0.06818181818181818,
+      "norm_gem_rank_lm_tok": 0.06818181818181818
+    },
+    "2026-10-19#2": {
+      "percentile": 0.09487179487179487,
+      "mrr": 0.02631578947368421,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.12051282051282051,
+      "norm_mrr": 0.020833333333333332,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.12631578947368421,
+      "norm_gem_rank_lm": 0.1744186046511628,
+      "gem_rank_lm_tok": 0.10101010101010101,
+      "norm_gem_rank_lm_tok": 0.10101010101010101
+    },
+    "2026-10-19#3": {
+      "percentile": 0.00390625,
+      "mrr": 0.2098360655737705,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.0,
+      "norm_mrr": 1.0,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.006329113924050633,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-19#4": {
+      "percentile": 0.1015625,
+      "mrr": 0.003144885875039925,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.28515625,
+      "norm_mrr": 0.0011223688998592656,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.14285714285714285,
+      "norm_gem_rank_lm": 0.19047619047619047,
+      "gem_rank_lm_tok": 0.0975609756097561,
+      "norm_gem_rank_lm_tok": 0.0975609756097561
+    },
+    "2026-10-19#6": {
+      "percentile": 0.06896551724137931,
+      "mrr": 0.14285714285714285,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.11494252873563218,
+      "norm_mrr": 0.09090909090909091,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.11320754716981132,
+      "norm_gem_rank_lm": 0.11320754716981132,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-20#1": {
+      "percentile": 0.031413612565445025,
+      "mrr": 0.07692307692307693,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.07591623036649214,
+      "norm_mrr": 0.03333333333333333,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-20#2": {
+      "percentile": 0.13671875,
+      "mrr": 0.006397441023590564,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.26171875,
+      "norm_mrr": 0.0033521893987010264,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.2230769230769231,
+      "norm_gem_rank_lm": 0.2692307692307692,
+      "gem_rank_lm_tok": 0.2786885245901639,
+      "norm_gem_rank_lm_tok": 0.2786885245901639
+    },
+    "2026-10-20#4": {
+      "percentile": 0.05654761904761905,
+      "mrr": 0.05,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.020833333333333332,
+      "norm_mrr": 0.125,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.015873015873015872,
+      "norm_gem_rank_lm": 0.031746031746031744,
+      "gem_rank_lm_tok": 0.02531645569620253,
+      "norm_gem_rank_lm_tok": 0.02531645569620253
+    },
+    "2026-10-20#5": {
+      "percentile": 0.0234375,
+      "mrr": 0.006508364265012457,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.111328125,
+      "norm_mrr": 0.0013772585560842818,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.17142857142857143,
+      "norm_gem_rank_lm": 0.17142857142857143,
+      "gem_rank_lm_tok": 0.1875,
+      "norm_gem_rank_lm_tok": 0.15625
+    },
+    "2026-10-20#6": {
+      "percentile": 0.42578125,
+      "mrr": 0.0002876682465946148,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.12109375,
+      "norm_mrr": 0.0010107470842315557,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.44715447154471544,
+      "norm_gem_rank_lm": 0.16260162601626016,
+      "gem_rank_lm_tok": 0.12727272727272726,
+      "norm_gem_rank_lm_tok": 0.12727272727272726
+    },
+    "2026-10-20#7": {
+      "percentile": 0.041379310344827586,
+      "mrr": 0.14285714285714285,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.06206896551724138,
+      "norm_mrr": 0.1,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.07692307692307693,
+      "norm_gem_rank_lm": 0.10256410256410256,
+      "gem_rank_lm_tok": 0.06521739130434782,
+      "norm_gem_rank_lm_tok": 0.06521739130434782
+    },
+    "2026-10-21#1": {
+      "percentile": 0.01171875,
+      "mrr": 0.08025078369905957,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.099609375,
+      "norm_mrr": 0.01016074617979758,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.009259259259259259,
+      "norm_gem_rank_lm": 0.009259259259259259,
+      "gem_rank_lm_tok": 0.01834862385321101,
+      "norm_gem_rank_lm_tok": 0.01834862385321101
+    },
+    "2026-10-21#2": {
+      "percentile": 0.689453125,
+      "mrr": 0.0027922297481539652,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.8203125,
+      "norm_mrr": 0.002347848417036575,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.6877076411960132,
+      "norm_gem_rank_lm": 0.7873754152823921,
+      "gem_rank_lm_tok": 0.59375,
+      "norm_gem_rank_lm_tok": 0.59375
+    },
+    "2026-10-21#3": {
+      "percentile": 0.5207756232686981,
+      "mrr": 0.005291005291005291,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.33240997229916897,
+      "norm_mrr": 0.008264462809917356,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.5974025974025974,
+      "norm_gem_rank_lm": 0.4675324675324675,
+      "gem_rank_lm_tok": 0.5263157894736842,
+      "norm_gem_rank_lm_tok": 0.5263157894736842
+    },
+    "2026-10-21#4": {
+      "percentile": 0.021484375,
+      "mrr": 0.037825059101654845,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.08203125,
+      "norm_mrr": 0.01019108280254777,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0182648401826484,
+      "norm_gem_rank_lm": 0.0958904109589041,
+      "gem_rank_lm_tok": 0.013071895424836602,
+      "norm_gem_rank_lm_tok": 0.013071895424836602
+    },
+    "2026-10-21#5": {
+      "percentile": 0.3828125,
+      "mrr": 0.0044229440221147205,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.271484375,
+      "norm_mrr": 0.006225378143086426,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.11363636363636363,
+      "norm_gem_rank_lm": 0.25,
+      "gem_rank_lm_tok": 0.38,
+      "norm_gem_rank_lm_tok": 0.38
+    },
+    "2026-10-21#7": {
+      "percentile": 0.35454545454545455,
+      "mrr": 0.025,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.3090909090909091,
+      "norm_mrr": 0.02857142857142857,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.3695652173913043,
+      "norm_gem_rank_lm": 0.30434782608695654,
+      "gem_rank_lm_tok": 0.46875,
+      "norm_gem_rank_lm_tok": 0.5
+    },
+    "2026-10-22#1": {
+      "percentile": 0.06640625,
+      "mrr": 0.004388972706075984,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.068359375,
+      "norm_mrr": 0.004264108201745619,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.08201892744479496,
+      "norm_gem_rank_lm": 0.050473186119873815,
+      "gem_rank_lm_tok": 0.0759493670886076,
+      "norm_gem_rank_lm_tok": 0.0759493670886076
+    },
+    "2026-10-22#2": {
+      "percentile": 0.041015625,
+      "mrr": 0.016891557520372143,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.060546875,
+      "norm_mrr": 0.011505359430125166,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.05161290322580645,
+      "norm_gem_rank_lm": 0.07741935483870968,
+      "gem_rank_lm_tok": 0.04975124378109453,
+      "norm_gem_rank_lm_tok": 0.04975124378109453
+    },
+    "2026-10-22#3": {
+      "percentile": 0.0078125,
+      "mrr": 0.02147290723033048,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.099609375,
+      "norm_mrr": 0.0017181496333831105,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.014285714285714285,
+      "norm_gem_rank_lm": 0.05714285714285714,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-22#4": {
+      "percentile": 0.0234375,
+      "mrr": 0.02419202419202419,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.05859375,
+      "norm_mrr": 0.009819339495991715,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.07801418439716312,
+      "norm_gem_rank_lm": 0.1276595744680851,
+      "gem_rank_lm_tok": 0.05555555555555555,
+      "norm_gem_rank_lm_tok": 0.05555555555555555
+    },
+    "2026-10-22#6": {
+      "percentile": 0.00819672131147541,
+      "mrr": 0.3333333333333333,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.0,
+      "norm_mrr": 1.0,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.01020408163265306,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-22#7": {
+      "percentile": 0.30078125,
+      "mrr": 0.0015418250149063161,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.4375,
+      "norm_mrr": 0.0010605156757473322,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.2631578947368421,
+      "norm_gem_rank_lm": 0.47368421052631576,
+      "gem_rank_lm_tok": 0.4117647058823529,
+      "norm_gem_rank_lm_tok": 0.4117647058823529
+    },
+    "2026-10-23#1": {
+      "percentile": 0.00390625,
+      "mrr": 0.09823484267075978,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.00390625,
+      "norm_mrr": 0.09823484267075978,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.004761904761904762,
+      "norm_gem_rank_lm": 0.004761904761904762,
+      "gem_rank_lm_tok": 0.012048192771084338,
+      "norm_gem_rank_lm_tok": 0.012048192771084338
+    },
+    "2026-10-23#2": {
+      "percentile": 0.21153846153846154,
+      "mrr": 0.043478260869565216,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.0673076923076923,
+      "norm_mrr": 0.125,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.25,
+      "norm_gem_rank_lm": 0.09375,
+      "gem_rank_lm_tok": 0.09375,
+      "norm_gem_rank_lm_tok": 0.0625
+    },
+    "2026-10-23#3": {
+      "percentile": 0.0,
+      "mrr": 1.0,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.0,
+      "norm_mrr": 1.0,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-23#4": {
+      "percentile": 0.12109375,
+      "mrr": 0.013313917204077387,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.205078125,
+      "norm_mrr": 0.007904650157475452,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.1270718232044199,
+      "norm_gem_rank_lm": 0.19889502762430938,
+      "gem_rank_lm_tok": 0.18493150684931506,
+      "norm_gem_rank_lm_tok": 0.18493150684931506
+    },
+    "2026-10-23#5": {
+      "percentile": 0.009765625,
+      "mrr": 0.047006977598237236,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.23828125,
+      "norm_mrr": 0.002017463669892507,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.018867924528301886,
+      "norm_gem_rank_lm": 0.19811320754716982,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.03125
+    },
+    "2026-10-23#6": {
+      "percentile": 0.44140625,
+      "mrr": 0.00040861800920028986,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.3359375,
+      "norm_mrr": 0.0005368361894696227,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.44086021505376344,
+      "norm_gem_rank_lm": 0.4838709677419355,
+      "gem_rank_lm_tok": 0.422680412371134,
+      "norm_gem_rank_lm_tok": 0.422680412371134
+    },
+    "2026-10-23#7": {
+      "percentile": 0.5384615384615384,
+      "mrr": 0.009433962264150943,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.4,
+      "norm_mrr": 0.012658227848101266,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.4722222222222222,
+      "norm_gem_rank_lm": 0.3055555555555556,
+      "gem_rank_lm_tok": 0.5714285714285714,
+      "norm_gem_rank_lm_tok": 0.5714285714285714
+    },
+    "2026-10-24#1": {
+      "percentile": 0.00390625,
+      "mrr": 0.16452442159383032,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.01953125,
+      "norm_mrr": 0.037892243931320305,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.006756756756756757,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-24#2": {
+      "percentile": 0.59375,
+      "mrr": 0.0014687657777573782,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.640625,
+      "norm_mrr": 0.0013614414261098938,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.6518518518518519,
+      "norm_gem_rank_lm": 0.6222222222222222,
+      "gem_rank_lm_tok": 0.594059405940594,
+      "norm_gem_rank_lm_tok": 0.594059405940594
+    },
+    "2026-10-24#3": {
+      "percentile": 0.267578125,
+      "mrr": 0.0003503954952279145,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.4921875,
+      "norm_mrr": 0.00019052325425625974,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.330188679245283,
+      "norm_gem_rank_lm": 0.3584905660377358,
+      "gem_rank_lm_tok": 0.3333333333333333,
+      "norm_gem_rank_lm_tok": 0.3333333333333333
+    },
+    "2026-10-24#4": {
+      "percentile": 0.296875,
+      "mrr": 0.00022671720571043963,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.03515625,
+      "norm_mrr": 0.0019112750294903763,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.296875,
+      "norm_gem_rank_lm": 0.03515625,
+      "gem_rank_lm_tok": 0.2535211267605634,
+      "norm_gem_rank_lm_tok": 0.2535211267605634
+    },
+    "2026-10-24#5": {
+      "percentile": 0.025390625,
+      "mrr": 0.019998437622060775,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.064453125,
+      "norm_mrr": 0.00797482944456559,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.02702702702702703,
+      "norm_gem_rank_lm": 0.04504504504504504,
+      "gem_rank_lm_tok": 0.02702702702702703,
+      "norm_gem_rank_lm_tok": 0.02702702702702703
+    },
+    "2026-10-24#6": {
+      "percentile": 0.0,
+      "mrr": 1.0,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.0,
+      "norm_mrr": 1.0,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-24#7": {
+      "percentile": 0.06378132118451026,
+      "mrr": 0.03448275862068965,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.05922551252847381,
+      "norm_mrr": 0.037037037037037035,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.072,
+      "norm_gem_rank_lm": 0.032,
+      "gem_rank_lm_tok": 0.075,
+      "norm_gem_rank_lm_tok": 0.075
+    },
+    "2026-10-25#1": {
+      "percentile": 0.8532423208191127,
+      "mrr": 0.00398406374501992,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.6757679180887372,
+      "norm_mrr": 0.0050251256281407045,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.9054054054054054,
+      "norm_gem_rank_lm": 0.7094594594594594,
+      "gem_rank_lm_tok": 0.8382352941176471,
+      "norm_gem_rank_lm_tok": 0.8382352941176471
+    },
+    "2026-10-25#2": {
+      "percentile": 0.4688995215311005,
+      "mrr": 0.005076142131979695,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.8325358851674641,
+      "norm_mrr": 0.0028653295128939827,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.4318181818181818,
+      "norm_gem_rank_lm": 0.5681818181818182,
+      "gem_rank_lm_tok": 0.3953488372093023,
+      "norm_gem_rank_lm_tok": 0.3953488372093023
+    },
+    "2026-10-25#3": {
+      "percentile": 0.01171875,
+      "mrr": 0.06776071995764955,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.091796875,
+      "norm_mrr": 0.009193751122284072,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.0,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.036585365853658534,
+      "norm_gem_rank_lm_tok": 0.036585365853658534
+    },
+    "2026-10-25#4": {
+      "percentile": 0.505859375,
+      "mrr": 0.0005410088970603774,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.466796875,
+      "norm_mrr": 0.0005862550667552157,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.11904761904761904,
+      "norm_gem_rank_lm": 0.047619047619047616,
+      "gem_rank_lm_tok": 0.7127659574468085,
+      "norm_gem_rank_lm_tok": 0.7127659574468085
+    },
+    "2026-10-25#5": {
+      "percentile": 0.6171875,
+      "mrr": 0.0003344437912339147,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.771484375,
+      "norm_mrr": 0.00026757293060820057,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.6842105263157895,
+      "norm_gem_rank_lm": 0.7593984962406015,
+      "gem_rank_lm_tok": 0.7672413793103449,
+      "norm_gem_rank_lm_tok": 0.7672413793103449
+    },
+    "2026-10-25#7": {
+      "percentile": 0.341796875,
+      "mrr": 0.0009279363203700146,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.787109375,
+      "norm_mrr": 0.0004031616694042814,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.39705882352941174,
+      "norm_gem_rank_lm": 0.6617647058823529,
+      "gem_rank_lm_tok": 0.390625,
+      "norm_gem_rank_lm_tok": 0.390625
+    },
+    "2026-10-26#1": {
+      "percentile": 0.034722222222222224,
+      "mrr": 0.16666666666666666,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.027777777777777776,
+      "norm_mrr": 0.2,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0625,
+      "norm_gem_rank_lm": 0.03125,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-26#2": {
+      "percentile": 0.271484375,
+      "mrr": 0.001054016275493504,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.548828125,
+      "norm_mrr": 0.0005216595702625516,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.46236559139784944,
+      "norm_gem_rank_lm": 0.6344086021505376,
+      "gem_rank_lm_tok": 0.3888888888888889,
+      "norm_gem_rank_lm_tok": 0.3888888888888889
+    },
+    "2026-10-26#3": {
+      "percentile": 0.001953125,
+      "mrr": 0.185978932074101,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.033203125,
+      "norm_mrr": 0.013261156725115906,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.008403361344537815,
+      "norm_gem_rank_lm_tok": 0.008403361344537815
+    },
+    "2026-10-26#4": {
+      "percentile": 0.2,
+      "mrr": 0.16666666666666666,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.12,
+      "norm_mrr": 0.25,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.2,
+      "norm_gem_rank_lm": 0.12,
+      "gem_rank_lm_tok": 0.2,
+      "norm_gem_rank_lm_tok": 0.12
+    },
+    "2026-10-26#5": {
+      "percentile": 0.03515625,
+      "mrr": 0.0061642186371297855,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.013671875,
+      "norm_mrr": 0.015698779665174464,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.01764705882352941,
+      "norm_gem_rank_lm": 0.01764705882352941,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-26#6": {
+      "percentile": 0.05660377358490566,
+      "mrr": 0.25,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.05660377358490566,
+      "norm_mrr": 0.25,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.057692307692307696,
+      "norm_gem_rank_lm": 0.057692307692307696,
+      "gem_rank_lm_tok": 0.07692307692307693,
+      "norm_gem_rank_lm_tok": 0.07692307692307693
+    },
+    "2026-10-26#7": {
+      "percentile": 0.642578125,
+      "mrr": 0.000763773278675808,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.34765625,
+      "norm_mrr": 0.0014107792350931336,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.717391304347826,
+      "norm_gem_rank_lm": 0.3333333333333333,
+      "gem_rank_lm_tok": 0.5967741935483871,
+      "norm_gem_rank_lm_tok": 0.5967741935483871
+    },
+    "2026-10-27#1": {
+      "percentile": 0.060546875,
+      "mrr": 0.011148126374463822,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.10546875,
+      "norm_mrr": 0.006430383562332019,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.15517241379310345,
+      "norm_gem_rank_lm": 0.06896551724137931,
+      "gem_rank_lm_tok": 0.08396946564885496,
+      "norm_gem_rank_lm_tok": 0.08396946564885496
+    },
+    "2026-10-27#2": {
+      "percentile": 0.22650602409638554,
+      "mrr": 0.010526315789473684,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.18072289156626506,
+      "norm_mrr": 0.013157894736842105,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.22123893805309736,
+      "norm_gem_rank_lm": 0.22123893805309736,
+      "gem_rank_lm_tok": 0.2907801418439716,
+      "norm_gem_rank_lm_tok": 0.2907801418439716
+    },
+    "2026-10-27#3": {
+      "percentile": 0.2219020172910663,
+      "mrr": 0.01282051282051282,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.48703170028818443,
+      "norm_mrr": 0.0058823529411764705,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.2688679245283019,
+      "norm_gem_rank_lm": 0.4811320754716981,
+      "gem_rank_lm_tok": 0.17105263157894737,
+      "norm_gem_rank_lm_tok": 0.17105263157894737
+    },
+    "2026-10-27#5": {
+      "percentile": 0.19921875,
+      "mrr": 0.008759923350670681,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.138671875,
+      "norm_mrr": 0.012536728697355533,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.22162162162162163,
+      "norm_gem_rank_lm": 0.14054054054054055,
+      "gem_rank_lm_tok": 0.21428571428571427,
+      "norm_gem_rank_lm_tok": 0.21428571428571427
+    },
+    "2026-10-27#7": {
+      "percentile": 0.009765625,
+      "mrr": 0.11915289737025832,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.00390625,
+      "norm_mrr": 0.2527147087857848,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0079155672823219,
+      "norm_gem_rank_lm": 0.002638522427440633,
+      "gem_rank_lm_tok": 0.006756756756756757,
+      "norm_gem_rank_lm_tok": 0.006756756756756757
+    },
+    "2026-10-28#1": {
+      "percentile": 0.5625,
+      "mrr": 0.0022916069894013177,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.28515625,
+      "norm_mrr": 0.004510377391733324,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.5625,
+      "norm_gem_rank_lm": 0.5,
+      "gem_rank_lm_tok": 0.37142857142857144,
+      "norm_gem_rank_lm_tok": 0.37142857142857144
+    },
+    "2026-10-28#2": {
+      "percentile": 0.05078125,
+      "mrr": 0.009588733238444827,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.181640625,
+      "norm_mrr": 0.002699368389974377,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.15,
+      "norm_gem_rank_lm": 0.16666666666666666,
+      "gem_rank_lm_tok": 0.0958904109589041,
+      "norm_gem_rank_lm_tok": 0.0958904109589041
+    },
+    "2026-10-28#3": {
+      "percentile": 0.416015625,
+      "mrr": 0.00271486974457954,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.52734375,
+      "norm_mrr": 0.002142958789897958,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.4642857142857143,
+      "norm_gem_rank_lm": 0.45,
+      "gem_rank_lm_tok": 0.44642857142857145,
+      "norm_gem_rank_lm_tok": 0.44642857142857145
+    },
+    "2026-10-28#4": {
+      "percentile": 0.013157894736842105,
+      "mrr": 0.3333333333333333,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.046052631578947366,
+      "norm_mrr": 0.125,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0136986301369863,
+      "norm_gem_rank_lm": 0.0136986301369863,
+      "gem_rank_lm_tok": 0.011764705882352941,
+      "norm_gem_rank_lm_tok": 0.011764705882352941
+    },
+    "2026-10-28#5": {
+      "percentile": 0.4580152671755725,
+      "mrr": 0.01639344262295082,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.22137404580152673,
+      "norm_mrr": 0.03333333333333333,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.5,
+      "norm_gem_rank_lm": 0.3125,
+      "gem_rank_lm_tok": 0.5,
+      "norm_gem_rank_lm_tok": 0.34375
+    },
+    "2026-10-28#6": {
+      "percentile": 0.3877551020408163,
+      "mrr": 0.05,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.3877551020408163,
+      "norm_mrr": 0.05,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.3877551020408163,
+      "norm_gem_rank_lm": 0.3877551020408163,
+      "gem_rank_lm_tok": 0.5625,
+      "norm_gem_rank_lm_tok": 0.5625
+    },
+    "2026-10-28#7": {
+      "percentile": 0.32269503546099293,
+      "mrr": 0.010869565217391304,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.3049645390070922,
+      "norm_mrr": 0.011494252873563218,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.42063492063492064,
+      "norm_gem_rank_lm": 0.35714285714285715,
+      "gem_rank_lm_tok": 0.3557692307692308,
+      "norm_gem_rank_lm_tok": 0.3557692307692308
+    },
+    "2026-10-29#1": {
+      "percentile": 0.099609375,
+      "mrr": 0.0028383105399996675,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.080078125,
+      "norm_mrr": 0.003528138975599336,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.05405405405405406,
+      "norm_gem_rank_lm": 0.12162162162162163,
+      "gem_rank_lm_tok": 0.07228915662650602,
+      "norm_gem_rank_lm_tok": 0.07228915662650602
+    },
+    "2026-10-29#2": {
+      "percentile": 0.658203125,
+      "mrr": 0.000867906937322541,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.685546875,
+      "norm_mrr": 0.0008333184138955846,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.8653846153846154,
+      "norm_gem_rank_lm": 0.9423076923076923,
+      "gem_rank_lm_tok": 0.6388888888888888,
+      "norm_gem_rank_lm_tok": 0.6388888888888888
+    },
+    "2026-10-29#3": {
+      "percentile": 0.001953125,
+      "mrr": 0.059813084112149535,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.0,
+      "norm_mrr": 1.0,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.00909090909090909,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-29#4": {
+      "percentile": 0.21065989847715735,
+      "mrr": 0.011904761904761904,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.08629441624365482,
+      "norm_mrr": 0.02857142857142857,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.2054794520547945,
+      "norm_gem_rank_lm": 0.0958904109589041,
+      "gem_rank_lm_tok": 0.20754716981132076,
+      "norm_gem_rank_lm_tok": 0.20754716981132076
+    },
+    "2026-10-29#6": {
+      "percentile": 0.146484375,
+      "mrr": 0.0025155131499432536,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.31640625,
+      "norm_mrr": 0.0011661648209982554,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.13505747126436782,
+      "norm_gem_rank_lm": 0.2233502538071066,
+      "gem_rank_lm_tok": 0.09009009009009009,
+      "norm_gem_rank_lm_tok": 0.09009009009009009
+    },
+    "2026-10-29#7": {
+      "percentile": 0.2088888888888889,
+      "mrr": 0.020833333333333332,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.37777777777777777,
+      "norm_mrr": 0.011627906976744186,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.15151515151515152,
+      "norm_gem_rank_lm": 0.29292929292929293,
+      "gem_rank_lm_tok": 0.13861386138613863,
+      "norm_gem_rank_lm_tok": 0.13861386138613863
+    },
+    "2026-10-30#2": {
+      "percentile": 0.03515625,
+      "mrr": 0.0024662575505052936,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.03125,
+      "norm_mrr": 0.002773684666724452,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.04516129032258064,
+      "norm_gem_rank_lm": 0.016129032258064516,
+      "gem_rank_lm_tok": 0.012121212121212121,
+      "norm_gem_rank_lm_tok": 0.012121212121212121
+    },
+    "2026-10-30#3": {
+      "percentile": 0.8359375,
+      "mrr": 0.0008679908047224124,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.44140625,
+      "norm_mrr": 0.0016425312947124608,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.78,
+      "norm_gem_rank_lm": 0.54,
+      "gem_rank_lm_tok": 0.6875,
+      "norm_gem_rank_lm_tok": 0.625
+    },
+    "2026-10-30#4": {
+      "percentile": 0.001953125,
+      "mrr": 0.029445594662985967,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.00390625,
+      "norm_mrr": 0.014942797104833061,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.0035971223021582736,
+      "norm_gem_rank_lm": 0.0,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    },
+    "2026-10-30#5": {
+      "percentile": 0.7188328912466844,
+      "mrr": 0.003676470588235294,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.7957559681697612,
+      "norm_mrr": 0.0033222591362126247,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.6136363636363636,
+      "norm_gem_rank_lm": 0.5454545454545454,
+      "gem_rank_lm_tok": 0.7352941176470589,
+      "norm_gem_rank_lm_tok": 0.7352941176470589
+    },
+    "2026-10-30#6": {
+      "percentile": 0.16292134831460675,
+      "mrr": 0.03333333333333333,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.24157303370786518,
+      "norm_mrr": 0.022727272727272728,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.225,
+      "norm_gem_rank_lm": 0.2375,
+      "gem_rank_lm_tok": 0.175,
+      "norm_gem_rank_lm_tok": 0.175
+    },
+    "2026-10-30#7": {
+      "percentile": 0.4765625,
+      "mrr": 0.0024977559224134568,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.61328125,
+      "norm_mrr": 0.0019420127141144877,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.5296803652968036,
+      "norm_gem_rank_lm": 0.639269406392694,
+      "gem_rank_lm_tok": 0.5806451612903226,
+      "norm_gem_rank_lm_tok": 0.5806451612903226
+    },
+    "2026-10-31#1": {
+      "percentile": 0.9781659388646288,
+      "mrr": 0.0022271714922048997,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.648471615720524,
+      "norm_mrr": 0.003355704697986577,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.9736842105263158,
+      "norm_gem_rank_lm": 0.6228070175438597,
+      "gem_rank_lm_tok": 0.90625,
+      "norm_gem_rank_lm_tok": 0.8125
+    },
+    "2026-10-31#2": {
+      "percentile": 0.978515625,
+      "mrr": 0.0007283963614325507,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.33984375,
+      "norm_mrr": 0.00209441217377076,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.875,
+      "norm_gem_rank_lm": 0.5,
+      "gem_rank_lm_tok": 0.8125,
+      "norm_gem_rank_lm_tok": 0.53125
+    },
+    "2026-10-31#3": {
+      "percentile": 0.232421875,
+      "mrr": 0.0008077875771105817,
+      "recall@10": 0,
+      "recall@100": 0,
+      "norm_percentile": 0.275390625,
+      "norm_mrr": 0.0006818357361828385,
+      "norm_recall@10": 0,
+      "norm_recall@100": 0,
+      "gem_rank_lm": 0.16993464052287582,
+      "norm_gem_rank_lm": 0.27450980392156865,
+      "gem_rank_lm_tok": 0.32608695652173914,
+      "norm_gem_rank_lm_tok": 0.32608695652173914
+    },
+    "2026-10-31#4": {
+      "percentile": 0.012658227848101266,
+      "mrr": 0.5,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.05063291139240506,
+      "norm_mrr": 0.2,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.03125,
+      "norm_gem_rank_lm": 0.09375,
+      "gem_rank_lm_tok": 0.03125,
+      "norm_gem_rank_lm_tok": 0.0625
+    },
+    "2026-10-31#5": {
+      "percentile": 0.056338028169014086,
+      "mrr": 0.058823529411764705,
+      "recall@10": 0,
+      "recall@100": 1,
+      "norm_percentile": 0.23943661971830985,
+      "norm_mrr": 0.014492753623188406,
+      "norm_recall@10": 0,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.15625,
+      "norm_gem_rank_lm": 0.28125,
+      "gem_rank_lm_tok": 0.08333333333333333,
+      "norm_gem_rank_lm_tok": 0.08333333333333333
+    },
+    "2026-10-31#7": {
+      "percentile": 0.02727272727272727,
+      "mrr": 0.1,
+      "recall@10": 1,
+      "recall@100": 1,
+      "norm_percentile": 0.006060606060606061,
+      "norm_mrr": 0.3333333333333333,
+      "norm_recall@10": 1,
+      "norm_recall@100": 1,
+      "gem_rank_lm": 0.03017241379310345,
+      "norm_gem_rank_lm": 0.003937007874015748,
+      "gem_rank_lm_tok": 0.0,
+      "norm_gem_rank_lm_tok": 0.0
+    }
+  },
+  "band_by_prompt": {
+    "2026-10-18#1": {
+      "gem_rank_lm": {
+        "band": 71,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 87,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 36,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 36,
+        "fallback": false
+      }
+    },
+    "2026-10-18#2": {
+      "gem_rank_lm": {
+        "band": 132,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 132,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 126,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 126,
+        "fallback": false
+      }
+    },
+    "2026-10-18#3": {
+      "gem_rank_lm": {
+        "band": 176,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 176,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-18#5": {
+      "gem_rank_lm": {
+        "band": 74,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 60,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 45,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 45,
+        "fallback": false
+      }
+    },
+    "2026-10-18#6": {
+      "gem_rank_lm": {
+        "band": 175,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 175,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 132,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 132,
+        "fallback": false
+      }
+    },
+    "2026-10-19#2": {
+      "gem_rank_lm": {
+        "band": 95,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 86,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 99,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 99,
+        "fallback": false
+      }
+    },
+    "2026-10-19#3": {
+      "gem_rank_lm": {
+        "band": 158,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 158,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 83,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 83,
+        "fallback": false
+      }
+    },
+    "2026-10-19#4": {
+      "gem_rank_lm": {
+        "band": 63,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 63,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 123,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 123,
+        "fallback": false
+      }
+    },
+    "2026-10-19#6": {
+      "gem_rank_lm": {
+        "band": 53,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 53,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 34,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 34,
+        "fallback": false
+      }
+    },
+    "2026-10-20#1": {
+      "gem_rank_lm": {
+        "band": 65,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 65,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 73,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 73,
+        "fallback": false
+      }
+    },
+    "2026-10-20#2": {
+      "gem_rank_lm": {
+        "band": 130,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 130,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 122,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 122,
+        "fallback": false
+      }
+    },
+    "2026-10-20#4": {
+      "gem_rank_lm": {
+        "band": 63,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 63,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 79,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 79,
+        "fallback": false
+      }
+    },
+    "2026-10-20#5": {
+      "gem_rank_lm": {
+        "band": 35,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 35,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-20#6": {
+      "gem_rank_lm": {
+        "band": 123,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 123,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 55,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 55,
+        "fallback": false
+      }
+    },
+    "2026-10-20#7": {
+      "gem_rank_lm": {
+        "band": 39,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 39,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 46,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 46,
+        "fallback": false
+      }
+    },
+    "2026-10-21#1": {
+      "gem_rank_lm": {
+        "band": 108,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 108,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 109,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 109,
+        "fallback": false
+      }
+    },
+    "2026-10-21#2": {
+      "gem_rank_lm": {
+        "band": 301,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 301,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 64,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 64,
+        "fallback": false
+      }
+    },
+    "2026-10-21#3": {
+      "gem_rank_lm": {
+        "band": 77,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 77,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 38,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 38,
+        "fallback": false
+      }
+    },
+    "2026-10-21#4": {
+      "gem_rank_lm": {
+        "band": 219,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 219,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 153,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 153,
+        "fallback": false
+      }
+    },
+    "2026-10-21#5": {
+      "gem_rank_lm": {
+        "band": 44,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 44,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 50,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 50,
+        "fallback": false
+      }
+    },
+    "2026-10-21#7": {
+      "gem_rank_lm": {
+        "band": 46,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 46,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-22#1": {
+      "gem_rank_lm": {
+        "band": 317,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 317,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 158,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 158,
+        "fallback": false
+      }
+    },
+    "2026-10-22#2": {
+      "gem_rank_lm": {
+        "band": 155,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 155,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 201,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 201,
+        "fallback": false
+      }
+    },
+    "2026-10-22#3": {
+      "gem_rank_lm": {
+        "band": 70,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 70,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 49,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 49,
+        "fallback": false
+      }
+    },
+    "2026-10-22#4": {
+      "gem_rank_lm": {
+        "band": 141,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 141,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 144,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 144,
+        "fallback": false
+      }
+    },
+    "2026-10-22#6": {
+      "gem_rank_lm": {
+        "band": 98,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 98,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 63,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 63,
+        "fallback": false
+      }
+    },
+    "2026-10-22#7": {
+      "gem_rank_lm": {
+        "band": 228,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 228,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 136,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 136,
+        "fallback": false
+      }
+    },
+    "2026-10-23#1": {
+      "gem_rank_lm": {
+        "band": 210,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 210,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 166,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 166,
+        "fallback": false
+      }
+    },
+    "2026-10-23#2": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-23#3": {
+      "gem_rank_lm": {
+        "band": 53,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 53,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 69,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 69,
+        "fallback": false
+      }
+    },
+    "2026-10-23#4": {
+      "gem_rank_lm": {
+        "band": 181,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 181,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 146,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 146,
+        "fallback": false
+      }
+    },
+    "2026-10-23#5": {
+      "gem_rank_lm": {
+        "band": 106,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 106,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-23#6": {
+      "gem_rank_lm": {
+        "band": 93,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 93,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 97,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 97,
+        "fallback": false
+      }
+    },
+    "2026-10-23#7": {
+      "gem_rank_lm": {
+        "band": 36,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 36,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 35,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 35,
+        "fallback": false
+      }
+    },
+    "2026-10-24#1": {
+      "gem_rank_lm": {
+        "band": 148,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 148,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 101,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 101,
+        "fallback": false
+      }
+    },
+    "2026-10-24#2": {
+      "gem_rank_lm": {
+        "band": 135,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 135,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 202,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 202,
+        "fallback": false
+      }
+    },
+    "2026-10-24#3": {
+      "gem_rank_lm": {
+        "band": 106,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 106,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 120,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 120,
+        "fallback": false
+      }
+    },
+    "2026-10-24#4": {
+      "gem_rank_lm": {
+        "band": 512,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 512,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 71,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 71,
+        "fallback": false
+      }
+    },
+    "2026-10-24#5": {
+      "gem_rank_lm": {
+        "band": 222,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 222,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 222,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 222,
+        "fallback": false
+      }
+    },
+    "2026-10-24#6": {
+      "gem_rank_lm": {
+        "band": 295,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 295,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 193,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 193,
+        "fallback": false
+      }
+    },
+    "2026-10-24#7": {
+      "gem_rank_lm": {
+        "band": 125,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 125,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 80,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 80,
+        "fallback": false
+      }
+    },
+    "2026-10-25#1": {
+      "gem_rank_lm": {
+        "band": 148,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 148,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 68,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 68,
+        "fallback": false
+      }
+    },
+    "2026-10-25#2": {
+      "gem_rank_lm": {
+        "band": 44,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 44,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 43,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 43,
+        "fallback": false
+      }
+    },
+    "2026-10-25#3": {
+      "gem_rank_lm": {
+        "band": 119,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 119,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 82,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 82,
+        "fallback": false
+      }
+    },
+    "2026-10-25#4": {
+      "gem_rank_lm": {
+        "band": 42,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 42,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 94,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 94,
+        "fallback": false
+      }
+    },
+    "2026-10-25#5": {
+      "gem_rank_lm": {
+        "band": 133,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 133,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 116,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 116,
+        "fallback": false
+      }
+    },
+    "2026-10-25#7": {
+      "gem_rank_lm": {
+        "band": 68,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 68,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 64,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 64,
+        "fallback": false
+      }
+    },
+    "2026-10-26#1": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-26#2": {
+      "gem_rank_lm": {
+        "band": 186,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 186,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 144,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 144,
+        "fallback": false
+      }
+    },
+    "2026-10-26#3": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 119,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 119,
+        "fallback": false
+      }
+    },
+    "2026-10-26#4": {
+      "gem_rank_lm": {
+        "band": 25,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 25,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 25,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 25,
+        "fallback": true
+      }
+    },
+    "2026-10-26#5": {
+      "gem_rank_lm": {
+        "band": 170,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 170,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 92,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 92,
+        "fallback": false
+      }
+    },
+    "2026-10-26#6": {
+      "gem_rank_lm": {
+        "band": 52,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 52,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 39,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 39,
+        "fallback": false
+      }
+    },
+    "2026-10-26#7": {
+      "gem_rank_lm": {
+        "band": 138,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 138,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 62,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 62,
+        "fallback": false
+      }
+    },
+    "2026-10-27#1": {
+      "gem_rank_lm": {
+        "band": 58,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 58,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 131,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 131,
+        "fallback": false
+      }
+    },
+    "2026-10-27#2": {
+      "gem_rank_lm": {
+        "band": 113,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 113,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 141,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 141,
+        "fallback": false
+      }
+    },
+    "2026-10-27#3": {
+      "gem_rank_lm": {
+        "band": 212,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 212,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 76,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 76,
+        "fallback": false
+      }
+    },
+    "2026-10-27#5": {
+      "gem_rank_lm": {
+        "band": 185,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 185,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 84,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 84,
+        "fallback": false
+      }
+    },
+    "2026-10-27#7": {
+      "gem_rank_lm": {
+        "band": 379,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 379,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 148,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 148,
+        "fallback": false
+      }
+    },
+    "2026-10-28#1": {
+      "gem_rank_lm": {
+        "band": 64,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 64,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 35,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 35,
+        "fallback": false
+      }
+    },
+    "2026-10-28#2": {
+      "gem_rank_lm": {
+        "band": 60,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 60,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 73,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 73,
+        "fallback": false
+      }
+    },
+    "2026-10-28#3": {
+      "gem_rank_lm": {
+        "band": 140,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 140,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 168,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 168,
+        "fallback": false
+      }
+    },
+    "2026-10-28#4": {
+      "gem_rank_lm": {
+        "band": 73,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 73,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 85,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 85,
+        "fallback": false
+      }
+    },
+    "2026-10-28#5": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-28#6": {
+      "gem_rank_lm": {
+        "band": 49,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 49,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-28#7": {
+      "gem_rank_lm": {
+        "band": 126,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 126,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 104,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 104,
+        "fallback": false
+      }
+    },
+    "2026-10-29#1": {
+      "gem_rank_lm": {
+        "band": 74,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 74,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 83,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 83,
+        "fallback": false
+      }
+    },
+    "2026-10-29#2": {
+      "gem_rank_lm": {
+        "band": 52,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 52,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 180,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 180,
+        "fallback": false
+      }
+    },
+    "2026-10-29#3": {
+      "gem_rank_lm": {
+        "band": 110,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 110,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 60,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 60,
+        "fallback": false
+      }
+    },
+    "2026-10-29#4": {
+      "gem_rank_lm": {
+        "band": 292,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 292,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 53,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 53,
+        "fallback": false
+      }
+    },
+    "2026-10-29#6": {
+      "gem_rank_lm": {
+        "band": 348,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 197,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 111,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 111,
+        "fallback": false
+      }
+    },
+    "2026-10-29#7": {
+      "gem_rank_lm": {
+        "band": 99,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 99,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 101,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 101,
+        "fallback": false
+      }
+    },
+    "2026-10-30#2": {
+      "gem_rank_lm": {
+        "band": 310,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 310,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 165,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 165,
+        "fallback": false
+      }
+    },
+    "2026-10-30#3": {
+      "gem_rank_lm": {
+        "band": 100,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 100,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-30#4": {
+      "gem_rank_lm": {
+        "band": 278,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 278,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 145,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 145,
+        "fallback": false
+      }
+    },
+    "2026-10-30#5": {
+      "gem_rank_lm": {
+        "band": 44,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 44,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 136,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 136,
+        "fallback": false
+      }
+    },
+    "2026-10-30#6": {
+      "gem_rank_lm": {
+        "band": 80,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 80,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 80,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 80,
+        "fallback": false
+      }
+    },
+    "2026-10-30#7": {
+      "gem_rank_lm": {
+        "band": 219,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 219,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 186,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 186,
+        "fallback": false
+      }
+    },
+    "2026-10-31#1": {
+      "gem_rank_lm": {
+        "band": 114,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 114,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-31#2": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-31#3": {
+      "gem_rank_lm": {
+        "band": 153,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 153,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 138,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 138,
+        "fallback": false
+      }
+    },
+    "2026-10-31#4": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    },
+    "2026-10-31#5": {
+      "gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm": {
+        "band": 32,
+        "fallback": true
+      },
+      "gem_rank_lm_tok": {
+        "band": 48,
+        "fallback": false
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 48,
+        "fallback": false
+      }
+    },
+    "2026-10-31#7": {
+      "gem_rank_lm": {
+        "band": 232,
+        "fallback": false
+      },
+      "norm_gem_rank_lm": {
+        "band": 254,
+        "fallback": false
+      },
+      "gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      },
+      "norm_gem_rank_lm_tok": {
+        "band": 32,
+        "fallback": true
+      }
+    }
+  }
+}

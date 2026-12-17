@@ -917,3 +917,27 @@ dev candidate sets, matched and with each prompt's candidates scored under anoth
 **Expected:** if knowledge, DPO's matched-minus-shuffled gain is negative with a CI excluding 0 and larger than
 base's; if only a prior, DPO beats base equally with and without the right prompt. **Cost:** ~45-60 min GPU after the
 RFT control finishes. Reproduction check: matched runs should equal the old rank84 rows.
+
+### 2026-12-17 · Result · length-banded gem rank, 30B base vs DPO, matched vs shuffled prompts
+
+Runs `dpo_q30b_gem_v1_lm84`, `_lm84_shuf`, `q30b_base_lm84`, `_lm84_shuf` (12:36-12:56) and comparisons
+`prompt_gain_dpo_q30b_lm84`, `prompt_gain_q30b_base_lm84`, `dpo_vs_base_q30b_lm84`, `prompt_gain_did_q30b_lm84`.
+Matched runs reproduce the old rank84 rows (paired delta 0.0 and +0.8 points, CIs across 0).
+
+`gem_rank_lm` = gem's percentile among distractors within ±2 characters (50% = chance), dev, 84 prompts, mean over
+prompts [95% CI]:
+
+| | matched prompt | shuffled prompt | prompt gain (matched − shuffled) |
+|---|---|---|---|
+| 30B base | 37.8% [31.2, 44.2] | 39.3% [33.2, 45.5] | −1.5 [−9.6, 6.9] |
+| 30B DPO | **24.6% [19.2, 30.0]** | 36.6% [30.4, 42.6] | **−12.0 [−20.0, −4.2]** |
+
+DPO vs base (matched): −13.2 [−18.0, −9.0]. Difference in prompt gains (DPO − base): −10.5 [−17.4, −4.1]. The
+exact-token band gives the same picture (DPO prompt gain −9.0 [−16.9, −1.4]). Medians point the same way with wider
+CIs.
+
+**Conclusion** The untouched 30B ranks gems above chance only through prompt-blind string features: giving it the
+wrong prompt barely changes the ranking. DPO on dev-train gem pairs taught a mostly **prompt-specific** preference
+that transfers to unseen dev gems, with length controlled: most of its gain disappears under the wrong prompt. So
+preference training can teach gem taste in ranking. It did not show up in generation (gem_recall@32 2/84, validity
+42% → 16%), so the next question is how to keep the ranking gain without the validity collapse.
