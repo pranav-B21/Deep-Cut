@@ -1,0 +1,21 @@
+# Sourced by experiment pipelines. Waits until no other MLX job is using the GPU and the Codex runner is paused.
+MAIN=/Users/pranavbelligundu/Documents/GitHub/krillion-bot
+PY=$MAIN/.venv/bin/python
+GPU_PATTERN='mlx_lm\.|scripts/evaluate\.py|dev_control\.py|grpo_train\.py|dpo_train\.py|gem_rank\.py|prepare_rft\.py|eval_agent\.py'
+
+log() { echo "[$(date '+%F %T')] $*"; }
+
+guard() {
+  local waited=0 others
+  while true; do
+    others=$(pgrep -fl "$GPU_PATTERN" || true)
+    if [ -z "$others" ] && $PY $MAIN/scripts/iterate.py status 2>/dev/null | grep -q "Paused"; then
+      if [ $waited = 1 ]; then log "GPU free, continuing"; fi
+      return 0
+    fi
+    if [ $waited = 0 ]; then
+      log "waiting: another GPU job is running or the Codex runner is not paused"; echo "$others"; waited=1
+    fi
+    sleep 60
+  done
+}

@@ -286,3 +286,14 @@ Decision: build
 Next: Retain `results/k69_live4.summary.json` and `results/k69_live4.live/M0.restart.db`. Verify invention-label recovery against the actual 40-miss export before scaling.
 
 Test eligibility remains deferred until after December 19 at 17:40:22 Pacific. M0 remains incomplete. No promotion or M3 release occurred.
+
+## 2026-12-13 · Claude Code · Started · [grpo-7b](ideas/grpo-7b.md)
+
+Branch `grpo-7b`, worktree `.worktrees/grpo-7b`. Dr. GRPO from `adapters/q7b4_rft_list_it100` with the 1.5B
+run's trainer settings (entry 008's next step, never run), evaluated once on val against the Dec 4 table.
+Human-requested exception to the `GOAL.md` RL gate; nothing is promoted from it. Queued after `sft-high-scale`.
+
+### 2026-12-13 · grpo-7b on hold
+
+The human deferred this run to the 24/7 runner under `GOAL.md`'s RL gate. Removed from the queue before it
+started; no training or evaluation ran.
