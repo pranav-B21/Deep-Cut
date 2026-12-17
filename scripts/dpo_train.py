@@ -73,7 +73,14 @@ def dpo_simpo_loss(
     simpo_gamma: float = 0.5,
     sft_weight: float = 0.15,
     chosen_avg_logp=None,
+    anchor_mask=None,
 ):
+    """Preference loss plus an optional NLL anchor on the chosen completion.
+
+    `anchor_mask` (1.0 / 0.0 per pair) limits the anchor to some pairs. The anchor is summed over anchored pairs and
+    divided by the batch size, so each anchored pair carries the same weight whatever the mix; with every pair
+    anchored (or no mask) it equals the old mean.
+    """
     import mlx.core as mx
     import mlx.nn as nn
 
@@ -85,7 +92,11 @@ def dpo_simpo_loss(
         margin = beta * (chosen_delta - rejected_delta)
     pref_loss = mx.mean(nn.softplus(-margin))
     if sft_weight > 0.0:
-        nll = -mx.mean(chosen_avg_logp if chosen_avg_logp is not None else chosen_logp)
+        per_pair = chosen_avg_logp if chosen_avg_logp is not None else chosen_logp
+        if anchor_mask is None:
+            nll = -mx.mean(per_pair)
+        else:
+            nll = -mx.sum(per_pair * anchor_mask) / per_pair.shape[0]
         total_loss = pref_loss + sft_weight * nll
     else:
         total_loss = pref_loss
@@ -149,6 +160,22 @@ def precompute_ref_logprobs(model, encoded_pairs, *, batch_size: int = 64, avera
     return ref_chosen, ref_rejected
 
 
+def check_lora_flags(args, init_cfg: dict) -> list[str]:
+    """Explicit --lora-* flags that disagree with the init adapter's adapter_config.json."""
+    lp = init_cfg.get("lora_parameters", {})
+    out = []
+    for flag, have in (("lora_layers", init_cfg.get("num_layers")), ("lora_rank", lp.get("rank")),
+                       ("lora_scale", lp.get("scale"))):
+        given = getattr(args, flag)
+        if given is not None and have is not None and float(given) != float(have):
+            out.append(f"--{flag.replace('_', '-')} {given} != {have}")
+    if args.lora_keys:
+        keys = [k.strip() for k in args.lora_keys.split(",") if k.strip()]
+        if lp.get("keys") is not None and sorted(keys) != sorted(lp["keys"]):
+            out.append(f"--lora-keys {keys} != {lp['keys']}")
+    return out
+
+
 def save_adapter(model, out_dir: Path, config: dict):
     import mlx.core as mx
     from mlx.utils import tree_flatten
@@ -173,9 +200,11 @@ def main():
     ap.add_argument("--batch-size", type=int, default=4, help="Pairs per microbatch")
     ap.add_argument("--grad-accum", type=int, default=4, help="Microbatches per optimizer step")
     ap.add_argument("--learning-rate", type=float, default=1e-5)
-    ap.add_argument("--lora-layers", type=int, default=16)
-    ap.add_argument("--lora-rank", type=int, default=16)
-    ap.add_argument("--lora-scale", type=float, default=20.0)
+    # LoRA flags: defaults 16 / 16 / 20.0 / mlx_lm's default keys for a fresh adapter. With --init-adapter the LoRA
+    # layout is read from the init adapter's adapter_config.json; passing a conflicting flag is an error.
+    ap.add_argument("--lora-layers", type=int)
+    ap.add_argument("--lora-rank", type=int)
+    ap.add_argument("--lora-scale", type=float)
     ap.add_argument("--lora-keys", help="Optional comma-separated module keys for LoRA")
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--grad-checkpoint", action="store_true")
@@ -187,6 +216,18 @@ def main():
 
     if args.output.exists():
         ap.error(f"Output directory already exists: {args.output}")
+    init_cfg = None
+    if args.init_adapter:
+        init_cfg = json.loads((args.init_adapter / "adapter_config.json").read_text())
+        conflicts = check_lora_flags(args, init_cfg)
+        if conflicts:
+            ap.error("LoRA flags conflict with --init-adapter config: " + "; ".join(conflicts))
+        if init_cfg.get("model") and init_cfg["model"] != args.model:
+            print(f"warning: --model {args.model} differs from the init adapter's model {init_cfg['model']}", flush=True)
+    else:
+        args.lora_layers = 16 if args.lora_layers is None else args.lora_layers
+        args.lora_rank = 16 if args.lora_rank is None else args.lora_rank
+        args.lora_scale = 20.0 if args.lora_scale is None else args.lora_scale
 
     import mlx.core as mx
     import mlx.nn as nn
@@ -203,6 +244,8 @@ def main():
         rows = rows[:args.max_pairs]
     if not rows:
         ap.error("No preference pairs found")
+    anchors = [1.0 if r.get("anchor", True) else 0.0 for r in rows]
+    print(f"{len(rows)} pairs, {int(sum(anchors))} with the SFT anchor", flush=True)
 
     t0 = time.monotonic()
     model, tokenizer = load(args.model, adapter_path=str(args.init_adapter) if args.init_adapter else None)
@@ -250,12 +293,24 @@ def main():
             "seed": args.seed,
         }
     else:
+        # The LoRA layers were built by mlx_lm.load from the init adapter's config (num_layers, rank, scale, keys,
+        # dropout), and the reference log-probs above came from that same model, so the reference is the init
+        # adapter, not the bare base. Only the LoRA matrices are trained; base weights stay frozen.
         model.freeze()
+        n_lora = 0
         for _, module in model.named_modules():
             if hasattr(module, "lora_a"):
-                module.unfreeze()
-        adapter_cfg = json.loads((args.init_adapter / "adapter_config.json").read_text())
-        adapter_cfg.update({"algo": args.algo, "beta": args.beta, "sft_weight": args.sft_weight, "data": str(args.data)})
+                module.unfreeze(keys=["lora_a", "lora_b"], recurse=False, strict=False)
+                n_lora += 1
+        print(f"Continuing from {args.init_adapter}: {n_lora} LoRA modules, num_layers={init_cfg['num_layers']}, "
+              f"lora_parameters={init_cfg['lora_parameters']} (dropout inactive: model stays in eval mode)",
+              flush=True)
+        adapter_cfg = dict(init_cfg)
+        adapter_cfg.update({
+            "adapter_path": str(args.output), "init_adapter": str(args.init_adapter), "algo": args.algo,
+            "beta": args.beta, "sft_weight": args.sft_weight, "data": str(args.data), "seed": args.seed,
+            "steps": args.steps, "learning_rate": args.learning_rate, "anchor_pairs": int(sum(anchors)),
+        })
 
     if args.grad_checkpoint:
         from mlx_lm.tuner.trainer import grad_checkpoint
@@ -271,7 +326,7 @@ def main():
 
     optimizer = optim.AdamW(learning_rate=args.learning_rate)
 
-    def microbatch_loss(model, prefixes, chosens, rejecteds, rc, rr):
+    def microbatch_loss(model, prefixes, chosens, rejecteds, rc, rr, am):
         cl = pair_batch_logprobs(model, prefixes, chosens, average=average)
         rl = pair_batch_logprobs(model, prefixes, rejecteds, average=average)
         if not average and args.sft_weight > 0.0:
@@ -282,7 +337,7 @@ def main():
         loss, pref_loss, acc, margin = dpo_simpo_loss(
             cl, rl, rc, rr,
             algo=args.algo, beta=args.beta, simpo_gamma=args.simpo_gamma,
-            sft_weight=args.sft_weight, chosen_avg_logp=c_avg,
+            sft_weight=args.sft_weight, chosen_avg_logp=c_avg, anchor_mask=am,
         )
         return loss, (pref_loss, acc, margin)
 
@@ -318,8 +373,9 @@ def main():
             rejecteds = [encoded[i][2] for i in idxs]
             rc = mx.array([ref_chosen[i] for i in idxs], dtype=mx.float32)
             rr = mx.array([ref_rejected[i] for i in idxs], dtype=mx.float32)
+            am = mx.array([anchors[i] for i in idxs], dtype=mx.float32)
 
-            (loss, (pref, acc, margin)), grads = loss_and_grad(model, prefixes, chosens, rejecteds, rc, rr)
+            (loss, (pref, acc, margin)), grads = loss_and_grad(model, prefixes, chosens, rejecteds, rc, rr, am)
             mx.eval(loss, pref, acc, margin, grads)
             losses.append(float(loss.item()))
             prefs.append(float(pref.item()))

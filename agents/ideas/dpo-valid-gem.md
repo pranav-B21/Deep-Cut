@@ -32,3 +32,23 @@ Deep Cut+@1 are no more than 2 points below the control. If ranking improves but
 and don't adopt.
 
 **Cost** Pair building ~CPU minutes plus batched Wikipedia title checks; training ~30-60 min; evals ~30 min.
+
+## Implementation (Dec 17, CPU only)
+
+- `scripts/prepare_dpo_valid_gem.py` builds the pairs from the pool into `data/sft/dpo_valid_gem.jsonl` (refuses to
+  overwrite). Rows carry `pair_type` V/R/G and `anchor` (true for V and R). Both sides share the tail: the valid
+  answers of one of the model's own completions on that prompt, minus the two first answers (max 4).
+  V candidates are the 10 most frequent off-sheet answers per eligible prompt, minus fuzzy near-misses and list
+  debris (text starting with punctuation); a candidate with a Wikipedia page under any of three spellings (as given,
+  sentence case, title case; redirects followed) is removed, and a disambiguation or invalid title skips it.
+  User-Agent `KrillionResearch/0.1`, 1 request/s, 50 titles/request, JSON cache in `data/cache/wiki_titles.json`.
+- `scripts/dpo_train.py`: per-row `anchor` (default true) masks the NLL anchor; the masked sum is divided by the
+  batch size, so all-anchored data gives the old loss. With `--init-adapter`, LoRA layout comes from the adapter's
+  `adapter_config.json` (conflicting `--lora-*` flags are an error), the reference log-probs come from the model
+  with the init adapter loaded (it always did), and only `lora_a`/`lora_b` are unfrozen. Dropout is inactive (the
+  model stays in eval mode, as before). Saved adapters, including `step_N/`, keep the init adapter's config, so
+  `mlx_lm.load(adapter_path=...)` works on them.
+- Dry run on the first 112 pool prompts (all July, all sheets < 1,000 answers): V 0, R 201 (85 prompts), G 99 of 194
+  after the 0.33 cap; 91 prompts covered. Only 62 of the 657 dev-train prompts have sheets of 1,000+, so V will be
+  at most 186 pairs. With `--v-min-sheet 50 --limit 40` (to exercise the check): 177 candidates checked, 89 removed
+  because a Wikipedia page exists, 11 skipped as disambiguation/invalid, 77 kept; 51 V pairs over 20 prompts.
