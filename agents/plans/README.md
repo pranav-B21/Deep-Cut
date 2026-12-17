@@ -14,7 +14,7 @@ committed `results/*.summary.json` files.
 | Track | Doc | What's running | When |
 |---|---|---|---|
 | Feasibility gate: do bigger untouched models know the gems? (`GOAL.md` item 2) | [base-models.md](base-models.md) | Qwen3-14B done, and it fails the gate: gem_recall@32 0 of 84 dev prompts (7B: 1), gem-rank recall@10 2.4% (bar 15%), median gem percentile 32.7% vs the 7B's 34.6%. Qwen3-30B-A3B gem rank (`q30b_base_gem_rank84`) started 14:58 | The gate's result, pass or fail, goes to the human before items 3-6 start |
-| Does a bigger model invent less after `sft_high`? (`sft-high-scale`) | [sft.md](sft.md) | 1.5B fine-tune trained; 1.5B base evaluated on dev (valid 44.9%). Remaining evals and 7B training scheduled overnight from 23:00 Dec 13 | Results by about 6 am Dec 14. Requested by the human; off the gem agenda |
+| Does a bigger model invent less after `sft_high`? (`sft-high-scale`) | [sft.md](sft.md) | All six dev runs done Dec 14. Valid: 1.5B 44.9% → 8.5%, 7B 61.2% → 15.3%. Game pts: 7B 18.5 → 34.3, 1.5B unchanged | Hand-labeled invention audit (6 × 30 misses), then the decision rule. Requested by the human; off the gem agenda |
 
 Both jobs are on the GPU at once, against `GOAL.md`'s one-job rule. The risk of a Metal out-of-memory crash rises
 when the 7B training starts, around 13:45-14:00.

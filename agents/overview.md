@@ -59,10 +59,9 @@ As of Dec 13, 15:00:
 - Codex runner: installed and **paused** since 12:19 Dec 13. When resumed, its next task is the `GOAL.md` item 2
   feasibility gate (bigger base models' gem recall and rank on dev). Controls:
   `.venv/bin/python scripts/iterate.py status | pause | resume | uninstall`.
-- `sft-high-scale` (1.5B vs 7B after `sft_high`): 1.5B trained, 1 of 6 evals done; the rest is scheduled to start at
-  23:00 Dec 13 (`.worktrees/sft-high-scale/scripts/schedule_overnight.sh`, log
-  `.worktrees/sft-high-scale/results/sft_high_scale_pipeline.log`). Keep the runner paused overnight.
-  Cancel with `pkill -f schedule_overnight.sh; pkill -f run_sft_high_scale.sh`.
+- `sft-high-scale` (1.5B vs 7B after `sft_high`): finished 02:03 Dec 14, nothing running. Valid fell from 44.9% to
+  8.5% (1.5B) and from 61.2% to 15.3% (7B); the 7B's game score rose from 18.5 to 34.3. Invention audit pending
+  ([ideas/sft-high-scale.md](ideas/sft-high-scale.md)).
 - `grpo-7b`: on hold, not run.
 - Only one GPU job at a time. Check `pgrep -fl "mlx_lm|evaluate.py|dev_control|gem_rank|dpo_train|grpo_train"`
   before launching; concurrent jobs have caused Metal out-of-memory errors and slow each other down.

@@ -103,6 +103,44 @@ RL only after `gem_recall@32` reaches 10% on train prompts, since RL can only am
 samples. Then use sheets with at least 1,000 answers, a gem bonus and a KL penalty to the warm start, and watch for
 single-answer collapse. Idea record: [ideas/reward-training.md](../ideas/reward-training.md).
 
+## How the training worked
+
+The trainer is `scripts/grpo_train.py`. It continues training the warm-start RFT adapter's LoRA weights; the base
+model stays frozen.
+
+1. Rollout (`grpo_train.py:19`): pick a train prompt and sample a group of 8 list completions from the current
+   model (list prompt, temp 1.0, top-p 0.95, up to 80 tokens), recording each token's log-probability.
+2. Reward (`krillion/reward.py:52`): parse each list, match up to 5 guesses against the sheet, and score it.
+3. Advantage (`krillion/rl.py:8`): reward minus the group's mean, so a list is pushed up only if it beat its
+   siblings. GRPO also divides by the group's standard deviation; Dr. GRPO doesn't. Positive advantages are
+   multiplied by 1/f^0.3, where f is how many lists in the group matched the same answers. Groups where nothing
+   was valid, or every list had the same outcome, are skipped (`rl.py:30`).
+4. Update (`grpo_train.py:68`): after 8 usable groups, take one AdamW step (lr 1e-5, gradient clip 1.0) on
+   `−sum(advantage × clipped probability ratio) / length`, plus 0.02 × a KL estimate against the warm-start
+   adapter. Dr. GRPO divides by a fixed 80 tokens; GRPO divides by each completion's own length, which made short
+   replies cheap to reinforce.
+
+Each batch of rollouts gets exactly one update (`--updates-per-batch 1`), so at update time the new and old
+probabilities are equal, the ratio is 1, and the 0.8-1.28 clip never activates. In practice this is REINFORCE
+with a group-mean baseline and a KL penalty.
+
+The reward explains both runs. Convex mode (Dr. GRPO v1) scores each of 5 slots at its tier value (Plankton or
+Too Clever 0.10, Schooler 0.30, Rare 0.65, Deep Cut 1.00, gem 1.60) or −0.2 if invalid or empty, then
+`0.7 × best slot + 0.3 × mean slot − 0.15 per duplicate`. Linear mode (GRPO v1) is `sheet points / 100 − 0.2 per
+invalid guess − duplicate penalty`.
+
+| List | Convex (Dr. GRPO v1) | Linear (GRPO v1) |
+|---|---|---|
+| 1 Deep Cut + 4 invalid | 0.71 | 0.05 |
+| 5 different Plankton answers | 0.10 | 0.50 |
+| 1 Plankton, nothing else | 0.02 | 0.10 |
+| 1 Rare + 4 invalid | 0.48 | −0.20 |
+
+Under the linear reward a single safe guess beat a list with risky misses, and v1 collapsed to one common answer.
+Under the convex reward one Deep Cut padded with invalid guesses beats a full list of safe answers, so Dr. GRPO v1
+padded its lists: list max rose and first-answer game points fell. Neither reward cares which slot holds the best
+answer.
+
 ## Experiments
 
 ### 1. Smoke test (Dec 1, Codex, entry 003)

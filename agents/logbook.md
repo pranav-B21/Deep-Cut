@@ -802,3 +802,67 @@ idea note. Lost: per-sample outputs (`.jsonl`) for all 13 ledger runs; the 40-mi
 with the test baseline); and runner scripts not carried over (`m0_sample.py`, which produced `k63_hist61`,
 `dev_invention.py`, `historical_overlap.py`, and the k65-k69 restart/transaction rehearsal tools). The runner's own
 "Next" line still points at `k69_live4` files that no longer exist. No backup exists.
+
+## 2026-12-14 · Claude Code (`krillion experiments` session) · Size comparison results (before the invention audit)
+
+[ideas/sft-high-scale.md](ideas/sft-high-scale.md) · branch `sft-high-scale`
+
+**Evidence** The overnight run finished at 02:03 with no errors. `adapters/q7b4_sft_high_dev657` trained in ~3 h
+(train loss 1.60; dev loss lowest 2.56 at step 400, 2.65 at 1,000). Dev, 84 prompts × 16 samples at temp 1.0,
+plain prompt, `semi_strict`:
+
+| Run | Valid | Pts per valid guess | Deep Cut+ share of valid | Game pts |
+|---|---|---|---|---|
+| `scale_q15_base_dev` | 44.9% [38.0, 52.1] | 21.7 | 4.0% | 21.3 [16.4, 26.6] |
+| `scale_q15_sft_high_dev` | 8.5% [6.1, 11.3] | 61.5 | 43.0% | 21.5 [14.6, 29.6] |
+| `scale_q7b4_base_dev` | 61.2% [52.9, 69.6] | 20.2 | 2.8% | 18.5 [14.3, 23.3] |
+| `scale_q7b4_sft_high_dev` | 15.3% [11.8, 19.4] | 66.9 | 50.5% | 34.3 [26.5, 42.5] |
+
+Against other dev runs, per sampled first answer: the 7B fine-tune is valid 15.3% and Deep Cut+ 7.7%. The 7B list RFT
+(`k62_hist84`, inflated by training on dev prompts) is 59.6% and 26.6%. Untouched 7B, Qwen3-14B and Qwen3-30B-A3B
+with the gem prompt are 41-48% and 3-7%. The new Qwen3-30B DPO run (`dpo_q30b_gem_v1_dev84`) is 15.8% and 9.1%. No
+model has the gem in any sample on more than 2 of 84 prompts. Decoding differs between these runs, so only large gaps
+count.
+
+**Conclusion so far** Size doesn't prevent the validity collapse after high-tier SFT: the 7B keeps more (15% vs
+8.5%) but loses three quarters of its valid answers. The rarity it gains per valid answer is offset by the loss of
+valid answers, so its Deep Cut+ rate per answer is no better than prompting untouched models. The DPO run on the 30B
+collapsed the same way. The decision rule is on invented answers, which needs the audit: small dev sheets miss many
+real answers.
+
+**Next** Hand-label the 6 × 30 audits and apply the decision rule.
+
+## 2026-12-14 · Claude Code · Zoom-out review: obvious checks and a frontier ceiling
+
+Checks, all re-run from raw data and saved outputs:
+- **Gem rank measures string length.** Ranking each dev sheet by "shorter string is likelier" gives a median gem
+  percentile of 34.8%, the same as untouched Qwen2.5-7B (34.6%) and Qwen3-14B (32.7%). Gems are shorter than other
+  answers (median 10 vs 13 characters). The feasibility gate built on this metric measured nothing about knowledge.
+- **Two eval scripts, two matchers.** `evaluate.py` scores first answers with fuzzy matching whatever `--match-mode`
+  says; `dev_control.py` uses `semi_strict`. Fuzzy accepts inventions ("Murexography" → "Museography"). 7B `sft_high`
+  Deep Cut+ falls from 7.7% to 5.4% and validity from 15.3% to 12.6% under `semi_strict`.
+- **Matcher sanity:** every val/test gem maps to the gem tier (199/199), every sampled sheet answer matches itself
+  (37,204/37,204), random-letter strings are accepted 0/9,450 times (`semi_strict`).
+- **Splits are clean:** no dev/val/test prompt text repeats a train prompt; no held-out gem appears on a train sheet.
+- **Validity depends on sheet size:** untouched 7B is valid 53% on dev sheets under 500 answers and 70% above 5,000.
+- **Frontier ceiling** (`ceiling_frontier_dev84`): a fresh Claude Opus 5.5 subagent, no tools, one answer per dev
+  prompt from memory (its training predates these sheets): valid 91.7%, Deep Cut+ 36.9%, **gems 5/84 (6.0%)**,
+  63.7 points per prompt. Six of its seven misses look like real answers the sheet spells differently. Every 7B run:
+  gem@1 ≈ 0.1%. So the 5% gem target is about frontier level, and the gap is knowledge, not the game being a lottery.
+
+Next: the human decides the target (Deep Cut on first answer vs gem) and the simplification; see the review message.
+
+## 2026-12-15 · Claude Code · How each training type worked
+
+Added a "How the training worked" section to the plans for [SFT](plans/sft.md#how-the-training-worked),
+[RFT](plans/rejection-sampling.md#how-the-training-worked),
+[preference tuning](plans/preference-tuning.md#how-the-training-worked) and [RL](plans/rl.md#how-the-training-worked),
+and short versions to the idea notes `sft-high-scale`, `gem-preferences`, `grpo-7b` and `rejection-sampling`. Written
+from the code and the saved adapter configs, not from earlier docs. No runs.
+
+Findings from reading the code:
+- `grpo_train.py` takes one update per batch of rollouts (`--updates-per-batch 1`), so the probability ratio is 1
+  at every update and the PPO clip never activates. Both RL runs were REINFORCE with a group-mean baseline and KL.
+- `dpo_q30b_gem_v1` adapted attention and `mlp.gate`, which in Qwen3-30B-A3B is the expert router. The experts
+  themselves were not trained. Its batch size wasn't saved.
+- `plans/preference-tuning.md` still says "No eval yet"; the 30B DPO dev results are in `results/LEDGER.jsonl`.
