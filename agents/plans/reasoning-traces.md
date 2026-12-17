@@ -54,7 +54,7 @@ continuous signal instead.
   on the same final answers, without lowering valid@1.
 - **Expected effect.** Candidate gem recall near the base model's gem_recall@32 (1.2% for the 7B); gem@1 above 0.11%
   only if pick accuracy is well above chance. On the 7B, Deep Cut+@1 is the likelier gain, since Deep Cuts are 96.5%
-  of accepted answers on held-out sheets and the brainstorm will hit them often. The gem gain depends on the gate's
+  of accepted answers on held-out sheets ([krillion-game.md](../krillion-game.md#the-dataset-we-use)) and the brainstorm will hit them often. The gem gain depends on the gate's
   base model.
 - **Cost.** The Dec 4 RFT sampling produced about 24,000 short answers in 85 minutes on the 7B. Traces are about 10x
   longer, so 657 prompts x 16 traces is roughly 5-6 GPU hours; cut to 8 traces per prompt if the 8-prompt timing

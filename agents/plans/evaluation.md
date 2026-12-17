@@ -23,7 +23,8 @@ measurement work from Dec 12-13 (`GOAL.md` milestone M0), most of it done by the
 | val | 61 | 62 | Nov 1-10 | Promotion only. Every run goes in the ledger |
 | test | 128 | 137 | Nov 11-30 | Locked: baseline and milestone checks, at most once per 7 days |
 
-Rows from Dec 1 on have popularity-derived tiers and are never used as gem labels. A dev prompt shares no prompt
+Rows from Dec 1 on have popularity-derived tiers and are never used as gem labels
+([krillion-game.md](../krillion-game.md#the-dataset-we-use)). A dev prompt shares no prompt
 text with a dev-train prompt (checked Dec 13).
 
 ## Harnesses

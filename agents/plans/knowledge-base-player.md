@@ -38,7 +38,7 @@ learned by replaying the last 30 days.
 More history helped on every metric. Text retrieval of related prompts was weak (precision 0.15-0.35).
 
 This entry also found the Dec 1 data change: rows from Dec 1 are `source: popularity`, with tiers the dataset
-derives from player counts, not the game's editorial tiers (see `GOAL.md`, "Gem labels are finite").
+derives from player counts, not the game's editorial tiers (see `GOAL.md`, "Gem labels are finite", and [krillion-game.md](../krillion-game.md#the-dataset-we-use)).
 
 ### 3. Learning player and walk-forward replay (Dec 12, entry 013)
 

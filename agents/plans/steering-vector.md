@@ -140,7 +140,8 @@ Three failed configurations in a row on dev end the track (`GOAL.md` operating r
 - 827 gems is a small set for estimating a 3,584-dimensional direction, and many are gems the 7B doesn't know.
   `v_gem` could end up encoding "sounds quirky" rather than "is a real quirky answer", which is the
   [sft.md](sft.md) failure again. The invention audit is the check.
-- Early dev-train sheets are partial (median 58 answers in July), so a July "Deep Cut" sample is thin. If the probe
+- Early dev-train sheets are partial (median 58 answers in July; tier mix by month in
+  [krillion-game.md](../krillion-game.md#the-dataset-we-use)), so a July "Deep Cut" sample is thin. If the probe
   is unstable, refit on September-October prompts only.
 - The 7B drifts into Chinese at high temperature (3.6% of completions with the obscure prompt at temp 1.0). Large
   scales may make that worse.

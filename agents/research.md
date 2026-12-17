@@ -29,7 +29,8 @@ never sampled. [Rafailov et al.](https://arxiv.org/abs/2305.18290) trained
 on preferred and rejected completions with a direct preference objective.
 Test same-prompt gem versus Deep Cut pairs where both answers are accepted.
 Their evaluations concerned language preferences, so the transfer to
-editorial gem prediction is an open question.
+editorial gem prediction is an open question. What is known about how gems are picked is in
+[krillion-game.md](krillion-game.md#the-gem-one-in-a-krillion).
 
 ## Decide what to keep training
 

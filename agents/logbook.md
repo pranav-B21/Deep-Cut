@@ -866,3 +866,22 @@ Findings from reading the code:
 - `dpo_q30b_gem_v1` adapted attention and `mlp.gate`, which in Qwen3-30B-A3B is the expert router. The experts
   themselves were not trained. Its batch size wasn't saved.
 - `plans/preference-tuning.md` still says "No eval yet"; the 30B DPO dev results are in `results/LEDGER.jsonl`.
+
+## 2026-12-17 · Claude Code · One reference doc for Krillion's rules
+
+Docs only, no runs. Branch `krillion-rules`.
+
+- New [krillion-game.md](krillion-game.md): the game's rules, tiers, how sheets and gems are made, matching, and
+  dataset facts. Each claim is labeled Official, Secondhand, Measured or Assumption, with sources. Other docs now
+  link there instead of restating rules.
+- Web research (Wikipedia, a PC Guide article relaying the developer's Reddit Q&A, fan sites): tiers are set
+  before play, many from "familiarity databases" of how often a word appears in writing, the rest with LLM help and
+  manual review. Big sheets are compiled with LLM help, which fits the real-but-missing answers in our audits. The
+  gem is hand-picked for "fun factor". All secondhand; the Reddit thread couldn't be fetched.
+- Measured on the local raw data: 965 official daily prompts (Jul 16-Nov 30), 1,163 gems; 734 prompts have 1 gem,
+  213 have 2, 1 has 3, 17 have none. The local copy has no December rows and no `source` field.
+- Fixed `CLAUDE.md`'s "tiers come from how many players gave the answer" to match `GOAL.md`. `GOAL.md` itself is
+  unchanged (human-edited only); it doesn't link to the new doc yet.
+
+**Next** Check whether `wordfreq` Zipf scores predict tier on train sheets (CPU only). If they do, they could
+label answers on small sheets where absence means unknown.

@@ -96,6 +96,8 @@ that was in that adapter's training data.
 ## How this relates to other docs
 
 - `GOAL.md` is the standing goal and rules. Only the human edits it.
+- [`agents/krillion-game.md`](../krillion-game.md) holds the game's rules, tiers, matching and dataset facts.
+  Plans link there instead of restating them.
 - `agents/ideas/` holds per-idea experiment records, which the Codex runner and `CLAUDE.md` rules require.
   The docs here link to them and don't replace them.
 - `RL_PLAN.md` and `RL_PLAN_Optimized.md` were replaced by [rl.md](rl.md) and [wiki-tool-agent.md](wiki-tool-agent.md)

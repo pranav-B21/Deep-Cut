@@ -2,7 +2,8 @@
 
 Experiments in getting a language model to give **One in a Krillion** answers in
 Krillion, the daily game where rarer valid answers score more
-(Plankton 10 · Schooler 30 · Rare 60 · Deep Cut 85 · One in a Krillion 100).
+(Plankton 10 · Too Clever 15 · Schooler 30 · Rare 60 · Deep Cut 85 · One in a Krillion 100).
+Rules, tiers and what we know about the answer sheets: [agents/krillion-game.md](agents/krillion-game.md).
 
 See [Unattended Mac research](#unattended-mac-research) for the Codex iteration loop and controls.
 

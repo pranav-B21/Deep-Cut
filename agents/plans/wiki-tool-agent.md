@@ -9,7 +9,8 @@ to build or filter training data. This doc replaces phases 2-5 of `RL_PLAN_Optim
 
 The premise: Krillion tiers are editorial, and the 100-point gem is a designated, satisfying obscure find. A
 designated gem should be learnable if the problem is split into retrieval of real long-tail candidates plus
-ranking for editorial taste. `GOAL.md` later adopted the editorial-tiers correction. Examples from the train and
+ranking for editorial taste. `GOAL.md` later adopted the editorial-tiers correction; sources in
+[krillion-game.md](../krillion-game.md#how-sheets-and-tiers-are-made). Examples from the train and
 val sheets:
 
 | Prompt | Gem (100) | Too Clever (15) on the same sheet |
