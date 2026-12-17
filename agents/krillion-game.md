@@ -94,8 +94,11 @@ valid answers because it lacks the hidden aliases). Its modes:
 | `semi_strict` | Plus singular/plural variants and short forms ("X (Y)" → "X", "A: B" → "A") | All `GOAL.md` metrics |
 | `fuzzy` | Plus 1 edit from 5 characters, 2 edits from 12 | Older runs; accepts some inventions ("Murexography" → "Museography") |
 
-Known problem (Measured, Dec 14): `scripts/evaluate.py` scores first answers with fuzzy matching whatever
-`--match-mode` says, while `scripts/dev_control.py` uses `semi_strict`. Compare runs only within one scorer.
+Scorer history (Measured, Dec 14): until Dec 17, `scripts/evaluate.py` scored first answers with fuzzy matching
+whatever `--match-mode` said, while `scripts/dev_control.py` uses `semi_strict`. Since Dec 17 an explicit
+`--match-mode` applies to every `evaluate.py` metric; with no flag it keeps the old mix (first answers fuzzy, lists
+strict) so old runs reproduce. Pass `--match-mode semi_strict` for `GOAL.md` metrics. Earlier `evaluate.py` runs,
+including those that passed `semi_strict`, have fuzzy first-answer numbers: compare runs only within one scorer.
 
 Because of the missing aliases, a miss rate is an upper bound on invention. Read invention from hand audits
 (`CLAUDE.md`, "Audit labels"; label `A` is a valid answer the sheet spells differently).

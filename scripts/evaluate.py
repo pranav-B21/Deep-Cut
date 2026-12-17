@@ -58,8 +58,24 @@ def list_summary(rows, config):
     return summary
 
 
-def score_prompt(matcher, greedy, samples, max_guesses):
-    hits = [matcher.lookup(g) for g in samples]
+LEGACY_MATCH_MODES = ("fuzzy", "strict")
+
+
+def resolve_match_modes(match_mode):
+    """Return (first-answer mode, list mode) for a --match-mode value.
+
+    An explicit mode applies to every scoring path. The default (None) keeps the
+    behavior of runs before 2026-12-17: first answers fuzzy, lists strict, so old
+    summaries stay reproducible. Old runs that passed --match-mode explicitly had
+    their first answers scored fuzzy anyway; rerunning them now changes those numbers.
+    """
+    if match_mode is None:
+        return LEGACY_MATCH_MODES
+    return match_mode, match_mode
+
+
+def score_prompt(matcher, greedy, samples, max_guesses, mode="fuzzy"):
+    hits = [matcher.lookup(g, mode=mode) for g in samples]
     ordered, seen = [], set()
     for g, h in zip(samples, hits):
         n = normalize(g)
@@ -67,7 +83,7 @@ def score_prompt(matcher, greedy, samples, max_guesses):
             seen.add(n)
             ordered.append(h)
     game = next((h[2] for h in ordered[:max_guesses] if h), 0)
-    g_hit = matcher.lookup(greedy)
+    g_hit = matcher.lookup(greedy, mode=mode)
     return {
         "valid": [h is not None for h in hits],
         "points": [h[2] if h else 0 for h in hits],
@@ -104,7 +120,9 @@ def main():
     ap.add_argument("--duplicate-penalty", type=float, default=0.1)
     ap.add_argument("--krillion-bonus", type=float, default=0.0)
     ap.add_argument("--scale-by-sheet-size", action="store_true")
-    ap.add_argument("--match-mode", choices=["strict", "semi_strict", "fuzzy"], default="strict")
+    ap.add_argument("--match-mode", choices=["strict", "semi_strict", "fuzzy"], default=None,
+                    help="matcher for every metric; default: legacy (first answers fuzzy, lists strict). "
+                         "GOAL.md metrics use semi_strict")
     ap.add_argument("--reward-mode", choices=["linear", "convex"], default="linear")
     ap.add_argument("--size-cap", type=int, default=500)
     ap.add_argument("--seed", type=int, default=0)
@@ -119,9 +137,10 @@ def main():
         ap.error("temperature must be nonnegative and limit must be positive")
     if args.style == "list" and args.list_ranking != "sample":
         ap.error("list ranking uses single-answer samples; choose plain or obscure style")
+    first_mode, list_mode = resolve_match_modes(args.match_mode)
     config = RewardConfig(args.max_guesses, args.invalid_penalty, args.duplicate_penalty,
                           args.krillion_bonus, args.scale_by_sheet_size,
-                          args.match_mode, args.reward_mode)
+                          list_mode, args.reward_mode)
     result_path = RESULTS / f"{args.name}.jsonl"
     summary_path = RESULTS / f"{args.name}.summary.json"
     if result_path.exists() or summary_path.exists():
@@ -164,7 +183,7 @@ def main():
             else:
                 first = clean_output
             first_samples = [first(text) for text, _ in s]
-            r = score_prompt(matcher, first(g), first_samples, args.max_guesses)
+            r = score_prompt(matcher, first(g), first_samples, args.max_guesses, first_mode)
             r.update(key=k, prompt=sheet.prompt, category=sheet.category, greedy=first(g),
                      samples=first_samples, sheet_size=len(sheet.answers), lists=lists,
                      greedy_list=greedy_list, completions=[text for text, _ in s],
@@ -204,7 +223,8 @@ def main():
         if (v := pairwise_correct_mode_diversity([normalize(m) for m in r["matched"] if m])) is not None
     ]
     summary["pcmd"] = round(float(np.mean(first_pcmds)), 4) if first_pcmds else None
-    summary.update(list_ranking=ranking, seed=args.seed, max_tokens=args.max_tokens,
+    summary.update(list_ranking=ranking, first_answer_match_mode=first_mode, seed=args.seed,
+                   max_tokens=args.max_tokens,
                    generation_batch_size=args.generation_batch_size,
                    list_reward_config=vars(config), size_cap=args.size_cap)
     summary.update(list_summary(per_prompt, config))

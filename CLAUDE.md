@@ -14,7 +14,7 @@ than prompting the base model, without the model inventing answers.
 - `agents/plans/README.md`: plans and results for each training type. `agents/overview.md`: project map.
 - `agents/krillion-game.md`: the game's rules, tiers, matching and dataset facts, each labeled by source. Link to it
   instead of restating rules, and update it first when a game fact changes.
-- `agents/next_steps.md`: next steps (still the Nov 30 plan; `GOAL.md` says to update it at each milestone).
+- `agents/next_steps.md`: the current plan (Dec 17; `GOAL.md` says to update it at each milestone).
 - `README.md`: overview, results table, how to reproduce.
 
 ## Game facts the code relies on

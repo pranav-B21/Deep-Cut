@@ -1,54 +1,60 @@
 # Next steps
 
-> This is the Nov 30 plan. Its RFT step ran (see [`plans/rejection-sampling.md`](plans/rejection-sampling.md)), and its "Later" items are in [`plans/base-models.md`](plans/base-models.md). Current status of every training track: [`plans/README.md`](plans/README.md).
+Plan as of 2026-12-17. It replaces the Nov 30 plan (in git history). Status of every training track is in
+[`plans/README.md`](plans/README.md); game rules and matching are in [`krillion-game.md`](krillion-game.md).
 
-## Where things stand (Nov 30, 2026)
+## Target
 
-LoRA fine-tuning Qwen2.5-1.5B-Instruct on Krillion answer sheets teaches it to invent answers.
-Held-out test: 128 prompts from Nov 11-30, 16 samples + 1 greedy answer per prompt.
+| Role | Metric | Notes |
+|---|---|---|
+| Primary | Deep Cut+ on the first answer (`deepcut+@1`) | The first answer is the submission |
+| Research stretch | `gem@1` | The 100-point hand-picked gem. Every 7B run is near 0.1%; a frontier model from memory got 5 of 84 dev prompts |
+| Guardrails | `valid@1` and invention rate from a hand-labeled 40-miss audit | A model that scores more by inventing more is not progress |
 
-| | base | base, "be obscure" | SFT all answers | SFT Deep Cut + 100 only |
-|---|---|---|---|---|
-| guesses on the sheet | 51% | 46% | 18% | 13% |
-| points per valid guess | 24 | 33 | 56 | 69 |
-| game points per prompt (first valid of 5) | 22 | 27 | 28 | 22.5 |
+This target is the agent's proposal. `GOAL.md` still names `gem@1` as the north star, and only the human edits
+`GOAL.md`, so the switch waits on the human's sign-off there.
 
-Hand audit of 30 misses each: ~11% of base guesses are invented vs ~61% for the high-tier fine-tune.
-None of the game-score differences are statistically clear at 128 prompts.
+Score everything with `semi_strict` matching. `scripts/evaluate.py` now honors `--match-mode` for first answers too
+(it used fuzzy before Dec 17); pass `--match-mode semi_strict` explicitly. Compare runs only within one scorer.
 
-## Next: rejection-sampling fine-tune (~50 min)
+## Wave 1 (running now)
 
-Train only on rare answers the model already knows, instead of long-tail answers it doesn't.
+1. Invention audits for the `sft_high` size comparison (1.5B and 7B, base and fine-tuned): hand labels with a
+   Wikipedia check on each miss, then apply the decision rule in [`ideas/sft-high-scale.md`](ideas/sft-high-scale.md).
+2. Gem rank vs a length baseline: check whether `gem_rank` tells us anything beyond "shorter strings rank higher"
+   (a length-only ranker matched the 7B's median gem percentile on dev).
+3. `wordfreq` vs tier: do Zipf scores predict tier on train sheets? If so they can label answers on small sheets.
+4. Doc and code cleanup (this file, `plans/README.md`, the `evaluate.py` matcher fix).
+5. Control: a clean full-size 7B list RFT trained only on the 657 dev-train prompts, run name `rft_clean657`
+   (worktree `.worktrees/rft-clean657`). Every Wave 2 candidate is compared against it.
 
-1. For each train prompt, sample ~64 answers from the base model (temp 1.0, plain style).
-2. Keep samples that match the prompt's sheet (`SheetMatcher`); drop misses.
-3. Weight toward high tiers (e.g. keep all Deep Cut/Rare, downsample Plankton/Schooler).
-4. LoRA with `configs/lora.yaml`, ~300 iters (val loss plateaued by step 200 last time).
-5. Evaluate with `scripts/evaluate.py --name sft_rft --adapter adapters/sft_rft`, compare with `scripts/compare.py`.
-6. Audit misses with `scripts/audit_sample.py sft_rft` and hand-label.
+## Checkpoint 1: human review
 
-Success: game points above the "be obscure" baseline (27) without the valid rate falling below base (~51%).
+The human reviews Wave 1 results, the target change and the Wave 2 list before anything in Wave 2 starts.
 
-## After RFT: list-reward GRPO
+## Wave 2 (after sign-off)
 
-Full design: [`plans/rl.md`](plans/rl.md). Offline sheet points as reward, held-out recent prompts, list submission, invalidity penalty, optional Krillion-in-list bonus, then thinking/tools once single-turn GRPO works. Do not init GRPO from raw `sft_high`.
+All candidates start from the control's own samples, so they add no answers the model can't already produce.
+
+| Candidate | Idea |
+|---|---|
+| Deep-Cut-first RFT | Rejection-sampling fine-tune where the kept first answer is a Deep Cut or better, weighted toward Sep+ sheets (larger, more complete). Optional: add answers that are off the sheet but verified on Wikipedia, with an estimated tier |
+| DPO own-valid vs own-invented | Pairs from the control's samples. "Invented" means absent from a sheet with at least 1,000 answers and not found on Wikipedia |
+| Wikipedia-augmented data | The 879-row dataset from `codex/wiki-training`, rebuilt on top of the control's samples |
+
+For each candidate, report on dev:
+- first-answer scores (`valid@1`, `deepcut+@1`, `gem@1`);
+- retry score (first valid of 5 answers);
+- a 40-miss hand audit for invention.
+
+## Fixed date
+
+M0 test baseline of the champion (`q7b4_rft_list_it100`) after Dec 19, 17:40 PT, the first time test is allowed.
+Regenerate the lost val 40-miss invention export in the same run.
 
 ## Later
 
-- Steering vector toward rare answers (mean activation difference, rare vs common answers to the same prompts), scored with the same harness.
-- Repeat with Qwen 3B-7B to see whether more knowledge reduces invention.
-- Fairer baseline: few-shot prompting so the base model answers tersely (30% of its misses were real answers wrapped in sentences).
-- Hot/cold typing assistant using base-model log P(answer | prompt) (Spearman 0.82 with tier in an early probe).
-
-## Reproduce
-
-```bash
-uv venv --python 3.12 .venv && . .venv/bin/activate && uv pip install -e . pytest
-python scripts/download.py && python scripts/prepare.py
-python scripts/evaluate.py --name base_plain
-mlx_lm.lora -c configs/lora.yaml --data data/sft/sft_high --adapter-path adapters/sft_high
-python scripts/evaluate.py --name sft_high --adapter adapters/sft_high
-```
-
-Note: Krillion's free `/api/reveal?date=` endpoint returned 404 as of Nov 30; the dataset comes from
-github.com/Microhx/krillion-answers (see its DATA-NOTICE.md).
+- Repeated RFT rounds (expert iteration), then RL with a first-answer reward.
+- Adding knowledge, since the gap to the frontier model is knowledge: Wikipedia text in training, a bigger base model,
+  or distillation from a frontier model. Frontier distillation needs the human's approval (`GOAL.md` bans remote
+  LLM APIs without it).
