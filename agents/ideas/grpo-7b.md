@@ -44,6 +44,11 @@ Cut+ rate than the 7B list RFT, without single-answer collapse.
   `results/LEDGER.jsonl`.
 - Pipeline: `scripts/run_grpo_7b.sh` (waits for any other GPU job; queued after `sft-high-scale`).
 
+**How the training worked** Not run. It would use the Dr. GRPO loop that produced
+`dr_grpo_list_v1` ([plans/rl.md](../plans/rl.md#how-the-training-worked)): sample 8 lists per train prompt from the
+current adapter, score each with the convex list reward, push each list by its reward minus the group mean, and
+take one update per 8 prompts with a KL penalty to the 7B list RFT adapter.
+
 **Cost** The 1.5B run took 12 min. 7B rollouts are ~4-6x slower (7B list eval 291 s vs 76 s), so ~1-1.5 h of
 training plus ~5 min eval.
 

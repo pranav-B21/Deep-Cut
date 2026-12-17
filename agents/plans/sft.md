@@ -9,6 +9,27 @@ the model produced itself.
 The project's first question (Nov 30): if you fine-tune on high-scoring Krillion answers, does the model get
 better at rare answers, or does it learn to make things up?
 
+## How the training worked
+
+All runs train a LoRA adapter and leave the base weights frozen. Each adapted layer gets two small matrices
+A and B (rank 16) beside its frozen weight W, and its output becomes `W·x + scale·B·A·x`. Only A and B learn. The
+adapter covers the last 16 transformer blocks: attention q, k, v, o and MLP gate, up, down (`configs/lora.yaml`,
+scale 2.0, dropout 0.05). On the 7B-4bit model the frozen weights are quantized, so this is QLoRA.
+
+1. Data (`scripts/prepare.py:26`): for each train prompt, pick up to 48 answers at random from its sheet
+   (`sft_all`: any tier; `sft_high`: only Deep Cut and gem). Each answer becomes its own chat example: the plain
+   system prompt (`krillion/prompts.py:3`), the Krillion prompt, and the sheet answer as the reply. 33,428 rows for
+   `sft_all`, 26,784 for `sft_high`, 22,484 for `sft_high_dev657`.
+2. Loss: next-token cross-entropy on the reply tokens only (`mask_prompt: true`). Each step raises the probability
+   of that sheet answer after that prompt.
+3. Settings (`configs/lora.yaml`, run with `mlx_lm.lora`): batch 32, 1,000 steps, learning rate 5e-5, about
+   32,000 examples seen, about one pass over `sft_all` and 1.2 over `sft_high`.
+
+Why it invents: a prompt has 48 different targets, and the model has never heard of most of them. It can't lower
+the loss by recalling facts it lacks, so it lowers it by learning what rare answers look like (length, capitalization,
+unusual proper nouns). At test time it writes strings with that shape whether or not they're real. RFT uses the
+same loss and trainer with different data ([rejection-sampling.md](rejection-sampling.md)).
+
 ## Experiments
 
 ### Run 001: `sft_all` and `sft_high` on 1.5B (Nov 30, Cursor)
@@ -62,13 +83,23 @@ Set up Dec 13 by the `krillion-experiments` Claude session. Run 001 only tested 
 - Caveats: the 7B is 4-bit and the 1.5B is bf16, so size and quantization are confounded. Dev sheets are small
   (median 925 answers), so many real answers miss the sheet. In the Codex audit of 40 dev misses from the 7B
   RFT adapter, 21 were real answers missing from the sheet.
-- Status (Dec 13, 15:00): recreated on branch `sft-high-scale` (worktree `.worktrees/sft-high-scale`, idea note
-  [ideas/sft-high-scale.md](../ideas/sft-high-scale.md)). The 1.5B fine-tune is trained
-  (`adapters/q15_sft_high_dev657`, plus `_it200`): train loss 2.59 → 1.89, dev loss 2.78 at step 200 and 2.86 at
-  1,000. One of six evals is done. `scale_q15_base_dev`: valid 44.9% [38.0, 52.1], 21.7 pts per valid guess,
-  Deep Cut+ 4.0% of valid, game pts 21.3 [16.4, 26.6], close to run 001's `base_plain` on test. The rest runs
-  overnight from 23:00 (`scripts/schedule_overnight.sh`): the 1.5B fine-tune evals, the 7B base eval, 7B training
-  (~4.5 h) and the 7B evals. Results by about 6 am Dec 14, then 6 × 30 hand-labeled misses.
+- Status (Dec 14): all six runs done (adapters `q15_sft_high_dev657`, `q7b4_sft_high_dev657`, each with `_it200`).
+  Invention audit pending, so the decision rule isn't applied yet. Idea note:
+  [ideas/sft-high-scale.md](../ideas/sft-high-scale.md).
+
+  | Run (dev, 84 prompts, 16 samples, temp 1.0) | Valid | Pts per valid guess | Deep Cut+ share of valid | Game pts (first valid of 5) |
+  |---|---|---|---|---|
+  | `scale_q15_base_dev` | 44.9% [38.0, 52.1] | 21.7 | 4.0% | 21.3 [16.4, 26.6] |
+  | `scale_q15_sft_high_dev` | 8.5% [6.1, 11.3] | 61.5 | 43.0% | 21.5 [14.6, 29.6] |
+  | `scale_q7b4_base_dev` | 61.2% [52.9, 69.6] | 20.2 | 2.8% | 18.5 [14.3, 23.3] |
+  | `scale_q7b4_sft_high_dev` | 15.3% [11.8, 19.4] | 66.9 | 50.5% | 34.3 [26.5, 42.5] |
+
+  Step-200 checkpoints: 1.5B 9.1% valid, 15.2 game pts; 7B 15.9% valid, 27.1 game pts.
+- What it shows so far: both sizes lose most validity after the same fine-tune (the 7B keeps more, 15% vs 8.5%, but
+  still drops from 61%). The 7B's game score rises (34.3 vs 18.5, CIs don't overlap); the 1.5B's doesn't. Per first
+  answer, the 7B fine-tune is Deep Cut+ 7.7% of the time, no better than prompting untouched 7B-30B models for a gem
+  (3-7%) at 2.5-3x the validity, and far below the 7B list RFT (26.6% on dev, inflated by training on dev prompts).
+  Comparison table against all dev runs in the idea note.
 - Eval harness: `scripts/evaluate.py --split dev --style plain --samples 16 --temp 1.0 --match-mode semi_strict`
   (`--split dev` added on the branch), the same harness as run 001, so the cells compare with it directly.
   `scripts/audit_sample.py` saves 30 seeded misses per run for the invention audit.

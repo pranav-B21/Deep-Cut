@@ -13,6 +13,29 @@ answers in a pair are accepted sheet answers.
 - `agents/research.md` cites [Rafailov et al.](https://arxiv.org/abs/2305.18290) for DPO, and notes that its
   evaluations covered language preferences, so the transfer to editorial gems is untested.
 
+## How the training worked
+
+1. Pairs (`scripts/prepare_dpo.py:65`): for each clean dev-train prompt, pair each gem with 4 Deep Cuts, 3
+   Plankton or Too Clever answers and 2 Rare or Schooler answers from the same sheet, plus up to 2 Deep Cut over
+   common pairs. Both answers in a pair are accepted sheet answers, and neither came from the model.
+2. Reference: before training, score every chosen and rejected answer under the model with no adapter, and store
+   those log-probabilities (`dpo_train.py:102`, which reuses the prompt's KV cache).
+3. Loss (`dpo_train.py:65`): `margin = beta × [(log p(chosen) − ref(chosen)) − (log p(rejected) − ref(rejected))]`
+   with beta 0.1, and `loss = −log sigmoid(margin)`. It starts at 0.69 (a coin flip) and falls as the chosen answer
+   pulls ahead. Because each answer's gain is measured against the reference, the model can't win by raising both;
+   it has to separate them. An anchor adds 0.15 × the per-token SFT loss on the chosen answer, which is direct
+   training on gems the model may not know. SimPO (`--algo simpo`) drops the reference and uses
+   `beta × (log p(chosen) − log p(rejected) − 0.5)`. It is implemented but no run used it.
+4. Optimizer: AdamW, 10% linear warmup, then cosine decay to 10% of the peak learning rate, gradient clip 1.0.
+   The LoRA layers are added by the script (`--lora-layers`, `--lora-rank`, `--lora-scale`, `--lora-keys`).
+
+`dpo_q30b_gem_v1` (Qwen3-30B-A3B-4bit, from `adapters/dpo_q30b_gem_v1/adapter_config.json` and `train_log.jsonl`):
+DPO on `dpo_gem_pairs.jsonl`, rank 16, scale 20, 16 layers, on the attention projections and `mlp.gate`. In this
+mixture-of-experts model `mlp.gate` is the router that picks experts, so the expert weights were not adapted. It
+ran 80 optimizer steps, peak lr 2e-5, about 1 hour. Over the last 20 steps it preferred the chosen answer on 83% of
+pairs (preference loss 0.36). Batch size and gradient accumulation weren't saved. One possible reason for its
+validity drop, not tested: 3,235 of the pairs push down Deep Cuts, which are real, valid answers.
+
 ## Experiments
 
 Started Dec 13 by an agent session working on `rl-plan-optimized`. No eval yet.

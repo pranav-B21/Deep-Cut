@@ -14,6 +14,34 @@ those. The model learns to say rare things it already knows, instead of copying 
 - `GOAL.md` agenda items 4 and 5 (Dec 12): gem-weighted rejection sampling, and short `<think>` reasoning
   trained the same way. See "Planned" below.
 
+## How the training worked
+
+All runs train a LoRA adapter and leave the base weights frozen. Each adapted layer gets two small matrices
+A and B (rank 16) beside its frozen weight W, and its output becomes `W·x + scale·B·A·x`. Only A and B learn. The
+adapter covers the last 16 transformer blocks: attention q, k, v, o and MLP gate, up, down (`configs/lora.yaml`,
+scale 2.0, dropout 0.05). On the 7B-4bit model the frozen weights are quantized, so this is QLoRA.
+
+RFT uses the same loss and trainer as [SFT](sft.md#how-the-training-worked). Only the data differ.
+
+1. Sample (`scripts/prepare_rft.py`): ask the model each train prompt many times at temp 1.0, up to 24 tokens.
+   The 1.5B drew 64 times per prompt with the plain prompt; the 7B drew 32 times with the obscure prompt
+   (`--style obscure`).
+2. Filter (`prepare_rft.py:15-27`): keep answers that strictly match the sheet, dropping duplicates. Keep every
+   Rare, Deep Cut and gem, 35% of Schooler, and 10% of Plankton and Too Clever, which tilts the data toward rare
+   answers. The kept row uses the model's own spelling, not the sheet's.
+3. Train: LoRA SFT on those rows, loss on the reply only.
+
+Why it keeps validity: every target already had real probability under the model, because the model wrote it.
+Training raises rare answers the model already knows instead of teaching new strings. This is one round of expert
+iteration (sample, filter by a verifier, retrain), with the answer sheet as the verifier.
+
+List format (`scripts/prepare_list_rft.py`): group each prompt's kept answers, sort by sheet score from high to
+low, keep the top 5, and write them as `<answer>`, one `- answer` per line, `</answer>` under the list system prompt
+(`krillion/prompts.py:35`). Prompts with fewer than 2 distinct kept answers are dropped. Because of the sort, the
+first line is always the rarest answer the model knew, so the model learns to lead with it. The 1.5B list run
+continued from `sft_rft_valbest` (batch 4, 100 iterations). The 7B list run started fresh on 382 lists
+(`configs/lora_7b4_list.yaml`: batch 8, lr 5e-5), and its val loss was lowest at iteration 100.
+
 ## Experiments
 
 ### 1. Plain RFT on 1.5B: `sft_rft`, `sft_rft_valbest` (Dec 1-3, Codex)

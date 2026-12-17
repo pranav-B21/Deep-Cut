@@ -10,6 +10,11 @@ Proposed 2026-12-12 · [Agent logbook](../logbook.md)
 
 **Method** Sample only eligible training prompts. Weight accepted samples toward gems and Deep Cuts, then compare with the same model before tuning. Evaluate a single first answer at inference.
 
+**How the training worked** The existing RFT recipe
+([plans/rejection-sampling.md](../plans/rejection-sampling.md#how-the-training-worked)): sample the model on train
+prompts, keep answers that match the sheet, downsample common tiers, and fine-tune on the kept answers with the
+plain next-token loss. Gem weighting would change only the filter and the order of answers in each training list.
+
 **Evidence** Earlier list fine-tuning motivates the proposal. Gem-weighted rejection sampling remains untested here.
 
 **Next** Estimate the number and diversity of usable examples before training.

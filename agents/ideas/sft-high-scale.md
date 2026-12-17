@@ -52,6 +52,13 @@ smaller than test sheets (median 925), so more real answers will miss the sheet;
 
 **Evidence** Pending (first attempt below).
 
+**How the training worked** Plain SFT, the same as run 001 ([plans/sft.md](../plans/sft.md#how-the-training-worked)).
+Each of the 22,484 rows is one Deep Cut or gem answer copied from a dev-train sheet, as the reply to the plain
+prompt. The loss is next-token cross-entropy on the reply only. LoRA rank 16, scale 2.0, last 16 blocks,
+attention and MLP projections, batch 32, lr 5e-5, 1,000 steps (about 1.4 passes over the data). The 1.5B trains in
+bf16; the 7B is 4-bit with a full-precision adapter (QLoRA). Neither model produced any of the training answers, so
+an answer it didn't know can only be learned as a shape.
+
 ### 2026-12-13 · Attempt 1: 1.5B trained, 1 of 6 evals done; rest scheduled overnight
 
 - **12:38, first launch:** stopped after ~2 min because the repo cleanup (commit `c3c9092`) removed every worktree,
@@ -82,3 +89,57 @@ smaller than test sheets (median 925), so more real answers will miss the sheet;
 
 **Next** Overnight: 1.5B fine-tune evals (final and step 200), 7B base eval, 7B training (~4.5 h alone on the GPU),
 7B evals. Then hand-label 6 × 30 audits and apply the decision rule.
+
+### 2026-12-14 · Attempt 1 completed: all six runs on dev
+
+The scheduled run started at 23:00 Dec 13 and finished at 02:03 Dec 14 with no errors. `adapters/q7b4_sft_high_dev657`
+trained 23:05-01:56 (1,000 steps, ~3 h at ~18-22 tokens/s, GPU not shared): train loss 1.60 at step 1,000; dev loss
+9.16 at start, 2.58 at step 200, lowest 2.56 at step 400, 2.65 at step 1,000 (mild overfit, as with the 1.5B).
+
+All runs: 84 dev prompts × 16 samples at temp 1.0 + 1 greedy, plain prompt, `semi_strict`.
+
+| Run | Valid | Pts per valid guess | Deep Cut+ share of valid | Game pts (first valid of 5) | Greedy valid |
+|---|---|---|---|---|---|
+| `scale_q15_base_dev` | 44.9% [38.0, 52.1] | 21.7 | 4.0% | 21.3 [16.4, 26.6] | 46.4% |
+| `scale_q15_sft_high_dev` | 8.5% [6.1, 11.3] | 61.5 | 43.0% | 21.5 [14.6, 29.6] | 38.1% |
+| `scale_q15_sft_high_it200_dev` | 9.1% [6.6, 12.1] | 60.9 | 36.9% | 15.2 [9.5, 21.5] | 34.5% |
+| `scale_q7b4_base_dev` | 61.2% [52.9, 69.6] | 20.2 | 2.8% | 18.5 [14.3, 23.3] | 65.5% |
+| `scale_q7b4_sft_high_dev` | 15.3% [11.8, 19.4] | 66.9 | 50.5% | 34.3 [26.5, 42.5] | 46.4% |
+| `scale_q7b4_sft_high_it200_dev` | 15.9% [12.7, 19.7] | 60.0 | 41.1% | 27.1 [20.2, 34.6] | 52.4% |
+
+**Against other dev runs** (per sampled first answer; decoding differs: these runs use the plain prompt at temp 1.0,
+the others the gem or list prompt at temp 0.7, so only large gaps are meaningful):
+
+| Model | Valid | Deep Cut+ | Gem | Gem in any sample |
+|---|---|---|---|---|
+| 7B list RFT `q7b4_rft_list_it100` (`k62_hist84`; trained on dev prompts, so inflated) | 59.6% | 26.6% | 0.9% | 1.2% |
+| 7B base, plain (`scale_q7b4_base_dev`) | 61.2% | 1.7% | 0.1% | 1.2% |
+| 7B base, gem prompt (`q7b_base_gem_dev84`) | 41.1% | 6.1% | 0.1% | 1.2% |
+| Qwen3-14B base, gem prompt (`q14b_base_gem_dev84`) | 47.6% | 7.1% | 0.0% | 0.0% |
+| Qwen3-30B-A3B base, gem prompt (`q30b_base_gem_dev84`) | 42.4% | 3.2% | 0.0% | 1.2% |
+| 7B clean pilot (`k59_clean84`) | 36.9% | 5.2% | 0.0% | 0.0% |
+| Qwen3-30B + DPO on gem pairs (`dpo_q30b_gem_v1_dev84`) | 15.8% | 9.1% | 0.1% | 2.4% |
+| 7B `sft_high` (`scale_q7b4_sft_high_dev`) | 15.3% | 7.7% | 0.1% | 1.2% |
+| 1.5B `sft_high` (`scale_q15_sft_high_dev`) | 8.5% | 3.6% | 0.0% | 0.0% |
+
+**Reading, before the audit**
+- Both sizes lose most validity after `sft_high`: 1.5B 44.9% → 8.5%, 7B 61.2% → 15.3%. The 7B keeps more (validity
+  CIs just about don't overlap: [6.1, 11.3] vs [11.8, 19.4]), but size did not prevent the collapse.
+- The 7B fine-tune raises game score over its base (34.3 vs 18.5, CIs don't overlap); the 1.5B's doesn't (21.5 vs
+  21.3). The 7B's few valid answers are rare enough that the first valid one of five scores well.
+- Per first answer, the 7B fine-tune's Deep Cut+ rate (7.7%) is no better than prompting untouched 7B-30B models for a
+  gem (3-7%) at 2.5-3x the validity, and far below the 7B list RFT (26.6%). The rarity gain per valid answer is
+  offset by the loss of valid answers.
+- DPO on gem pairs (Qwen3-30B, other session) shows the same collapse (42.4% → 15.8% valid): training toward answers
+  the model doesn't produce itself costs validity whatever the method.
+- The step-200 checkpoints behave like step 1,000, so stopping early doesn't help.
+- Not yet decided: the decision rule is on invented answers. Many misses on small dev sheets are real answers the
+  sheet lacks (21 of 40 in the Codex audit of 7B RFT dev misses), so the invented share can differ from the miss rate.
+
+**Evidence** Run IDs above; summaries in `results/scale_*.summary.json`; 30 seeded misses per run in
+`results/scale_*.audit.jsonl` (unlabeled); log `results/sft_high_scale_pipeline.log`; adapters
+`adapters/q15_sft_high_dev657{,_it200}`, `adapters/q7b4_sft_high_dev657{,_it200}`.
+
+**Next** Hand-label the 6 × 30 audits (I/W/F/A), compute invented share of guesses with CIs, apply the decision rule.
+
+**Decision** refine
