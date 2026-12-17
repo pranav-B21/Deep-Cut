@@ -33,3 +33,9 @@ is at most 2 points lower. Otherwise report within noise and keep the control.
 
 **Caveat** The pool is sampled on prompts the control was trained on, so it partly replays the control's training
 lists. That is normal for expert iteration; diversity comes from temp 1.0.
+
+**Change before running (Dec 17)** Built **without** Wikipedia credit. The builder's dry run (50 July prompts) found
+that an exact Wikipedia title confirms existence but not fit: about half of 218 accepted off-sheet answers didn't fit
+the prompt ("Bishkek" for European capitals, "The Departed" for Ghibli films, "Paw Patrol" for cereal), and redirects
+let misspellings through. The model's main error is real-but-wrong answers, so Wikipedia credit would train exactly
+that. Builder: `scripts/prepare_rft_dc_first.py` (strict matches only, Jul-Aug capped at 1 list per prompt).
