@@ -29,4 +29,18 @@ optimistic bias; Wave 2 compares against the same checkpoint on the same prompts
 
 **Cost** Training ~20-40 min, two evals ~15 min each.
 
-**Evidence** Pending.
+**Evidence** (Dec 17, 11:56-12:35) Training took 16 min: monitor loss 4.64 → 0.84 (step 50), 0.89 (100), 0.94
+(150), 1.07 (200) while train loss fell to 0.10, so it overfits after ~50-100 steps, like the champion.
+
+| Dev, 84 prompts, list, temp 0.7, 32 samples | valid@1 | Deep Cut+@1 | gem@1 | gem_recall@32 |
+|---|---|---|---|---|
+| `k61_base84` (untouched 7B) | 38.3% [30.4, 46.2] | 5.8% [3.1, 9.1] | 0 | 0 |
+| `rft_clean657_it100_dev84` | 46.4% [39.3, 53.5] | 10.2% [6.3, 14.9] | 0.04% | 1/84 |
+| paired vs base | **+8.1 [0.7, 15.6]** | **+4.3 [0.6, 8.5]** | | |
+| `rft_clean657_it200_dev84` | 36.4% [29.4, 43.9] | 9.3% [5.5, 14.0] | 0 | 0 |
+| paired vs base | −1.9 [−9.2, 5.5] | +3.4 [−0.7, 7.8] | | |
+
+**Decision** Keep `adapters/rft_clean657_it100` as the Wave 2 control. The champion's recipe transfers to clean
+prompts: both first-answer gains exclude 0, close to the expected effect. Step 200 overfits and loses the validity
+gain. No gem progress (as expected). Checkpoint 100 was picked on dev, so its dev numbers are slightly optimistic;
+Wave 2 candidates are compared against it on the same prompts. Invention audit of 40 misses: pending.

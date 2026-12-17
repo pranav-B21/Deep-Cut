@@ -891,3 +891,9 @@ label answers on small sheets where absence means unknown.
 Started. The champion's recipe trained only on dev-train prompts (315 lists, 24 held out for monitoring), checkpoints
 100 and 200 evaluated on dev against `k61_base84`. Hypothesis, expected effect and decision rule are in the idea
 note. Running alongside CPU-only Wave 1 work (audit labels, gem-rank length check, wordfreq-vs-tier, docs).
+
+### 2026-12-17 · Result · clean 7B list-RFT control
+
+`rft_clean657_it100_dev84` vs `k61_base84` on dev: valid@1 46.4% vs 38.3% (**+8.1 [0.7, 15.6]**), Deep Cut+@1 10.2% vs
+5.8% (**+4.3 [0.6, 8.5]**), gem@1 ~0. Step 200 overfits (valid −1.9, CI crosses 0). The champion's recipe transfers to
+clean prompts. `adapters/rft_clean657_it100` is the Wave 2 control. 40-miss invention audit next.
