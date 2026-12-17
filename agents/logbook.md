@@ -907,3 +907,12 @@ prompts where the gem is long (23% vs 38%). The Dec 14 conclusion "the gate meas
 base models, not for the DPO adapter. Open: whether DPO learned prompt-specific knowledge or a general "gem-looking
 string" prior. Next: length-banded metric `gem_rank_lm` plus a shuffled-prompt control on the GPU (~45-60 min for
 the 30B pair).
+
+## 2026-12-17 · Claude Code · [sft_high size comparison](ideas/sft-high-scale.md): audit and decision
+
+180 misses hand-labeled by two subagents (Wikipedia checks for uncertain items), 20 spot-checked (19 agreed).
+Invented share of guesses: 1.5B base 12.9%, 1.5B `sft_high` **54.9% [38.6, 69.6]**; 7B base 12.9%, 7B `sft_high`
+**53.6% [38.5, 66.1]**. Pre-set rule: within ~10 points → **size doesn't fix it**. Training on sheet answers the model
+doesn't know teaches invention at 1.5B and 7B alike; only 10-13% of the fine-tunes' misses are real answers missing
+from the sheet. Direction closed; RFT on the model's own answers stays the path. This answers the opening question
+in `agents/intent.md`.

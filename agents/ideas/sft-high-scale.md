@@ -143,3 +143,34 @@ the others the gem or list prompt at temp 0.7, so only large gaps are meaningful
 **Next** Hand-label the 6 × 30 audits (I/W/F/A), compute invented share of guesses with CIs, apply the decision rule.
 
 **Decision** refine
+
+### 2026-12-17 · Invention audit and decision
+
+Hand labels (subagents, `labeler: agent`; each miss checked against Wikipedia when unsure; I = doesn't exist, W =
+real but doesn't fit, F = valid answer in extra words, A = real and fits but spelled differently or missing from
+the sheet). 30 misses per run. Invented share of guesses = miss rate × I share. Miss rates come from the summaries,
+whose first answers were scored with fuzzy matching (the `evaluate.py` bug fixed today), so they are slightly low.
+Claude Code spot-checked 20 labels and agreed with 19.
+
+| Run | Valid | I / W / F / A | Invented share of guesses | Real-and-fits share of misses |
+|---|---|---|---|---|
+| `scale_q15_base_dev` | 44.9% | 7 / 12 / 6 / 5 | 12.9% [6.0, 22.7] | 33% |
+| `scale_q15_sft_high_dev` | 8.5% | 18 / 9 / 0 / 3 | **54.9% [38.6, 69.6]** | 10% |
+| `scale_q15_sft_high_it200_dev` | 9.1% | 19 / 7 / 0 / 4 | 57.6% [41.2, 71.8] | 13% |
+| `scale_q7b4_base_dev` | 61.2% | 10 / 6 / 5 / 9 | 12.9% [7.5, 19.9] | 47% |
+| `scale_q7b4_sft_high_dev` | 15.3% | 19 / 7 / 0 / 4 | **53.6% [38.5, 66.1]** | 13% |
+| `scale_q7b4_sft_high_it200_dev` | 15.9% | 12 / 14 / 0 / 4 | 33.6% [20.7, 48.5] | 13% |
+
+**Decision (rule set before running): size doesn't fix it.** After the identical fine-tune the 7B invents 53.6% of
+its guesses and the 1.5B 54.9%, within 10 points of each other; both bases invent ~13%. The 7B keeps more validity
+(15% vs 9%) only because it starts higher. Sheet gaps explain little of the fine-tunes' misses (10-13% are real
+answers that fit), so the collapse is real, not a matching artifact. This matches Gekhman et al. 2024: fine-tuning on
+answers the model doesn't know teaches it to invent. Plain SFT on sheet answers is a dead end at any size we can run;
+train only on answers the model already produces (RFT), as `agents/next_steps.md` does. The step-200 7B checkpoint's
+lower invention (33.6%) is within noise of step 1,000.
+
+Caveat: the labelers used a narrower I than `CLAUDE.md` ("not a real thing, or not a valid answer"). Counting W as
+well, invalid-and-not-a-sheet-gap is ~73% of guesses for both 7B fine-tunes. Run 001's ~61% used the broader rule.
+
+**Decision** stop (direction closed)
+
