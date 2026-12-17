@@ -52,3 +52,9 @@ and don't adopt.
   after the 0.33 cap; 91 prompts covered. Only 62 of the 657 dev-train prompts have sheets of 1,000+, so V will be
   at most 186 pairs. With `--v-min-sheet 50 --limit 40` (to exercise the check): 177 candidates checked, 89 removed
   because a Wikipedia page exists, 11 skipped as disambiguation/invalid, 77 kept; 51 V pairs over 20 prompts.
+
+**Changes before running (Dec 17)** (1) G pairs from Jul-Aug prompts are dropped after building: on small early
+sheets "Deep Cut" covers 40-60% of answers, so pushing those down is noise. (2) `--sft-weight 0.22` instead of 0.15:
+the anchor is now summed over anchored rows and divided by the batch size, so with ~1/3 unanchored G pairs 0.15 would
+act like ~0.10. V is small (only 62 dev-train prompts have sheets ≥ 1,000 answers), as `GOAL.md` requires for
+"not on the sheet" penalties.
