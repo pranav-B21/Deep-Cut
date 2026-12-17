@@ -916,3 +916,16 @@ Invented share of guesses: 1.5B base 12.9%, 1.5B `sft_high` **54.9% [38.6, 69.6]
 doesn't know teaches invention at 1.5B and 7B alike; only 10-13% of the fine-tunes' misses are real answers missing
 from the sheet. Direction closed; RFT on the model's own answers stays the path. This answers the opening question
 in `agents/intent.md`.
+## 2026-12-17 · Claude Code · [Clean 7B list-RFT control](ideas/rft-clean657.md) · branch `rft-clean657`
+
+Started. The champion's recipe trained only on dev-train prompts (315 lists, 24 held out for monitoring), checkpoints
+100 and 200 evaluated on dev against `k61_base84`. Hypothesis, expected effect and decision rule are in the idea
+note. Running alongside CPU-only Wave 1 work (audit labels, gem-rank length check, wordfreq-vs-tier, docs).
+
+### 2026-12-17 · Result · clean 7B list-RFT control
+
+`rft_clean657_it100_dev84` vs `k61_base84` on dev: valid@1 46.4% vs 38.3% (**+8.1 [0.7, 15.6]**), Deep Cut+@1 10.2% vs
+5.8% (**+4.3 [0.6, 8.5]**), gem@1 ~0. Step 200 overfits (valid −1.9, CI crosses 0). The champion's recipe transfers to
+clean prompts. `adapters/rft_clean657_it100` is the Wave 2 control. 40-miss invention audit next.
+Audit (40 misses): invented 5.4% of guesses [2.1, 12.4], W 25.5%, real-and-fits 22.8%. No invention collapse;
+the main error is real answers that break the prompt's constraint.
