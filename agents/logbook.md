@@ -897,3 +897,5 @@ note. Running alongside CPU-only Wave 1 work (audit labels, gem-rank length chec
 `rft_clean657_it100_dev84` vs `k61_base84` on dev: valid@1 46.4% vs 38.3% (**+8.1 [0.7, 15.6]**), Deep Cut+@1 10.2% vs
 5.8% (**+4.3 [0.6, 8.5]**), gem@1 ~0. Step 200 overfits (valid −1.9, CI crosses 0). The champion's recipe transfers to
 clean prompts. `adapters/rft_clean657_it100` is the Wave 2 control. 40-miss invention audit next.
+Audit (40 misses): invented 5.4% of guesses [2.1, 12.4], W 25.5%, real-and-fits 22.8%. No invention collapse;
+the main error is real answers that break the prompt's constraint.

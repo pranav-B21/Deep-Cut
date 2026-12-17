@@ -43,4 +43,8 @@ optimistic bias; Wave 2 compares against the same checkpoint on the same prompts
 **Decision** Keep `adapters/rft_clean657_it100` as the Wave 2 control. The champion's recipe transfers to clean
 prompts: both first-answer gains exclude 0, close to the expected effect. Step 200 overfits and loses the validity
 gain. No gem progress (as expected). Checkpoint 100 was picked on dev, so its dev numbers are slightly optimistic;
-Wave 2 candidates are compared against it on the same prompts. Invention audit of 40 misses: pending.
+Wave 2 candidates are compared against it on the same prompts. Invention audit of 40 misses (subagent labels, 8
+spot-checked, all agreed): I 4, W 19, F 3, A 14. Invented share of guesses **5.4% [2.1, 12.4]** (k62_hist84 4.0%,
+M0 val 6.4%: within noise); broad rule I+W 30.8%. 43% of misses are real answers that fit (aliases such as "Tuvalu
+Dollar" vs "Tuvaluan dollar", or sheet gaps), so true validity is well above 46%. Most remaining errors are real
+things that miss the prompt's constraint (W), not inventions. `results/rft_clean657_it100_dev84.audit.jsonl`.
