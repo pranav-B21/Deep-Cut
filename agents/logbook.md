@@ -286,3 +286,22 @@ Decision: build
 Next: Retain `results/k69_live4.summary.json` and `results/k69_live4.live/M0.restart.db`. Verify invention-label recovery against the actual 40-miss export before scaling.
 
 Test eligibility remains deferred until after December 19 at 17:40:22 Pacific. M0 remains incomplete. No promotion or M3 release occurred.
+
+## 2026-12-13 · Claude Code · Started · [sft-high-scale](ideas/sft-high-scale.md)
+
+Branch `sft-high-scale`, worktree `.worktrees/sft-high-scale`. Repeats run 001's `sft_high` fine-tune on
+Qwen2.5-7B-Instruct-4bit and a fresh 1.5B, both trained on the 657 dev-train prompts, and compares invention on
+dev. Hypothesis, decision rule and method are in the idea note. A first launch at 12:38 was stopped after ~2 min
+when the repo cleanup removed its worktree; nothing from it is used. The partial adapter is set aside as
+`adapters/q15_sft_high_dev657.partial.*` on relaunch.
+
+### 2026-12-13 · sft-high-scale attempt 1
+
+1.5B fine-tune trained (`adapters/q15_sft_high_dev657`); `scale_q15_base_dev` valid 44.9% [38.0, 52.1], game pts
+21.3 [16.4, 26.6]. Guard bug fixed. Paused by the human; remaining evals and 7B training scheduled for 23:00.
+Details in the idea note.
+
+### 2026-12-14 · sft-high-scale attempt 1 completed
+
+All six dev runs done (02:03). Valid: 1.5B 44.9% → 8.5%, 7B 61.2% → 15.3%. Game pts: 1.5B 21.3 → 21.5, 7B 18.5 → 34.3.
+Invention audit pending. Details in the idea note.

@@ -93,7 +93,7 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
     ap.add_argument("--adapter")
     ap.add_argument("--style", default="plain", choices=["plain", "obscure", "list"])
-    ap.add_argument("--split", choices=["val", "test"], default="test")
+    ap.add_argument("--split", choices=["dev", "val", "test"], default="test")
     ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--temp", type=float, default=1.0)
     ap.add_argument("--max-guesses", type=int, default=5)
@@ -128,7 +128,10 @@ def main():
         ap.error("run name already exists")
 
     sheets = load_sheets()
-    keys = load_splits()[args.split]
+    if args.split == "dev":
+        keys = json.loads((ROOT / "data" / "dev.json").read_text())["dev"]
+    else:
+        keys = load_splits()[args.split]
     if args.limit:
         keys = random.Random(args.seed).sample(keys, min(args.limit, len(keys)))
     prompts = [sheets[k].prompt for k in keys]
