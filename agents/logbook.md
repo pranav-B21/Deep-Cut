@@ -885,3 +885,14 @@ Docs only, no runs. Branch `krillion-rules`.
 
 **Next** Check whether `wordfreq` Zipf scores predict tier on train sheets (CPU only). If they do, they could
 label answers on small sheets where absence means unknown.
+
+## 2026-12-17 · Claude Code (subagent) · [Word frequency vs tier](ideas/wordfreq-tier.md)
+
+CPU only, train sheets only. `phrase_zipf` separates Deep Cut + gem from lower tiers with AUC 0.72 pooled
+[0.70, 0.74] and 0.70 within prompts; a small grouped-CV logistic model on Zipf variants reaches 0.79. Far from the
+>0.9 a mechanical familiarity rule would give, so wordfreq is not the game's familiarity database. It matters little
+anyway: 92.6% of answers on ≥1,000-answer sheets are Deep Cut or gem, and 82% of even common-word answers are Deep
+Cuts. **Conclusion:** for training data the bottleneck is validity, not tier. A verified-real off-sheet answer can
+be treated as ~85 (Zipf ≤ 2.0: precision 0.97 for Deep Cut) or ~81 otherwise. Zipf must never replace an
+existence check, since invented strings also score Zipf 0. Side finding: `phrase_zipf` strips accented letters
+("Mbappé" → "mbapp"), affecting 3.3% of train answers.
