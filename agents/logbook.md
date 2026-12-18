@@ -985,3 +985,10 @@ that favor rarer answers (70% of pairs) taught invention, as SFT on rare answers
 `scripts/run_m0_test.sh` evaluates the champion `q7b4_rft_list_it100` once on the 128 test prompts (list, temp 0.7,
 32 samples, `semi_strict`, the val protocol of `k63_hist61`), which also writes the 40 misses for the invention audit
 that replaces the lost `k63_hist61` labels. Run it after the unlock.
+
+## 2026-12-18 · Claude Code · [RFT led by rarely sampled Deep Cuts](ideas/rft-rare-dc.md) + decoding check · branch `rft-rare-dc`
+
+Started (human approved). Hypothesis and rule in the idea note. Also a decoding check with no training: the control
+and E (`rft_dc_first_it100`) at greedy (1 sample) and temp 1.0 (32 samples) on dev, paired against the control's
+temp-0.7 run. **Question:** does Deep Cut+@1 or validity move with decoding alone (`GOAL.md` lets the deployment pick
+its decoding settings)? Expected: greedy raises validity and lowers Deep Cut+; temp 1.0 the reverse.

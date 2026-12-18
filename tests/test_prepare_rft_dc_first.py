@@ -197,3 +197,14 @@ def test_control_first_differs(tmp_path):
     (ctrl / "train.jsonl").write_text(json.dumps({"messages": msgs}) + "\n")
     _, _, stats, _ = dc.build([GEMMY], args(control=ctrl))
     assert stats["vs_control"] == {"lists_on_control_prompts": 2, "first_differs": 1, "first_differs_share": 0.5}
+
+
+def test_prefer_rare_picks_rarely_produced_deep_cut():
+    import random
+    from scripts.prepare_rft_dc_first import Candidate, _pick
+    common, rare = Candidate("a", 85, "deepcut", "sheet"), Candidate("b", 85, "deepcut", "sheet")
+    common.completions.update(range(9))
+    rare.completions.add(0)
+    rng = random.Random(0)
+    assert _pick([common, rare], rng, 1) is common
+    assert _pick([common, rare], rng, 1, prefer="rare") is rare

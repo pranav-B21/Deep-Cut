@@ -107,16 +107,24 @@ def candidates(row: dict, wiki_ok: set[str] | None = None) -> dict[str, Candidat
 
 # ---------------------------------------------------------------- lists
 
-def _pick(pool: list[Candidate], rng: random.Random, tie_margin: int) -> Candidate:
-    """Highest score, sheet-verified before wiki, then most produced; counts within tie_margin of the top are ties."""
+def _pick(pool: list[Candidate], rng: random.Random, tie_margin: int, prefer: str = "common",
+          rare_max: int = 3) -> Candidate:
+    """Highest score, sheet-verified before wiki, then most produced; counts within tie_margin of the top are ties.
+
+    prefer="rare": within the top tier, pick at random among answers the model produced at most rare_max times
+    (known but rarely chosen); if none, the least produced.
+    """
     best = max((c.score, c.source == "sheet") for c in pool)
     tier = [c for c in pool if (c.score, c.source == "sheet") == best]
+    if prefer == "rare":
+        rare = [c for c in tier if c.count <= rare_max] or [min(tier, key=lambda c: (c.count, c.key))]
+        return rng.choice(sorted(rare, key=lambda c: c.key))
     top = max(c.count for c in tier)
     return rng.choice(sorted((c for c in tier if c.count >= top - tie_margin), key=lambda c: c.key))
 
 
 def first_answers(cands: dict[str, Candidate], n: int, rng: random.Random, tie_margin: int,
-                  include_no_dc: bool) -> list[Candidate]:
+                  include_no_dc: bool, prefer: str = "common", rare_max: int = 3) -> list[Candidate]:
     pool = [c for c in cands.values() if c.score >= DEEP_CUT]
     if not pool:
         if not include_no_dc or not cands:
@@ -124,18 +132,18 @@ def first_answers(cands: dict[str, Candidate], n: int, rng: random.Random, tie_m
         pool, n = list(cands.values()), 1
     picked = []
     while pool and len(picked) < n:
-        choice = _pick(pool, rng, tie_margin)
+        choice = _pick(pool, rng, tie_margin, prefer if pool[0].score >= DEEP_CUT else "common", rare_max)
         picked.append(choice)
         pool.remove(choice)
     return picked
 
 
 def build_lists(cands: dict[str, Candidate], max_lists: int, rng: random.Random, tie_margin: int = 1,
-                include_no_dc: bool = True) -> list[list[Candidate]]:
+                include_no_dc: bool = True, prefer: str = "common", rare_max: int = 3) -> list[list[Candidate]]:
     if len(cands) < 2:
         return []
     lists = []
-    for first in first_answers(cands, max_lists, rng, tie_margin, include_no_dc):
+    for first in first_answers(cands, max_lists, rng, tie_margin, include_no_dc, prefer, rare_max):
         rest = [c for c in cands.values() if c is not first]
         rng.shuffle(rest)  # equal-score ties at random, so a prompt's lists vary
         rest.sort(key=lambda c: (-c.score, c.source != "sheet"))
@@ -295,7 +303,8 @@ def build(rows: list[dict], args, wiki: dict[str, set[str]] | None = None):
         cap = args.max_lists_per_prompt
         if row["key"][5:7] in ("07", "08"):
             cap = min(cap, args.early_months_max)
-        lists = build_lists(cands, cap, rng, args.tie_margin, args.include_no_dc) if cap > 0 else []
+        lists = build_lists(cands, cap, rng, args.tie_margin, args.include_no_dc, getattr(args, "prefer", "common"),
+                            getattr(args, "rare_max", 3)) if cap > 0 else []
         per_prompt.append((row, lists))
 
     with_lists = [p for p in per_prompt if p[1]]
@@ -339,6 +348,9 @@ def parse_args(argv=None):
     ap.add_argument("--monitor", type=int, default=24, help="prompts held out into valid.jsonl")
     ap.add_argument("--max-lists-per-prompt", type=int, default=2)
     ap.add_argument("--early-months-max", type=int, default=1, help="list cap for Jul-Aug prompts")
+    ap.add_argument("--prefer", choices=["common", "rare"], default="common",
+                    help="first answer among top-tier candidates: most produced (E) or rarely produced")
+    ap.add_argument("--rare-max", type=int, default=3, help="max sample count for --prefer rare")
     ap.add_argument("--tie-margin", type=int, default=1,
                     help="first-answer counts within this many samples of the top count are a tie, broken at random")
     ap.add_argument("--include-no-dc", action=argparse.BooleanOptionalAction, default=True,
