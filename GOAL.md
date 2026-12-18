@@ -98,6 +98,9 @@ Allowed:
 Not allowed:
 - Anything at inference beyond the model itself.
 - Paid or remote LLM APIs at any stage (ask the human first).
+  Exception (human's decision, 2026-12-18): distillation from a frontier model at **training time** is allowed, e.g.
+  frontier answers to train prompts, checked against train sheets, as fine-tuning data. The teacher never sees val
+  or test prompts or any answer sheet. At inference the model still answers alone.
 - Training on val or test sheets, or using test for any decision.
 - Committing raw data, answer sheets or adapters; publishing anything derived from the dataset (its DATA-NOTICE.md).
 
