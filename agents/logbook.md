@@ -992,3 +992,9 @@ Started (human approved). Hypothesis and rule in the idea note. Also a decoding 
 and E (`rft_dc_first_it100`) at greedy (1 sample) and temp 1.0 (32 samples) on dev, paired against the control's
 temp-0.7 run. **Question:** does Deep Cut+@1 or validity move with decoding alone (`GOAL.md` lets the deployment pick
 its decoding settings)? Expected: greedy raises validity and lowers Deep Cut+; temp 1.0 the reverse.
+
+### 2026-12-18 · Result: rare-DC RFT not adopted; greedy decoding is a large free validity gain
+
+`rft_rare_dc` it100/it200: Deep Cut+@1 +0.3 / +1.3 vs the control (CIs include 0); not adopted. Decoding check: E
+(`rft_dc_first_it100`) at greedy gets valid@1 63.1% (+16.7 [+8.4, +25.1] vs the control at temp 0.7) and Deep
+Cut+@1 13.1% (+2.9, n.s.); temp 1.0 lowers both. Details and next steps in [ideas/rft-rare-dc.md](ideas/rft-rare-dc.md).
