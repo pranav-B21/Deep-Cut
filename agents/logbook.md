@@ -964,6 +964,7 @@ preference training can teach gem taste in ranking. It did not show up in genera
 42% → 16%), so the next question is how to keep the ranking gain without the validity collapse.
 
 ## 2026-12-17 · Claude Code · Wave 2 E: [Deep-Cut-first RFT round 2](ideas/rft-dc-first.md) · branch `rft-dc-first`
+## 2026-12-17 · Claude Code · Wave 2 F: [DPO from the control, validity plus gem taste](ideas/dpo-valid-gem.md) · branch `dpo-valid-gem`
 
 Started after Checkpoint 1 (the human approved E and F). Hypothesis, expected effect, method and decision rule are
 in the idea note. Shared pool: the control's own lists on the 657 dev-train prompts (branch `wave2-pool`).
@@ -972,3 +973,8 @@ in the idea note. Shared pool: the control's own lists on the 657 dev-train prom
 
 `rft_dc_first_it100_dev84` vs the control: valid@1 +5.4 [1.0, 10.0], Deep Cut+@1 −0.6 [−4.1, 2.3]; invented 7.2% of
 guesses (control 5.4%). Not adopted (rule needs Deep Cut+@1). Round 2 RFT made the first answer safer, not rarer.
+### 2026-12-17 · Result · Wave 2 F
+
+`dpo_valid_gem_v1_dev84` vs the control: valid@1 −29.8 [−37.0, −22.7], Deep Cut+@1 −0.2 [−3.9, 3.4]; invented 35.4% of
+guesses (control 5.4%). Gem rank (list) better by 5.8 points but not prompt-specific. Rejected: preference pairs
+that favor rarer answers (70% of pairs) taught invention, as SFT on rare answers did.

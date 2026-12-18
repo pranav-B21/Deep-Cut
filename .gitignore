@@ -14,3 +14,6 @@ results/smoke_*.summary.json
 .claude/
 .worktrees/
 releases/
+
+# Offline training histories and local W&B state
+wandb/
