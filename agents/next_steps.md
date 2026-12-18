@@ -58,3 +58,24 @@ Regenerate the lost val 40-miss invention export in the same run.
 - Adding knowledge, since the gap to the frontier model is knowledge: Wikipedia text in training, a bigger base model,
   or distillation from a frontier model. Frontier distillation needs the human's approval (`GOAL.md` bans remote
   LLM APIs without it).
+
+## Wave 2 results (Dec 17)
+
+- **E, Deep-Cut-first RFT round 2** ([ideas/rft-dc-first.md](ideas/rft-dc-first.md)): valid@1 +5.4 [1.0, 10.0] over
+  the control, Deep Cut+@1 unchanged (−0.6), invention 7.2% (control 5.4%). Not adopted; kept as a safer variant.
+- **F, DPO validity + gem taste** ([ideas/dpo-valid-gem.md](ideas/dpo-valid-gem.md)): rejected. Validity −29.8 points,
+  invention 35% of guesses; gem-rank gain small and not prompt-specific.
+- **Pattern across all runs:** pushing toward rarer answers with anything other than the model's own *verified*
+  samples (SFT on sheet answers, DPO rarity pairs) teaches invention. RFT is the only method that has raised
+  Deep Cut+@1 without it (control: 5.8% → 10.2%).
+
+## Next candidates (for the human to pick)
+
+1. **RFT led by rarely-sampled valid Deep Cuts** (E's follow-up): first answer = a Deep Cut the model produced in only
+   1-3 of 16 samples, so training shifts probability toward rarer known answers. Cheap: the pool exists (~20 min train
+   + 25 min eval).
+2. **Iterated on-policy RFT with a rarity-weighted filter** (expert iteration with sampling at higher temperature or the
+   obscure prompt), every round filtered by the sheet, never by preference pairs.
+3. **Knowledge** (Phase 2): RFT on Qwen3-30B-A3B with the experts trained, the one in-scope way to add knowledge;
+   frontier distillation needs the human's approval.
+4. **M0 test baseline** after Dec 19 17:40 PT: `.worktrees/m0-test/scripts/run_m0_test.sh`.
