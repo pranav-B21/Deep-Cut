@@ -985,3 +985,14 @@ that favor rarer answers (70% of pairs) taught invention, as SFT on rare answers
 `scripts/run_m0_test.sh` evaluates the champion `q7b4_rft_list_it100` once on the 128 test prompts (list, temp 0.7,
 32 samples, `semi_strict`, the val protocol of `k63_hist61`), which also writes the 40 misses for the invention audit
 that replaces the lost `k63_hist61` labels. Run it after the unlock.
+
+## 2026-12-18 · Claude Code · Methods from the literature
+
+Docs only, no runs. Added "Methods from the literature" to [research.md](research.md): published methods that
+raised accuracy on similar tasks (factuality DPO, Chain-of-Verification, KnownPatch, min-p sampling, Verbalized
+Sampling, diversity-rewarded RL, distillation, EntiGraph), each with a Krillion experiment and its limits, checked
+against Wave 2 results. Also marked the word-frequency question in [krillion-game.md](krillion-game.md) as
+answered (AUC ~0.70, from [ideas/wordfreq-tier.md](ideas/wordfreq-tier.md)).
+
+**Next** Cheapest untested item: an eval-only temperature × min-p sweep on `rft_clean657` (needs a min-p flag in
+`dev_control.py`).

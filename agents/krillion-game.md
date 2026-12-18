@@ -151,9 +151,9 @@ Consequences that our rules rely on:
 - Read an official statement. The developer's Reddit Q&A
   (r/Krillion/comments/1wefalx, "Krillion dev answers your questions") couldn't be fetched on Dec 17; the PC Guide
   summary is all we have.
-- Check whether word frequency predicts tier on our train sheets, using `wordfreq` Zipf scores by tier. If it does,
-  it could score answers on small sheets where absence means unknown. Offline resources like this are allowed at
-  training time.
+- Answered Dec 17 ([ideas/wordfreq-tier.md](ideas/wordfreq-tier.md)): word frequency is a weak tier signal. Phrase
+  Zipf separates Deep Cut and gem from lower tiers with AUC 0.72 pooled and 0.70 within prompts. It can't replace an
+  existence check, because invented strings also score Zipf 0.
 - Do sheets change after a day is published (new aliases, re-tiering)? Our copy is a snapshot.
 - What is the real alias list? An estimate is possible from audit label `A` rates.
 
