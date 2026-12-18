@@ -978,3 +978,10 @@ guesses (control 5.4%). Not adopted (rule needs Deep Cut+@1). Round 2 RFT made t
 `dpo_valid_gem_v1_dev84` vs the control: valid@1 −29.8 [−37.0, −22.7], Deep Cut+@1 −0.2 [−3.9, 3.4]; invented 35.4% of
 guesses (control 5.4%). Gem rank (list) better by 5.8 points but not prompt-specific. Rejected: preference pairs
 that favor rarer answers (70% of pairs) taught invention, as SFT on rare answers did.
+## 2026-12-17 · Claude Code · M0 test baseline prepared (not run) · branch `m0-test`
+
+`dev_control.py --split test` now exists behind `GOAL.md`'s lock: it refuses before 2026-12-19 17:40:22 PT, needs
+`--test-reason`, forbids `--limit` and `--against`, and appends to the new `results/TEST_LEDGER.md`.
+`scripts/run_m0_test.sh` evaluates the champion `q7b4_rft_list_it100` once on the 128 test prompts (list, temp 0.7,
+32 samples, `semi_strict`, the val protocol of `k63_hist61`), which also writes the 40 misses for the invention audit
+that replaces the lost `k63_hist61` labels. Run it after the unlock.
