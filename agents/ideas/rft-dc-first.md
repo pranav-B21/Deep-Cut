@@ -39,3 +39,24 @@ that an exact Wikipedia title confirms existence but not fit: about half of 218 
 the prompt ("Bishkek" for European capitals, "The Departed" for Ghibli films, "Paw Patrol" for cereal), and redirects
 let misspellings through. The model's main error is real-but-wrong answers, so Wikipedia credit would train exactly
 that. Builder: `scripts/prepare_rft_dc_first.py` (strict matches only, Jul-Aug capped at 1 list per prompt).
+
+**Evidence** (Dec 17, 14:32-15:15) 757 train lists from 612 prompts (645 led by the model's own Deep Cut or gem; on
+prompts the control also trained on, 48% lead with a different answer). Training 17 min, the control's config.
+
+| Dev, 84 prompts, list, temp 0.7, 32 samples | valid@1 | Deep Cut+@1 | gem@1 |
+|---|---|---|---|
+| control `rft_clean657_it100_dev84` | 46.4% | 10.2% | 0.04% |
+| `rft_dc_first_it100_dev84` | 51.8% [45.3, 58.6] | 9.6% [6.3, 13.5] | 0 |
+| paired vs control | **+5.4 [1.0, 10.0]** | −0.6 [−4.1, 2.3] | |
+| `rft_dc_first_it200_dev84` | 43.8% | 11.1% | 0 |
+| paired vs control | −2.6 [−8.0, 2.8] | +0.9 [−2.6, 4.2] | |
+
+40-miss audit of it100 (subagent): I 6 / W 15 / F 5 / A 14; invented 7.2% of guesses [3.4, 14.0] (control 5.4%),
+invented-or-wrong 25.3% (control 30.8%); 47.5% of misses are real answers that fit, so true validity is ~75%.
+
+**Decision** Not adopted under the pre-set rule: Deep Cut+@1 did not move. Round 2 made the first answer *safer*
+(validity +5.4, CI excluding 0) rather than rarer: the lists lead with Deep Cuts the model samples most often (mean
+7.7 of 16 samples), which teaches "say what you're sure of" more than "say something rare". Keep
+`adapters/rft_dc_first_it100` as a validity-improved variant; the control stays the Wave 2 reference.
+**Next idea** Lead lists with Deep Cuts the model sampled *rarely but validly* (1-3 of 16), to shift toward rarer
+known answers.

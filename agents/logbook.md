@@ -967,3 +967,8 @@ preference training can teach gem taste in ranking. It did not show up in genera
 
 Started after Checkpoint 1 (the human approved E and F). Hypothesis, expected effect, method and decision rule are
 in the idea note. Shared pool: the control's own lists on the 657 dev-train prompts (branch `wave2-pool`).
+
+### 2026-12-17 · Result · Wave 2 E
+
+`rft_dc_first_it100_dev84` vs the control: valid@1 +5.4 [1.0, 10.0], Deep Cut+@1 −0.6 [−4.1, 2.3]; invented 7.2% of
+guesses (control 5.4%). Not adopted (rule needs Deep Cut+@1). Round 2 RFT made the first answer safer, not rarer.
