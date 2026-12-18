@@ -58,3 +58,28 @@ sheets "Deep Cut" covers 40-60% of answers, so pushing those down is noise. (2) 
 the anchor is now summed over anchored rows and divided by the batch size, so with ~1/3 unanchored G pairs 0.15 would
 act like ~0.10. V is small (only 62 dev-train prompts have sheets ≥ 1,000 answers), as `GOAL.md` requires for
 "not on the sheet" penalties.
+
+**Evidence** (Dec 17, 15:16-17:13) Pairs: 1,309 after dropping Jul-Aug G pairs (R 914, G 250, V 145). DPO from the
+control, 120 steps (32 min); final preference accuracy ~1.0, margin ~1.5.
+
+| Dev, 84 prompts, list, temp 0.7, 32 samples | valid@1 | Deep Cut+@1 | gem@1 |
+|---|---|---|---|
+| control `rft_clean657_it100_dev84` | 46.4% | 10.2% | 0.04% |
+| `dpo_valid_gem_v1_s80_dev84` | 18.3% | 10.9% | 0 |
+| `dpo_valid_gem_v1_dev84` (step 120) | 16.6% [11.6, 22.3] | 9.9% [6.2, 14.5] | 0 |
+| paired vs control (step 120) | **−29.8 [−37.0, −22.7]** | −0.2 [−3.9, 3.4] | |
+
+Gem rank, list format, `gem_rank_lm` mean (50% = chance): control 42.8% matched / 43.2% shuffled; F 37.1% / 39.5%.
+F vs control −5.8 [−8.0, −3.6]; difference in prompt gains −2.1 [−5.4, 1.3] (not prompt-specific).
+
+40-miss audit (subagent): I 17 / W 15 / F 0 / A 8; **invented 35.4% of guesses [23.8, 48.2]** (control 5.4%),
+invented-or-wrong 66.7%. Examples: "The Adventures of Briscoe Watson", "Bovenkarstplateau National Park",
+"Camel toe powder". Output format was intact.
+
+**Decision** Rejected. Same collapse as the 30B DPO: validity −30 points and invention ×6.5, with Deep Cut+@1 unchanged.
+The small gem-rank gain is a prompt-blind prior, not the prompt-specific taste the 30B run showed. Likely cause: 70%
+of pairs were R (own Deep Cut ≻ own common answer). Pushing toward "rarer" with preference pairs generalizes to
+"stranger", the same failure as SFT on rare sheet answers, and the 145 V pairs and the anchor could not hold it.
+**Lesson** Rarity pressure, whether by SFT on rare answers or by preference pairs, teaches invention unless validity
+is enforced on the model's *own samples* (as RFT does). Don't run preference rounds that favor rarer answers
+without an on-policy validity filter on what the model then generates (e.g. iterate: sample, keep valid, repeat).

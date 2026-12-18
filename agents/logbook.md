@@ -967,3 +967,9 @@ preference training can teach gem taste in ranking. It did not show up in genera
 
 Started after Checkpoint 1 (the human approved E and F). Hypothesis, expected effect, method and decision rule are
 in the idea note. Shared pool: the control's own lists on the 657 dev-train prompts (branch `wave2-pool`).
+
+### 2026-12-17 · Result · Wave 2 F
+
+`dpo_valid_gem_v1_dev84` vs the control: valid@1 −29.8 [−37.0, −22.7], Deep Cut+@1 −0.2 [−3.9, 3.4]; invented 35.4% of
+guesses (control 5.4%). Gem rank (list) better by 5.8 points but not prompt-specific. Rejected: preference pairs
+that favor rarer answers (70% of pairs) taught invention, as SFT on rare answers did.
