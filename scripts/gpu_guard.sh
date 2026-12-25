@@ -1,7 +1,7 @@
 # Sourced by experiment pipelines. Waits until no other MLX job is using the GPU and the Codex runner is paused.
 MAIN=/Users/pranavbelligundu/Documents/GitHub/krillion-bot
 PY=$MAIN/.venv/bin/python
-GPU_PATTERN='mlx_lm\.|scripts/evaluate\.py|dev_control\.py|grpo_train\.py|dpo_train\.py|gem_rank\.py|prepare_rft\.py|eval_agent\.py'
+GPU_PATTERN='mlx_lm\.|scripts/evaluate\.py|dev_control\.py|grpo_train\.py|dpo_train\.py|gem_rank\.py|prepare_rft\.py|eval_agent\.py|scripts/daily\.py'
 
 log() { echo "[$(date '+%F %T')] $*"; }
 

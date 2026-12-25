@@ -998,3 +998,21 @@ its decoding settings)? Expected: greedy raises validity and lowers Deep Cut+; t
 `rft_rare_dc` it100/it200: Deep Cut+@1 +0.3 / +1.3 vs the control (CIs include 0); not adopted. Decoding check: E
 (`rft_dc_first_it100`) at greedy gets valid@1 63.1% (+16.7 [+8.4, +25.1] vs the control at temp 0.7) and Deep
 Cut+@1 13.1% (+2.9, n.s.); temp 1.0 lowers both. Details and next steps in [ideas/rft-rare-dc.md](ideas/rft-rare-dc.md).
+
+## 2026-12-25 · Claude Code · [Daily held-out tracking](ideas/daily-tracking.md) · branch `claude/project-thread-qv24wj`
+
+Goal (the human asked): test the current model on each new day's prompts to follow improvement. Added
+`scripts/daily.py`, `krillion/daily.py`, `configs/daily.json` and tests. This is new tooling at the human's request,
+despite `GOAL.md`'s no-infrastructure rule.
+
+**Findings** on the dataset snapshot of Dec 18 (still the newest on Dec 25): Dec 1-18 has 126 prompts with player
+submissions and no official sheets; 3 were captured with under 1,000 submissions and 12 overlap a training sheet by at
+least 50%, leaving 111. From the greedy dev runs, one 7-prompt day gives about ±36 points on validity, and a 10-point
+paired gain needs about 200 prompts.
+
+**Checks** 135 tests pass. The full script ran on Dec 18 with a tiny random Qwen2 model on CPU (a rerun added nothing),
+and known answers scored as expected over all 111 prompts (most common answer: found 100%, uncommon 0%; rarest: 100%,
+99.1%). **Not run with the 7B or any adapter**: they aren't in the cloud session.
+
+**Next** Run `python scripts/daily.py` on the Mac, which answers all 111 prompts for the three tracked models, then
+schedule it.

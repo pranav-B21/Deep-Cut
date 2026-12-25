@@ -36,6 +36,7 @@ text with a dev-train prompt (checked Dec 13).
 | `scripts/audit_sample.py` | 30 misses for hand labels (invented, wrong, format, alias) |
 | `scripts/dev_control.py` | `GOAL.md` first-answer metrics on dev or val, 32 samples, paired `--against`, saves 40 seeded misses, writes the ledger |
 | `scripts/gem_rank.py` | Log-probability rank of each gem among up to 512 same-sheet answers (`GOAL.md` asks for up to 2,000) |
+| `scripts/daily.py` | `found@1` and `uncommon@1` on each new December day, paired against the untouched 7B. Tracking only ([daily-tracking](../ideas/daily-tracking.md)) |
 | `scripts/prepare_dev.py` | Rebuilds `data/dev.json` and checks the counts |
 | `scripts/audit_training.py` | Checks a training file for prompts from dev, val or test |
 | `scripts/model_release.py`, `scripts/play.py` | Packaging and on-demand play |
