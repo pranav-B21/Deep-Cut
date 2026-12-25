@@ -37,6 +37,8 @@ Short version; sources, measurements and open questions are in `agents/krillion-
 - `krillion/prompts.py`: system prompts (`plain`, `obscure`), chat messages, output cleaning.
 - `scripts/download.py` → `scripts/prepare.py` → `mlx_lm.lora` → `scripts/evaluate.py` → `scripts/compare.py`;
   `scripts/audit_sample.py` dumps misses for hand-labeling.
+- `scripts/daily.py` (`krillion/daily.py`, `configs/daily.json`): tests tracked models on each new day's prompts;
+  see `agents/ideas/daily-tracking.md`. December has player submissions, not official sheets, so its metrics differ.
 - `configs/lora.yaml`: LoRA config (Qwen2.5-1.5B-Instruct, rank 16, all attn+MLP projections, 16 layers).
 - `data/splits.json` (committed): train Jul 16-Oct 31, val Nov 1-10, test Nov 11-30 2026.
 - Gitignored, local only: `data/raw/`, `data/sft/`, `adapters/`, `results/*.jsonl`, `results/*.log`.
@@ -49,6 +51,7 @@ Short version; sources, measurements and open questions are in `agents/krillion-
 pytest -q                                # matcher tests
 python scripts/evaluate.py --name NAME [--adapter adapters/X] [--style obscure] [--limit 32]
 python scripts/compare.py [NAME ...]
+python scripts/daily.py                  # answer new days, update results/daily/REPORT.md
 python scripts/audit_sample.py NAME      # then hand-label results/NAME.audit.jsonl
 ```
 

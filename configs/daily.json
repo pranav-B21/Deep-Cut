@@ -1,0 +1,21 @@
+{
+  "baseline": "base_7b",
+  "decoding": {"style": "list", "temp": 0.0, "max_tokens": 80},
+  "models": {
+    "base_7b": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "adapter": null,
+      "trained_through": null
+    },
+    "champion_m0": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "adapter": "adapters/q7b4_rft_list_it100",
+      "trained_through": "2026-10-31"
+    },
+    "rft_dc_first": {
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "adapter": "adapters/rft_dc_first_it100",
+      "trained_through": "2026-10-17"
+    }
+  }
+}
