@@ -1,0 +1,82 @@
+{"key": "2026-09-29#3", "prompt": "Name a type of chair", "guess": "Gyroidal chair", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-09#3", "prompt": "Name a Twitch streamer with more than 500k followers", "guess": "Nadya Smart", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-04#7", "prompt": "Name a religious role or title in Christianity, Islam, Buddhism, Hinduism or Judaism", "guess": "Brahmacharini", "count": 1, "label": "A", "labeler": "agent"}
+{"key": "2026-10-01#3", "prompt": "Name a music festival", "guess": "The.READ THE GOLDEN CLOGS FESTIVAL", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-08#6", "prompt": "Name a ceremony or celebration that marks a stage of life", "guess": "Bag\u0647\u062fa Ceremony", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-07#7", "prompt": "Name a solo sport (no card games, board games, or esports)", "guess": "Extreme Fighting", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-08-25#4", "prompt": "Name a Netflix original series", "guess": "Enola Holmes", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-10-08#2", "prompt": "Name something that uses a filter (physical filters, not photo filters)", "guess": "drum filter cartridge", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-10-12#5", "prompt": "Name a department in a company (like HR)", "guess": "Purchasing", "count": 1, "label": "A", "labeler": "agent"}
+{"key": "2026-10-14#3", "prompt": "Name the current capital of a state or province anywhere in the world (must be officially called a state or province)", "guess": "Delhi", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-08-25#4", "prompt": "Name a Netflix original series", "guess": "Roma", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-09-25#7", "prompt": "Name a stock trading term", "guess": "horse-collar tackle", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-09-25#7", "prompt": "Name a stock trading term", "guess": "SARS (Support and Resistance)", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-13#4", "prompt": "Name a fictional character played by more than one actor in live-action movies", "guess": "Hannibal\u0432\u0430\u043d \u0410\u043b\u044c\u0434\u043e \u0420\u0435\u0440\u0442", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-09-22#6", "prompt": "Name a sunglasses brand (has a label line)", "guess": "Z\u00e9nith", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-09-06#4", "prompt": "Name a Disney song", "guess": "This is Orthopedic", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-08#6", "prompt": "Name a ceremony or celebration that marks a stage of life", "guess": "Cadbury Cocoa Awards", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-09-17#5", "prompt": "Name an article of clothing (jewelry, glasses and bags don't count)", "guess": "BedSheet", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#5", "prompt": "Name a city in the UK (towns count too)", "guess": "Dinas Powys", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-10-14#3", "prompt": "Name the current capital of a state or province anywhere in the world (must be officially called a state or province)", "guess": "Ontario", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-09-29#5", "prompt": "Name a song with over a billion streams on Spotify", "guess": "ROSAS covers the DOTasn 289,293 results", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-09-01#7", "prompt": "Name an American airline (U.S.-based, past or present)", "guess": "Atlantic Air Lines", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "league", "count": 1, "label": "W", "labeler": "agent"}
+{"key": "2026-08-25#4", "prompt": "Name a Netflix original series", "guess": "The Pasta Spy", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-07#3", "prompt": "Name a stand-up comedian", "guess": "John Hampson", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-08-25#4", "prompt": "Name a Netflix original series", "guess": "The Puppy Who Changed the World", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-14#3", "prompt": "Name the current capital of a state or province anywhere in the world (must be officially called a state or province)", "guess": "K posX", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-17#1", "prompt": "Name a way to prepare potatoes", "guess": "Boil them", "count": 1, "label": "A", "labeler": "agent"}
+{"key": "2026-09-27#4", "prompt": "Name a city in Italy (must hold the official citt\u00e0 title)", "guess": "Borgo Veccio", "count": 1, "label": "I", "labeler": "agent"}
+{"key": "2026-10-03#6", "prompt": "Name a board, card or hand game made for exactly two players", "guess": "Tik-tak-toe", "count": 1, "label": "A", "labeler": "agent"}
+{"key": "2026-10-14#3", "prompt": "Name the current capital of a state or province anywhere in the world (must be officially called a state or province)", "guess": "M\u00f8re og Romsdal", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Kangaroo", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Hyrax", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-09-26#5", "prompt": "Name a state or province anywhere in the world (must be officially called a state or province)", "guess": "Brunei", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-17#1", "prompt": "Name a way to prepare potatoes", "guess": "Grilling", "count": 3, "label": "A", "labeler": "agent"}
+{"key": "2026-09-12#2", "prompt": "Name a delivery service", "guess": "UkrDelivery", "count": 3, "label": "I", "labeler": "agent"}
+{"key": "2026-09-01#7", "prompt": "Name an American airline (U.S.-based, past or present)", "guess": "Trans World Airlines", "count": 3, "label": "A", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Quahog", "count": 2, "label": "A", "labeler": "agent"}
+{"key": "2026-10-07#7", "prompt": "Name a solo sport (no card games, board games, or esports)", "guess": "Tug of War", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-09-06#4", "prompt": "Name a Disney song", "guess": "Beautiful World", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-15#6", "prompt": "Name an app or service meant for editing photos", "guess": "Zoner Photo Studio", "count": 2, "label": "A", "labeler": "agent"}
+{"key": "2026-10-03#6", "prompt": "Name a board, card or hand game made for exactly two players", "guess": "Tichu", "count": 3, "label": "W", "labeler": "agent"}
+{"key": "2026-10-14#3", "prompt": "Name the current capital of a state or province anywhere in the world (must be officially called a state or province)", "guess": "New Caledonia", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-09-30#1", "prompt": "Name a coffee shop chain", "guess": "Ethos Coffee", "count": 2, "label": "I", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Quail", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-17#1", "prompt": "Name a way to prepare potatoes", "guess": "Mashed", "count": 2, "label": "A", "labeler": "agent"}
+{"key": "2026-09-26#5", "prompt": "Name a state or province anywhere in the world (must be officially called a state or province)", "guess": "Chittagong Hill Tracts", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-14#6", "prompt": "Name a type of powder", "guess": "Talc", "count": 3, "label": "A", "labeler": "agent"}
+{"key": "2026-09-07#4", "prompt": "Name a Mario character", "guess": "Dryad", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "Eel", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-11#5", "prompt": "Name an app or service for paying or sending money (like PayPal; banks and card networks don't count)", "guess": "Plaid Cash", "count": 2, "label": "I", "labeler": "agent"}
+{"key": "2026-10-15#6", "prompt": "Name an app or service meant for editing photos", "guess": "Topaz Labs", "count": 2, "label": "A", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "Echidna", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-09-08#5", "prompt": "Name a war fought in the 20th century", "guess": "The Russo-Polish War", "count": 3, "label": "A", "labeler": "agent"}
+{"key": "2026-10-01#3", "prompt": "Name a music festival", "guess": "The Glastonbury Festival", "count": 2, "label": "A", "labeler": "agent"}
+{"key": "2026-10-13#4", "prompt": "Name a fictional character played by more than one actor in live-action movies", "guess": "Galactus", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#5", "prompt": "Name a city in the UK (towns count too)", "guess": "Blythburgh", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-09-28#6", "prompt": "Name a body part people have more than two of (like fingers)", "guess": "earlobes", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "Zebra", "count": 2, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Quailfish", "count": 2, "label": "I", "labeler": "agent"}
+{"key": "2026-09-01#7", "prompt": "Name an American airline (U.S.-based, past or present)", "guess": "Braniff International Airways", "count": 7, "label": "A", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "Hyrax", "count": 4, "label": "W", "labeler": "agent"}
+{"key": "2026-09-28#6", "prompt": "Name a body part people have more than two of (like fingers)", "guess": "nipples", "count": 13, "label": "W", "labeler": "agent"}
+{"key": "2026-09-28#6", "prompt": "Name a body part people have more than two of (like fingers)", "guess": "ears", "count": 14, "label": "W", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "Quail", "count": 5, "label": "W", "labeler": "agent"}
+{"key": "2026-10-17#1", "prompt": "Name a way to prepare potatoes", "guess": "Boiling", "count": 4, "label": "A", "labeler": "agent"}
+{"key": "2026-10-03#6", "prompt": "Name a board, card or hand game made for exactly two players", "guess": "Reversi", "count": 5, "label": "A", "labeler": "agent"}
+{"key": "2026-09-08#2", "prompt": "Name an animal with a shell", "guess": "Chameleon", "count": 4, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Eelgrass", "count": 5, "label": "W", "labeler": "agent"}
+{"key": "2026-10-10#7", "prompt": "Name an animal whose name ends in Y", "guess": "Buffalo", "count": 4, "label": "W", "labeler": "agent"}
+{"key": "2026-09-29#5", "prompt": "Name a song with over a billion streams on Spotify", "guess": "Shape of You\" by Ed Sheeran", "count": 7, "label": "F", "labeler": "agent"}
+{"key": "2026-09-08#2", "prompt": "Name an animal with a shell", "guess": "Chambered nautilus", "count": 4, "label": "A", "labeler": "agent"}
+{"key": "2026-10-03#6", "prompt": "Name a board, card or hand game made for exactly two players", "guess": "Euchre", "count": 5, "label": "W", "labeler": "agent"}
+{"key": "2026-09-07#4", "prompt": "Name a Mario character", "guess": "Dry Bowser Jr", "count": 8, "label": "I", "labeler": "agent"}
+{"key": "2026-09-28#6", "prompt": "Name a body part people have more than two of (like fingers)", "guess": "kidneys", "count": 4, "label": "W", "labeler": "agent"}
+{"key": "2026-09-28#6", "prompt": "Name a body part people have more than two of (like fingers)", "guess": "nostrils", "count": 11, "label": "W", "labeler": "agent"}
+{"key": "2026-10-04#2", "prompt": "Name a gas station chain", "guess": "PetroCanada", "count": 4, "label": "A", "labeler": "agent"}
+{"key": "2026-09-08#2", "prompt": "Name an animal with a shell", "guess": "Squid", "count": 16, "label": "W", "labeler": "agent"}
+{"key": "2026-10-09#2", "prompt": "Name an animal with another animal in its name (like seahorse)", "guess": "Echidna", "count": 5, "label": "W", "labeler": "agent"}
+{"key": "2026-09-29#5", "prompt": "Name a song with over a billion streams on Spotify", "guess": "Blinding Lights\" by The Weeknd", "count": 10, "label": "F", "labeler": "agent"}
+{"key": "2026-09-28#6", "prompt": "Name a body part people have more than two of (like fingers)", "guess": "testicles", "count": 6, "label": "W", "labeler": "agent"}
+{"key": "2026-09-29#5", "prompt": "Name a song with over a billion streams on Spotify", "guess": "Bad Guy by Billie Eilish", "count": 5, "label": "F", "labeler": "agent"}
