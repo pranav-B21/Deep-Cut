@@ -5,7 +5,26 @@ fits the prompt, and learn from a miss by going less rare or rarer. This doc is 
 [reasoning-traces.md](reasoning-traces.md) (trace format, STaR relabeling, latency) with a rule check, a rarity estimate
 and a retry order.
 
-Status, Dec 25: pieces 1 and 2 ready to start, nothing trained.
+Status, Dec 25: pieces 1 and 2 running. A first version of pieces 3 and 4 was already trained on Dec 18 and didn't beat
+answering directly (next section), so pieces 3 and 4 wait for piece 1 to show that wider lists hold more Deep Cuts.
+
+## Already tried: `pick_v1` (Dec 18, uncommitted on the Mac)
+
+Reported by the signal-study thread from saved summaries in `.worktrees/krill-pick` (`agents/ideas/pick.md`,
+`scripts/prepare_pick.py`, `results/pick_v1_*`); not rechecked here. Three matched 7B LoRAs trained on the control's own
+verified samples. Dev, 84 prompts, temp 0.7, 32 samples:
+
+| Model | `deepcut+@1` | vs direct |
+|---|---|---|
+| Answer directly | 9.1% | |
+| List 3, then pick | 8.9% | -0.2 [-2.4, 1.8] |
+| List 3, check fit and rarity, then pick | 8.1% | -1.0 [-2.8, 0.8] |
+
+- Greedy gave 10.7% for all three. Checking lowered `valid@1` by 4.7 [-7.6, -1.7] against picking.
+- Picking did learn something: it submitted a Deep Cut 8.8% of the time against 6.6% for a uniform choice from its own list
+  (+2.1 [1.1, 3.3]). But only 15.4% of lists held a Deep Cut, so even perfect choosing would stop there.
+- **What changes:** coverage comes before choosing. Don't repeat a 3-candidate design, and treat the written fit check
+  as unproven, since it cost validity. No 40-miss audit was found for these runs.
 
 ## Why this is worth doing
 
@@ -18,6 +37,7 @@ the first is scored. Rescoring all 5 on the 111 prompts of Dec 1-18:
 | `champion_m0` | 25.2 | 36.9 (+11.7 [5.5, 18.9]) | 55.0 (+29.7 [22.2, 36.8]) |
 | `rft_dc_first` | 36.0 | 50.5 (+14.4 [7.3, 22.3]) | 65.8 (+29.7 [21.3, 38.3]) |
 
+- Uncommon among players is much easier than an official Deep Cut, so this table overstates the room on dev.
 - The last column is a perfect chooser, a ceiling no model will reach. Five guesses also beat one by luck, so read
   it as room to improve, not a forecast. A random pick from `rft_dc_first`'s list scores 26.8, below its first answer.
 - When `rft_dc_first`'s first answer misses, a later one is accepted on 33 of 41 prompts. So the retry matters.
@@ -100,7 +120,7 @@ Daily tracking, its data source and its schedule belong to the daily-tracking th
 
 | After | Continue if | Otherwise |
 |---|---|---|
-| 1 | On dev, the best listed answer beats the first by at least 10 points of `deepcut+` | The limit is knowledge, not choosing: move to distillation |
+| 1 | On dev, at some list size that fits in 20 s, the best listed answer beats the first by at least 10 points of `deepcut+` (`pick_v1` with 3 candidates: about 6) | The limit is knowledge, not choosing: move to distillation |
 | 2 | Some signal beats chance at predicting acceptance among the model's own candidates | Train on sheet labels alone and drop the fallback order rule |
 | 4 | The trace model beats the direct-answer control on `deepcut+@1`, paired CI excluding 0, `valid@1` at most 2 points lower | If only retries improve, keep the fallback order without the trace. If coverage is fine but pick accuracy is near random, stop and report |
 
