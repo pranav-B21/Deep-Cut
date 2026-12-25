@@ -1036,3 +1036,6 @@ against a matched direct-answer control on dev. Its picks are accepted less ofte
 rest. Only 24 unseen prompts have sheets of 1,000+ answers. Off-sheet labels are 13-36% wrong by agent audit.
 
 **Next** Test whether one generation can list 8 or more distinct candidates; run the already built `fit_v1`; test P(True).
+
+**Inventory** Eight Dec 18 experiments were only on the Mac. Finished: distillation from Opus (no Deep Cut+@1 gain, wider
+coverage), `pick_v1`, and a min-p grid. Five were never trained or scored: [table](ideas/dec18-local-experiments.md).

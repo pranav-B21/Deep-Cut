@@ -131,8 +131,10 @@ label each candidate, then pick. Dev, 84 prompts, one run each.
   weren't on the sheet (15% and 62% on sheets ≥1,000). It wrote "reject" on 95 of about 7,800 candidates, while
   43% were off-sheet. Only 67 of its 766 training examples contained a wrong answer.
 
+The other Dec 18 experiments are listed in [dec18-local-experiments.md](dec18-local-experiments.md).
 Two related sets have data but no results that we could find, and no adapter under those names in `adapters/`:
-- `pick_gap_v1`: the same 766 rows with 84 lower-tier targets swapped for Deep Cuts (619 → 703). We found no note saying why.
+- `pick_gap_v1`: the same 766 rows with 84 lower-tier targets swapped for Deep Cuts (619 → 703).
+  It tests teacher answers only where the 7B never found one (`gap-distill.md`).
 - `fit_v1` (`.worktrees/krill-fit`, `constraint-fit.md`): tests whether choosing between a right answer and a real but
   wrong one teaches the prompt's rule. 77 exercises on 40 prompts. This targets the repeated rule-breaking above.
 
