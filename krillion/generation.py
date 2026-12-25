@@ -1,10 +1,13 @@
 """Shared MLX generation for evaluation and rejection sampling."""
 
-from krillion.prompts import list_messages, messages
+from krillion.prompts import list_messages, messages, subcategory_messages
 
 
 def prompt_ids(tokenizer, prompt, style, max_guesses=5, thinking=False):
-    chat = list_messages(prompt, max_guesses) if style == "list" else messages(prompt, style)
+    if style in ("list", "subcat"):
+        chat = (list_messages if style == "list" else subcategory_messages)(prompt, max_guesses)
+    else:
+        chat = messages(prompt, style)
     try:
         return tokenizer.apply_chat_template(
             chat, add_generation_prompt=True, enable_thinking=thinking

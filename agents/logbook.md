@@ -1069,6 +1069,21 @@ Hypothesis, method and gate are in the idea note. Added the `think` prompt and `
 **Not run with the 7B or any adapter.** From committed samples, 8 independent `rft_dc_first` answers include a Deep Cut on 34.3% of
 dev prompts and 16 on 46.5%. **Next:** run it on the Mac.
 
+### 2026-12-25 · Result · list size and think-then-pick on dev (piece 1)
+
+**The gate passes; the untrained prompt doesn't choose better.** 84 dev prompts, greedy, three models, six settings
+(`results/pick_best/REPORT.md`). For `rft_dc_first` the best of 8 listed answers is a Deep Cut or better on 31.0% of prompts against
+13.1% for its list-of-5 first answer (+17.9 [9.5, 26.2]). Going to 16 adds +2.4 [-2.4, 7.1], within noise. A random pick
+from the list gets about 8%. Think-then-pick scored -3.6 [-10.7, 3.6] on Deep Cut+@1 against the list of 5, and its written rule
+check barely separates accepted from rejected candidates. `distill_a_it100` adds no coverage within one list. No miss audit
+was done. **Next:** a subcategory prompt at sizes 8 and 16 on `rft_dc_first`, then the plan's training pieces with 8 candidates.
+
+### 2026-12-25 · Result · subcategory prompt not adopted
+
+`rft_dc_first`, one subcategory per answer, dev: best `deepcut+` -1.2 [-6.0, 3.6] at size 8 and -2.4 [-9.5, 4.8] at 16 against
+plain lists. The adapter ignored the instruction on all but one prompt, so the idea itself is untested. **Next:** plain lists of
+8 from `rft_dc_first` as the candidates for the plan's training pieces.
+
 ## 2026-12-25 · Claude Code · [Pick from its own list of 8](ideas/pick-from-list.md) · branch `claude/project-thread-ivpseu`
 
 Pieces 3 and 4 of the pick-best-answer plan. Hypothesis, method and decision rule are in the idea note, written before any

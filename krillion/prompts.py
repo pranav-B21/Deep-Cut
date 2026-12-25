@@ -64,6 +64,16 @@ def parse_final_list(text: str) -> list[str]:
 
 STYLES["list"] = list_messages("")[0]["content"]
 
+
+def subcategory_messages(prompt: str, max_guesses: int = 5) -> list[dict]:
+    """The list prompt plus one subcategory per answer (wording from the Dec 18 krill-explore worktree)."""
+    msgs = list_messages(prompt, max_guesses)
+    msgs[0]["content"] += (
+        f" Explore {max_guesses} different subcategories of the prompt. Use a different subcategory for each answer. "
+        "Format each line as - name | subcategory."
+    )
+    return msgs
+
 # Think-then-pick (agents/plans/pick-best-answer.md). The worked example is a dev-train prompt (2026-10-10#1), never dev.
 THINK_SYSTEM = """You are playing Krillion, where rare answers score more and wrong answers score nothing.
 First think inside <think> tags: state the rule, then list 6 to 8 different real candidates. For each, say whether it fits the rule (yes or no) and whether it is common, uncommon or rare.
