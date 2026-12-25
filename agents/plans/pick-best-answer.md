@@ -1,0 +1,116 @@
+# Pick the best answer: brainstorm, check, choose, and recover from a miss
+
+Asked for by the human on Dec 25: the model should think through k possible answers, choose the rarest one that still
+fits the prompt, and learn from a miss by going less rare or rarer. This doc is the master plan. It extends
+[reasoning-traces.md](reasoning-traces.md) (trace format, STaR relabeling, latency) with a rule check, a rarity estimate
+and a retry order.
+
+Status, Dec 25: pieces 1 and 2 ready to start, nothing trained.
+
+## Why this is worth doing
+
+The model often writes a better answer than the one it submits. Each saved daily answer is a list of up to 5, and only
+the first is scored. Rescoring all 5 on the 111 prompts of Dec 1-18:
+
+| Uncommon and accepted (`uncommon@1`, %) | first answer | first accepted answer in its list | best answer in its list |
+|---|---|---|---|
+| `base_7b` | 23.4 | 34.2 (+10.8 [6.2, 15.7]) | 58.6 (+35.1 [26.4, 44.2]) |
+| `champion_m0` | 25.2 | 36.9 (+11.7 [5.5, 18.9]) | 55.0 (+29.7 [22.2, 36.8]) |
+| `rft_dc_first` | 36.0 | 50.5 (+14.4 [7.3, 22.3]) | 65.8 (+29.7 [21.3, 38.3]) |
+
+- The last column is a perfect chooser, a ceiling no model will reach. Five guesses also beat one by luck, so read
+  it as room to improve, not a forecast. A random pick from `rft_dc_first`'s list scores 26.8, below its first answer.
+- When `rft_dc_first`'s first answer misses, a later one is accepted on 33 of 41 prompts. So the retry matters.
+- Method: `parse_final_list`, first 5 distinct answers, `score_answer` and the hand-checked spellings from PR 4. Only
+  first answers had spellings checked, so later ones are undercounted. Intervals resample days. This is a diagnosis on
+  December days: don't tune or choose models on it. Piece 1 repeats it on dev with real tiers.
+
+Earlier tries at choosing (E, rare-DC) changed which answer came first in *training* and left Deep Cut+@1 at 10-12%.
+The untested part is letting the model see its own candidates before it commits.
+
+## What "rare" and "a miss" mean
+
+- **Rare.** On official sheets, the secondhand reports in [krillion-game.md](../krillion-game.md) say tiers are preset
+  from how familiar an answer is, not computed from the percentage of players. December's data does have player
+  percentages, and those may not be used for training. Both reward uncommon answers, so the plan trains on official
+  tiers and also reports `uncommon@1`.
+- **Too rare** means the game doesn't accept it. That scores nothing, so the target is the rarest answer the model is
+  confident is accepted. Real but unlisted answers fail too.
+- **Retry.** Secondhand sources say a rejected guess can be retried until the 25 seconds run out. No source we found
+  says an accepted common answer can be replaced, so we assume it can't.
+
+| What happened | What the model should do | Where it learns it |
+|---|---|---|
+| First answer rejected | Go less rare: next guess is one it is surer of | Order of the answers after the first (same prompt) |
+| Accepted but common | Nothing left to do on this prompt; go rarer next time | Training examples where a rarer valid candidate was available |
+| Accepted and rare | Keep | Training examples as they are |
+
+The retry order is written up front in one output, because the model isn't told about misses mid-answer. The first answer
+stays the headline score (`GOAL.md`); the retry score is secondary.
+
+## Design
+
+One generation from one model. `GOAL.md` allows a `<think>` block, but no outside chooser, tools or best-of-N, so the
+choosing has to happen inside the block, within 20 s.
+
+```
+<think>
+Rule: <what the answer must satisfy>
+Candidates:
+- <answer> | fits: yes/no | common/uncommon/rare
+(6-8 of these)
+</think>
+<answer>
+<pick: rarest candidate that fits>
+<fallback: surer>
+<fallback: surest>
+</answer>
+```
+
+Training labels come from official train sheets only:
+- `fits: yes` if on the sheet. `fits: no` only if missing from a sheet with at least 1,000 answers. On smaller sheets a
+  miss is unknown, so leave the candidate out.
+- Rarity from the tier: Plankton, Too Clever and Schooler are common, Rare is uncommon, Deep Cut and gem are rare.
+- Candidates are the model's own samples, never sheet answers it didn't produce. Training on unknown answers taught
+  invention every time (`sft_high`, both DPO runs).
+
+## Pieces
+
+| # | Piece | Kind | Depends on | Hands back |
+|---|---|---|---|---|
+| 1 | Measure the room on dev and test the untrained think-then-pick prompt | Code, then one Mac run | nothing | Candidate, pick and retry scores for prompt-only thinking vs answering directly; a reusable scorer |
+| 2 | Find which signals say "accepted" and "rare" | Research, CPU | nothing (the Mac's sample pool helps) | How well sample frequency, word frequency and combinations predict acceptance and tier; a rule for choosing and for ordering fallbacks |
+| 3 | Build training examples from the model's own samples | Code | 1 (format, scorer), 2 (rule) | Trace dataset and a direct-answer control with the same final answers |
+| 4 | Train both and compare on dev | Mac GPU | 3 | Paired results, 40-miss audit, latency |
+| 5 | Learn from misses: sample from the trained model, relabel, retrain | Mac GPU | 4 passes | Round 2 result; stop at the first round that doesn't help |
+| 6 | Val, then add to daily tracking | Mac GPU | 4 or 5 passes | Promotion decision under `GOAL.md` |
+
+Daily tracking, its data source and its schedule belong to the daily-tracking thread, not this plan.
+
+## Metrics (dev, `semi_strict`, paired bootstrap over prompts)
+
+- **Headline:** `deepcut+@1`. **Guardrails:** `valid@1`, invention and wrong-answer rates from a 40-miss audit, at most
+  20 s per prompt.
+- **Coverage:** share of prompts with a Deep Cut or better among the candidates.
+- **Pick accuracy:** when one is there, how often the model submits it; compared with a random pick from its candidates.
+- **Rule check:** precision and recall of `fits`, on sheets with at least 1,000 answers.
+- **Retry score:** points of the first accepted answer among the submitted ones.
+
+## Gates (set before running)
+
+| After | Continue if | Otherwise |
+|---|---|---|
+| 1 | On dev, the best listed answer beats the first by at least 10 points of `deepcut+` | The limit is knowledge, not choosing: move to distillation |
+| 2 | Some signal beats chance at predicting acceptance among the model's own candidates | Train on sheet labels alone and drop the fallback order rule |
+| 4 | The trace model beats the direct-answer control on `deepcut+@1`, paired CI excluding 0, `valid@1` at most 2 points lower | If only retries improve, keep the fallback order without the trace. If coverage is fine but pick accuracy is near random, stop and report |
+
+The untrained prompt failing in piece 1 doesn't stop the plan; it is the baseline that training has to beat.
+
+## Risks
+
+- **Rarity pressure turns into invention.** The project's most repeated failure. Every target is the model's own
+  accepted sample, and the audit is required before calling a win.
+- **Few negatives.** Only 62 dev-train prompts have sheets of at least 1,000 answers, so the rule check has little to
+  learn from. Report how many examples it gets.
+- **Checking is closed-book.** The model can't catch what it wrongly believes.
+- **Small dev set.** 84 prompts; differences of a few points are noise.

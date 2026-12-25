@@ -1016,3 +1016,11 @@ and known answers scored as expected over all 111 prompts (most common answer: f
 
 **Next** Run `python scripts/daily.py` on the Mac, which answers all 111 prompts for the three tracked models, then
 schedule it.
+
+## 2026-12-25 · Claude Code · [Pick the best answer](plans/pick-best-answer.md), master plan · branch `claude/project-thread-8tpdod`
+
+The human asked for a model that weighs several candidates, submits the rarest one that fits, and learns from misses.
+Rescoring the saved daily lists (111 prompts, Dec 1-18, diagnosis only): `rft_dc_first` is uncommon and accepted on
+36.0% of first answers, 50.5% at its first accepted answer, and 65.8% with a perfect choice from its own 5. **Conclusion:**
+the model often lists a better answer than it submits, so choosing is worth training. No model was run. **Next:**
+repeat on dev with an untrained think-then-pick prompt, and study which signals predict acceptance and rarity.
