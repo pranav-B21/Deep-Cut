@@ -8,7 +8,7 @@ list size, and does an untrained think-then-pick prompt already choose well?
 **Hypothesis** Lists of 8 or more hold a Deep Cut on many more prompts than the first answer hits, but validity per
 answer falls as the list grows. The untrained think prompt chooses no better than a random pick from its own list.
 
-**Expected effect** Best listed answer at least 10 points of `deepcut+` above the first at size 8 for `rft_dc_first`. It was
+**Expected effect** Best listed answer at least 10 points of `deepcut+` above the list-of-5 first answer at size 8 for `rft_dc_first`. It was
 trained on lists of up to 5, so it may stop at 5 however many are asked for; the report shows how many it wrote.
 
 **Method** `bash scripts/run_pick_best.sh` on the Mac. Three models (`rft_dc_first`, `distill_a_it100`, untouched 7B), six
@@ -19,9 +19,9 @@ settings each (lists of 3, 5, 8, 12 and 16, and think-then-pick with 6-8 candida
   size, so read it next to random and validity per answer.
 - **Independent samples** come from committed 32-sample dev runs (`k61_base84`, `rft_dc_first_it100_dev84`), computed
   exactly from each prompt's Deep Cut rate. They are at temp 0.7 and can repeat an answer.
-- **Gate**, set by the plan before running: at some size within 20 s, best beats the first answer of the same list by at
-  least 10 points. A longer list can also weaken its own first answer, which makes the gate easier, so the report
-  gives the gap to the list-of-5 first answer as well.
+- **Gate**, set by the plan before running: at some size within 20 s, best beats the same model's list-of-5 first answer by at
+  least 10 points. The gap to the list's own first answer is secondary, because a longer list can weaken its own first
+  answer and look better for it.
 
 **Cost** About 1,500 greedy generations. Estimate: under an hour of GPU time.
 

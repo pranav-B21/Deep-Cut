@@ -125,7 +125,8 @@ def summarize_run(rows, outputs, deployed):
         out["best_minus_list5_first"] = difference(rows, "best_deepcut+", deployed, "deepcut+@1")
         for f in ("valid@1", "deepcut+@1", "retry_points"):
             out[f"{f}_minus_list5"] = difference(rows, f, deployed, f)
-    out["gate"] = bool(out["best_minus_first"][0] >= GATE_POINTS and out["max_seconds"] <= LIMIT_SECONDS)
+    room = out.get("best_minus_list5_first")
+    out["gate"] = None if room is None else bool(room[0] >= GATE_POINTS and out["max_seconds"] <= LIMIT_SECONDS)
     return out
 
 
@@ -195,17 +196,17 @@ def report(runs, controls):
         f"{n} dev prompts, greedy, `semi_strict`, one prompt at a time. Percentages with 95% bootstrap intervals over prompts. "
         "`best` is a perfect chooser and `random` a uniform pick, both from every answer the output listed. More answers "
         "raise `best` by luck alone. Misses include real answers the public sheet spells differently.", "",
-        "| model | setting | listed | first deepcut+ | best deepcut+ | best - first | best - list5 first | random | on sheet per answer "
+        "| model | setting | listed | first deepcut+ | best deepcut+ | best - list5 first | best - own first | random | on sheet per answer "
         "| first valid | retry points | max s | gate |", "|" + "---|" * 13,
     ]
     for (model, setting), r in runs.items():
         m = r["metrics"]
         lines.append(
             f"| `{model}` | {setting} | {m['listed'][0]:.1f} | {pct(m['deepcut+@1'])} | {pct(m['best_deepcut+'])} "
-            f"| {pct(r['best_minus_first'], True)} | {pct(r.get('best_minus_list5_first'), True)} | {pct(m['random_deepcut+'])} "
+            f"| {pct(r.get('best_minus_list5_first'), True)} | {pct(r['best_minus_first'], True)} | {pct(m['random_deepcut+'])} "
             f"| {pct(r['listed_valid_rate'])} | {pct(m['valid@1'])} | {m['retry_points'][0]:.1f} | {r['max_seconds']:.1f} "
-            f"| {'pass' if r['gate'] else 'fail'} |")
-    lines += ["", f"Gate: best - first is at least {100 * GATE_POINTS:.0f} points and every prompt took at most "
+            f"| { {True: 'pass', False: 'fail', None: '-'}[r['gate']] } |")
+    lines += ["", f"Gate: best - list5 first is at least {100 * GATE_POINTS:.0f} points and every prompt took at most "
               f"{LIMIT_SECONDS:.0f} s. Several sizes are tried, so one narrow pass is weak evidence.", ""]
     if controls:
         lines += ["## Same number of independent samples", "",

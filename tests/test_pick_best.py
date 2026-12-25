@@ -77,7 +77,10 @@ def test_run_summary_gate_needs_room_and_time():
     result = summarize_run(rows, outputs, rows)
     assert result["gate"] and result["best_minus_first"] == [1, 1, 1] and result["pick_accuracy"] == [0, 0, 0]
     assert result["random_pick_accuracy"] == [0.5, 0.5, 0.5] and result["fit_precision"] is None
-    assert not summarize_run(rows, [outputs[0] | {"seconds": 21.0}] * 2, None)["gate"]
+    assert not summarize_run(rows, [outputs[0] | {"seconds": 21.0}] * 2, rows)["gate"]
+    strong_first = {k: score_output("Serpent", "list5", SHEET) for k in "ab"}
+    assert not summarize_run(rows, outputs, strong_first)["gate"]
+    assert summarize_run(rows, outputs, None)["gate"] is None
 
 
 def test_ratio_pools_over_prompts():
