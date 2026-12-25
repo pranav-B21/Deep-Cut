@@ -5,7 +5,7 @@ fits the prompt, and learn from a miss by going less rare or rarer. This doc is 
 [reasoning-traces.md](reasoning-traces.md) (trace format, STaR relabeling, latency) with a rule check, a rarity estimate
 and a retry order.
 
-Status, Dec 25: pieces 1 and 2 running. A first version of pieces 3 and 4 was already trained on Dec 18 and didn't beat
+Status, Dec 25: piece 2 done (PR 6), piece 1 running. A first version of pieces 3 and 4 was already trained on Dec 18 and didn't beat
 answering directly (next section), so pieces 3 and 4 wait for piece 1 to show that wider lists hold more Deep Cuts.
 
 ## Already tried: `pick_v1` (Dec 18, uncommitted on the Mac)
@@ -47,6 +47,24 @@ the first is scored. Rescoring all 5 on the 111 prompts of Dec 1-18:
 
 Earlier tries at choosing (E, rare-DC) changed which answer came first in *training* and left Deep Cut+@1 at 10-12%.
 The untested part is letting the model see its own candidates before it commits.
+
+## Piece 2 result: choosing buys acceptance, less so rarity
+
+From `agents/ideas/choice-signals.md` (PR 6), on dev-train prompts the sampled adapter never trained on:
+
+- **Coverage:** a Deep Cut or better is among 18% of prompts' first 3 distinct candidates, 36% at 8 and 52% at 16. These pool
+  independent samples, so one long list may cover less. Piece 1 measures that.
+- **Repetition predicts acceptance, weakly.** AUC 0.57 [0.51, 0.64] on the 24 prompts with large sheets, so gate 2 passes
+  narrowly. Nothing predicts Deep Cuts well.
+- **Rule for training examples:** among accepted candidates take the best tier, then the lowest word frequency among those
+  seen in at least 4 of 16 lists. The frequency part gives +15.0 accepted [12.8, 17.2] but only +2.1 `deepcut+@1`
+  [0.9, 3.4] over the model's own first answer, and the latter is within noise on large sheets.
+- **Fallback order:** most repeated first (+9.5 accepted on the next guess [8.0, 11.1]).
+- **`fits: no` examples:** only off-sheet answers seen once, on sheets of 1,000+ answers; about 840 usable.
+
+So piece 3 needs lists of 8 or more and far more wrong candidates than `pick_v1` had (67). Expect acceptance to move before
+`deepcut+@1`. The untested `fit_v1` set (`.worktrees/krill-fit`) targets rule-breaking and is a candidate for the same GPU
+session.
 
 ## What "rare" and "a miss" mean
 
