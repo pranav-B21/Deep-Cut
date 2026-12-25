@@ -107,3 +107,20 @@ def parse_think(text: str) -> tuple[list[tuple[str, bool, str | None]], list[str
         return candidates, []
     submitted = (clean_output(line.split("|")[0]) for line in parse_final_list(text))
     return candidates, [answer for answer in submitted if answer]
+
+
+# Trained chooser (agents/ideas/pick-from-list.md): the model's own candidates first, then the pick and its fallbacks.
+PICK_CANDIDATES = 8
+PICK_SYSTEM = (
+    "You are playing Krillion, where rare answers score more and wrong answers score nothing. "
+    f"First list {PICK_CANDIDATES} distinct candidate answers inside <think> and </think> tags, each on its own line. "
+    "Then submit up to 5 of them inside <answer> and </answer> tags, each on its own line: "
+    "first the rarest one that is real and correct, then the ones you are surest of."
+)
+STYLES["pick"] = PICK_SYSTEM
+
+
+def parse_pick(text: str) -> tuple[list[str], list[str]]:
+    """(candidates, submitted answers) from one output in the `pick` format. An unclosed <think> submits nothing."""
+    trace = re.search(r"<think\b[^>]*>(.*?)(?:</think\s*>|\Z)", text, flags=re.I | re.S)
+    return parse_final_list(trace[1]) if trace else [], parse_final_list(text)
