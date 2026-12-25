@@ -1017,6 +1017,16 @@ and known answers scored as expected over all 111 prompts (most common answer: f
 **Next** Run `python scripts/daily.py` on the Mac, which answers all 111 prompts for the three tracked models, then
 schedule it.
 
+### 2026-12-24 · Result · first daily run, with spelling matches checked by hand
+
+The human ran `scripts/daily.py` on the Mac: 111 prompts, Dec 1-18, three models, greedy. Hand-checked all 144 distinct
+misses; 32 were the sheet's answer in other words and now count (`data/daily_reviews.json`). uncommon@1: 7B 23.4%,
+champion 25.2%, `rft_dc_first` 36.0% (+12.6 [+0.0, +23.8] vs the 7B, borderline), average player submission 36.9%.
+found@1: 61.3%, 69.4%, 63.1%. The other misses are labeled too: 22 of `rft_dc_first`'s 41 break the prompt and 4 are
+invented. Details and limits in [ideas/daily-tracking.md](ideas/daily-tracking.md). **Next:** more
+days, and training on following the prompt's rules. Also added: `results/daily/view.html`, `--review` and an hourly launchd
+check (`scripts/daily_schedule.py`, not yet tried on a Mac).
+
 ## 2026-12-25 · Claude Code · [Pick the best answer](plans/pick-best-answer.md), master plan · branch `claude/project-thread-8tpdod`
 
 The human asked for a model that weighs several candidates, submits the rarest one that fits, and learns from misses.
@@ -1028,3 +1038,26 @@ repeat on dev with an untrained think-then-pick prompt, and study which signals 
 **Update, same day.** The signal-study thread found that a first version was already trained on Dec 18 (`pick_v1`,
 uncommitted on the Mac): list-3-then-pick was -0.2 [-2.4, 1.8] on Deep Cut+@1 against answering directly, and only 15.4% of
 its lists held a Deep Cut. The plan now asks first whether wider lists hold more Deep Cuts.
+
+## 2026-12-25 · Claude Code · [What predicts accepted and rare answers](ideas/choice-signals.md) · branch `claude/project-thread-z0e1k9`
+
+Piece 2 of the pick-best-answer plan. **Question:** among the model's own candidates, do sample frequency, list position
+or word frequency predict acceptance and tier well enough to label training examples? CPU only, 657 dev-train prompts,
+16 saved lists each. **Hypothesis:** frequency predicts acceptance, word frequency predicts tier.
+
+**Result** (`choice_signals_*`, `choice_followup`) Both hold, weakly. On the 340 prompts the sampled adapter never trained
+on, answers seen in 1 of 16 lists are accepted 16% of the time and in 4-7 lists 58%. Picking the lowest-Zipf answer seen
+in at least 4 lists beats the first answer by +15.0 [12.8, 17.2] points of acceptance but only +2.1 [0.9, 3.4] of Deep
+Cut+@1. After a miss, the most repeated remaining answer is the best next guess (+9.5 [8.0, 11.1] accepted). Only 18% of
+unseen prompts have a Deep Cut among 3 candidates, 36% among 8.
+
+**Also recorded** `pick_v1` (Dec 18, uncommitted): a trained list-then-pick adapter got Deep Cut+@1 −0.2 [−2.4, 1.8]
+against a matched direct-answer control on dev. Its picks are accepted less often than a random item from its own list.
+
+**Caveats** Half the pool's prompts were in the adapter's training data, which inflates every signal; results use the
+rest. Only 24 unseen prompts have sheets of 1,000+ answers. Off-sheet labels are 13-36% wrong by agent audit.
+
+**Next** Test whether one generation can list 8 or more distinct candidates; run the already built `fit_v1`; test P(True).
+
+**Inventory** Eight Dec 18 experiments were only on the Mac. Finished: distillation from Opus (no Deep Cut+@1 gain, wider
+coverage), `pick_v1`, and a min-p grid. Five were never trained or scored: [table](ideas/dec18-local-experiments.md).

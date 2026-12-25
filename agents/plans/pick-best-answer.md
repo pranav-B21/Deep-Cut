@@ -5,7 +5,7 @@ fits the prompt, and learn from a miss by going less rare or rarer. This doc is 
 [reasoning-traces.md](reasoning-traces.md) (trace format, STaR relabeling, latency) with a rule check, a rarity estimate
 and a retry order.
 
-Status, Dec 25: piece 2 done (PR 6), piece 1 running. A first version of pieces 3 and 4 was already trained on Dec 18 and didn't beat
+Status, Dec 25: piece 2 done (merged, PR 6), piece 1 running. A first version of pieces 3 and 4 was already trained on Dec 18 and didn't beat
 answering directly (next section), so pieces 3 and 4 wait for piece 1 to show that wider lists hold more Deep Cuts.
 
 ## Already tried: `pick_v1` (Dec 18, uncommitted on the Mac)
@@ -50,7 +50,7 @@ The untested part is letting the model see its own candidates before it commits.
 
 ## Distillation was tried too, and it widens coverage
 
-From the inventory in `agents/ideas/dec18-local-experiments.md` (PR 6). Training on Opus 5.5 answers (`distill-opus`, Dec 18) didn't
+From the inventory in `agents/ideas/dec18-local-experiments.md` (merged, PR 6). Training on Opus 5.5 answers (`distill-opus`, Dec 18) didn't
 raise Deep Cut+@1 over the control's 10.2% in any of four checkpoints (A at 100 steps: -1.2 [-4.9, 2.1]). But A at 100 steps
 reached a Deep Cut somewhere in 32 samples on 54 of 84 dev prompts, against the control's 40 (+16.7 points [4.8, 27.4]).
 
@@ -59,7 +59,7 @@ chooser on `distill_a_it100` instead of the control. Untested. Piece 1 therefore
 
 ## Piece 2 result: choosing buys acceptance, less so rarity
 
-From `agents/ideas/choice-signals.md` (PR 6), on dev-train prompts the sampled adapter never trained on:
+From `agents/ideas/choice-signals.md` (merged, PR 6), on dev-train prompts the sampled adapter never trained on:
 
 - **Coverage:** a Deep Cut or better is among 18% of prompts' first 3 distinct candidates, 36% at 8 and 52% at 16. These pool
   independent samples, so one long list may cover less. Piece 1 measures that.

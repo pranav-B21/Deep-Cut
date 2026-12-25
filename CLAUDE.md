@@ -51,7 +51,8 @@ Short version; sources, measurements and open questions are in `agents/krillion-
 pytest -q                                # matcher tests
 python scripts/evaluate.py --name NAME [--adapter adapters/X] [--style obscure] [--limit 32]
 python scripts/compare.py [NAME ...]
-python scripts/daily.py                  # answer new days, update results/daily/REPORT.md
+python scripts/daily.py [--review]       # answer new days (or review misses); see results/daily/view.html
+python scripts/daily_schedule.py install # on the Mac: run daily.py when the dataset has new data
 python scripts/audit_sample.py NAME      # then hand-label results/NAME.audit.jsonl
 ```
 

@@ -116,6 +116,14 @@ Measured on the local copy, Dec 17:
   use them as gem labels or train on them. Gem labels are finite: the 1,163 official gems above are all there will
   be in this dataset.
 
+Checked Dec 24 (Measured):
+- Prompts are real. All 21 prompts for Dec 10, 14 and 17 match PC Guide's daily articles. Of 966 prompts from Jul 16 to
+  Nov 30 in StruggleYang/krillion-dataset, 939 have the same text as ours once punctuation and case are ignored; the rest
+  look like rewordings, e.g. "a pet supply" vs "a supply or product meant for pets". Both datasets say they come from
+  the game's public reveal data, so this is not proof that the answers are right.
+- The source is one volunteer's unofficial scrape. It was last generated on Dec 18 at 07:36 UTC, while the game had
+  reached dive 162 (Dec 24). Some December prompts were captured after only a handful of submissions.
+
 Early sheets are partial, and the tier mix shifts with sheet size:
 
 | Month | Prompts | Median sheet size | Deep Cut | Rare | Schooler | Plankton | Too Clever | Gem |
