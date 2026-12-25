@@ -20,12 +20,13 @@ import numpy as np
 
 from krillion.data import ROOT
 from krillion.match import SheetMatcher, normalize
-from krillion.prompts import parse_final_list, parse_think
+from krillion.prompts import clean_output, parse_final_list, parse_think
 from scripts.dev_control import DEFAULT_MODEL, load_dev, summarize
 
 OUT = ROOT / "results" / "pick_best"
 SIZES = [3, 5, 8, 12, 16]
 SETTINGS = [f"list{n}" for n in SIZES] + ["think"]
+FOLLOW_UPS = ["subcat8", "subcat16"]  # only with --settings
 THINK_TOKENS = 400
 LIMIT_SECONDS = 20.0
 GATE_POINTS = 0.10
@@ -35,8 +36,14 @@ RETRIES = 5
 SAMPLES = {"base_7b": "k61_base84", "rft_dc_first": "rft_dc_first_it100_dev84"}
 
 
+def size(setting):
+    return int(setting.lstrip("abcdefghijklmnopqrstuvwxyz"))
+
+
 def max_tokens(setting):
-    return THINK_TOKENS if setting == "think" else max(80, 20 * int(setting[4:]))
+    if setting == "think":
+        return THINK_TOKENS
+    return max(80, (30 if setting.startswith("subcat") else 20) * size(setting))
 
 
 def distinct(answers):
@@ -53,7 +60,10 @@ def read_output(text, setting):
         candidates, submitted = parse_think(text)
         submitted = distinct(submitted)
         return submitted, distinct(submitted + [c[0] for c in candidates]), candidates
-    listed = distinct(parse_final_list(text))[:int(setting[4:])]
+    answers = parse_final_list(text)
+    if setting.startswith("subcat"):
+        answers = [a for a in (clean_output(line.split("|")[0]) for line in answers) if a]
+    listed = distinct(answers)[:size(setting)]
     return listed, listed, []
 
 
@@ -136,7 +146,7 @@ def sample_coverage(by_prompt, n):
     return summarize(rows)["c"]
 
 
-def generate_runs(models, out, limit):
+def generate_runs(models, settings, out, limit):
     from mlx_lm import load
 
     from krillion.generation import generate
@@ -144,7 +154,7 @@ def generate_runs(models, out, limit):
     keys, prompts, _ = load_dev(limit, 0)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     for model_name, adapter in models:
-        todo = [s for s in SETTINGS if not (out / f"{model_name}_{s}.outputs.jsonl").exists()]
+        todo = [s for s in settings if not (out / f"{model_name}_{s}.outputs.jsonl").exists()]
         if not todo:
             continue
         sha = None
@@ -157,7 +167,8 @@ def generate_runs(models, out, limit):
             cap, rows = max_tokens(setting), []
             for key, prompt in zip(keys, prompts, strict=True):
                 started = time.monotonic()
-                style = {"style": "think"} if setting == "think" else {"style": "list", "max_guesses": int(setting[4:])}
+                style = {"style": "think"} if setting == "think" else {
+                    "style": setting.rstrip("0123456789"), "max_guesses": size(setting)}
                 [[(text, _)]] = generate(model, tokenizer, [prompt], n=1, temp=0.0, max_tokens=cap, **style)
                 rows.append({
                     "key": key, "prompt": prompt, "text": text, "seconds": round(time.monotonic() - started, 3),
@@ -179,7 +190,7 @@ def load_runs(out):
     for path in sorted(out.glob("*.outputs.jsonl")):
         outputs = [json.loads(line) for line in path.read_text().splitlines()]
         runs[outputs[0]["model"], outputs[0]["setting"]] = outputs
-    return dict(sorted(runs.items(), key=lambda kv: (kv[0][0], SETTINGS.index(kv[0][1]))))
+    return dict(sorted(runs.items(), key=lambda kv: (kv[0][0], (SETTINGS + FOLLOW_UPS).index(kv[0][1]))))
 
 
 def pct(value, sign=False):
@@ -225,6 +236,13 @@ def report(runs, controls):
             f"| {pct(r['fit_precision'])} | {pct(r['fit_recall'])} | {pct(r['fit_base_rate'])} (n={r['fit_labeled']}) "
             f"| {pct(r.get('deepcut+@1_minus_list5'), True)} | {pct(r.get('valid@1_minus_list5'), True)} | {r['hit_token_cap']} |"
             for model, r in thinks.items()] + [""]
+    subcats = {run: r for run, r in runs.items() if "best_deepcut+_minus_same_size_list" in r}
+    if subcats:
+        lines += ["## One subcategory per answer, against the plain list of the same size", "",
+                  "| model | setting | best deepcut+ | first deepcut+ | first valid |", "|" + "---|" * 5]
+        lines += [f"| `{model}` | {setting} | " + " | ".join(
+            pct(r[f"{f}_minus_same_size_list"], True) for f in ("best_deepcut+", "deepcut+@1", "valid@1")) + " |"
+            for (model, setting), r in subcats.items()] + [""]
     return "\n".join(lines)
 
 
@@ -239,6 +257,10 @@ def score_runs(out, limit):
         rows[run] = {o["key"]: score_output(o["text"], run[1], sheets[o["key"]]) for o in outputs}
     for (model, setting), outputs in saved.items():
         summary = summarize_run(rows[model, setting], outputs, rows.get((model, "list5")))
+        same_size = rows.get((model, f"list{size(setting)}")) if setting.startswith("subcat") else None
+        if same_size:
+            for f in ("best_deepcut+", "deepcut+@1", "valid@1", "listed"):
+                summary[f"{f}_minus_same_size_list"] = difference(rows[model, setting], f, same_size, f)
         runs[model, setting] = summary | {f: outputs[0][f] for f in ("adapter", "adapter_sha256", "commit", "date")} | {
             "by_prompt": rows[model, setting]}
     controls = {}
@@ -258,15 +280,18 @@ def score_runs(out, limit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", action="append", default=[], metavar="NAME=ADAPTER", help="empty ADAPTER for the base model")
+    parser.add_argument("--settings", default=",".join(SETTINGS), help="comma-separated; also: " + ", ".join(FOLLOW_UPS))
     parser.add_argument("--limit", type=int, help="try a few prompts; writes to results/pick_best/smoke instead")
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
+    if unknown := set(args.settings.split(",")) - set(SETTINGS + FOLLOW_UPS):
+        parser.error(f"unknown settings: {unknown}")
     if not args.score_only and not args.model:
         parser.error("name at least one --model, or use --score-only")
     out = OUT / "smoke" if args.limit else OUT
     if not args.score_only:
         models = [spec.partition("=")[::2] for spec in args.model]
-        generate_runs(models, out, args.limit)
+        generate_runs(models, args.settings.split(","), out, args.limit)
     runs = score_runs(out, args.limit)
     slow = [f"{m}_{s}" for (m, s), r in runs.items() if r["max_seconds"] > LIMIT_SECONDS]
     if args.limit and slow:

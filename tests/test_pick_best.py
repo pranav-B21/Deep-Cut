@@ -90,3 +90,8 @@ def test_ratio_pools_over_prompts():
 def test_independent_sample_coverage():
     assert sample_coverage({"a": {"deepcut+@1": 1 / 32}}, 8)[0] == pytest.approx(8 / 32)
     assert sample_coverage({"a": {"deepcut+@1": 1.0}, "b": {"deepcut+@1": 0.0}}, 16)[0] == 0.5
+
+
+def test_subcategory_labels_are_not_part_of_the_answer():
+    row = score_output("<answer>\n- Serpent | wind\n- Theremin | electronic\n</answer>", "subcat8", SHEET)
+    assert (row["gem@1"], row["listed"], row["listed_valid"]) == (1, 2, 2)

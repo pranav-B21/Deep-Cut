@@ -32,4 +32,40 @@ settings each (lists of 3, 5, 8, 12 and 16, and think-then-pick with 6-8 candida
 | untouched 7B | 11.9 | 15.5 | 19.1 | 22.2 | 24.4 [16.4, 33.0] |
 | `rft_dc_first` | 20.0 | 26.9 | 34.3 | 41.3 | 46.5 [37.5, 55.6] |
 
-**Results** Not run yet: the models are only on the Mac.
+**Results, 2026-12-25** (`results/pick_best/REPORT.md`, commit `eae090a`; rescored from the saved outputs with the same numbers)
+
+`deepcut+`, % of 84 dev prompts:
+
+| | list-of-5 first answer | best of 5 | best of 8 | best of 16 | random from 16 | think, first answer |
+|---|---|---|---|---|---|---|
+| `rft_dc_first` | 13.1 | 26.2 | 31.0 | 33.3 | 8.4 | 9.5 |
+| untouched 7B | 8.3 | 21.4 | 21.4 | 31.0 | 5.0 | 6.0 |
+| `distill_a` | 11.9 | 21.4 | 22.6 | 22.6 | 7.1 | 1.2 |
+
+- **The gate passes.** `rft_dc_first` at 8: +17.9 [9.5, 26.2] over its list-of-5 first answer, slowest prompt 1.8 s. It also
+  passes at 5, 12 and 16. This is a perfect chooser's ceiling, not a forecast.
+- **Most of the gain is there by 8.** 5 to 8 adds +4.8 [1.2, 9.5]; 8 to 16 adds +2.4 [-2.4, 7.1], within noise, while validity per
+  answer falls from 62.5% to 57.4%. Asked for 16, it writes 11.3 distinct answers on average.
+- **The model's order is weak.** Its first answer beats a random pick from its list of 16 by +4.7 [-0.5, 10.5], within noise.
+- **Untrained thinking doesn't help.** It lists Deep Cuts on fewer prompts (16.7% for `rft_dc_first`) and submits no more of them
+  than answering directly (-3.6 [-10.7, 3.6]). When one was listed it picked it 8 times out of 14, which beats random
+  (+5.2 [1.0, 10.2] over all prompts) but rests on very few prompts.
+- **The written rule check is close to uninformative** for `rft_dc_first`: 75.7% of `fits: yes` candidates are on the sheet,
+  against 74.1% of all candidates.
+- **For the untouched 7B, thinking is safer:** `valid@1` +23.8 [10.7, 36.9], with no gain in Deep Cuts.
+- **`distill_a` adds no coverage in one list** (it repeats itself and writes 6.6 answers when asked for 16), and it loops on the
+  think prompt: 64 of 84 outputs hit the token cap. Its wider coverage appears only across separate samples.
+- One list of 8 holds about as many Deep Cuts as 8 separate samples (31.0% against 34.3%); at 16 the list falls behind
+  (33.3% against 46.5%). Different temperatures, not a paired test.
+
+**Limits** No 40-miss audit was done, so off-sheet answers aren't split into invented, wrong and alias. Three models and six
+settings were tried on 84 prompts, so don't read small differences between them.
+
+**Follow-up, set before running** Does asking for a different subcategory per answer (wording from `krill-explore`) widen the
+list? `rft_dc_first`, sizes 8 and 16, same decoding, paired against the plain list of the same size. **Expected:** more distinct
+answers and a few points more coverage, with lower validity. **Adopt** it for generating candidates only if best `deepcut+`
+is higher with a paired interval excluding 0. About 10 minutes on the Mac:
+
+```bash
+bash scripts/run_pick_best_subcat.sh
+```

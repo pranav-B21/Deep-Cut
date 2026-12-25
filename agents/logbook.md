@@ -1068,3 +1068,12 @@ Hypothesis, method and gate are in the idea note. Added the `think` prompt and `
 `scripts/run_pick_best.sh`. **Checks:** 150 tests pass, and the script ran end to end on 4 prompts with a tiny random model.
 **Not run with the 7B or any adapter.** From committed samples, 8 independent `rft_dc_first` answers include a Deep Cut on 34.3% of
 dev prompts and 16 on 46.5%. **Next:** run it on the Mac.
+
+### 2026-12-25 · Result · list size and think-then-pick on dev (piece 1)
+
+**The gate passes; the untrained prompt doesn't choose better.** 84 dev prompts, greedy, three models, six settings
+(`results/pick_best/REPORT.md`). For `rft_dc_first` the best of 8 listed answers is a Deep Cut or better on 31.0% of prompts against
+13.1% for its list-of-5 first answer (+17.9 [9.5, 26.2]). Going to 16 adds +2.4 [-2.4, 7.1], within noise. A random pick
+from the list gets about 8%. Think-then-pick scored -3.6 [-10.7, 3.6] on Deep Cut+@1 against the list of 5, and its written rule
+check barely separates accepted from rejected candidates. `distill_a_it100` adds no coverage within one list. No miss audit
+was done. **Next:** a subcategory prompt at sizes 8 and 16 on `rft_dc_first`, then the plan's training pieces with 8 candidates.
