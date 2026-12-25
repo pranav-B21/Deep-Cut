@@ -12,6 +12,7 @@ import argparse
 import json
 import random
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 
@@ -122,7 +123,9 @@ def main():
     ap.add_argument("pool")
     ap.add_argument("--name", required=True)
     ap.add_argument("--min-sheet", type=int, default=1000)
-    ap.add_argument("--trained-on", help="JSONL the sampled adapter was trained on; adds a split by seen prompt")
+    ap.add_argument("--trained-on", help="JSONL the sampled adapter was trained on, for --subset")
+    ap.add_argument("--subset", choices=["all", "trained", "unseen"], default="all",
+                    help="only prompts the sampled adapter did, or did not, train on")
     ap.add_argument("--audit", type=int, default=0, help="write this many misses, stratified by frequency, locally")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -133,6 +136,10 @@ def main():
     prompts = [read_prompt(json.loads(line)) for line in open(args.pool)]
     if not {p["key"] for p in prompts} <= allowed:
         raise SystemExit("pool holds prompts outside dev-train")
+    if args.subset != "all":
+        seen = [m["content"] for line in open(args.trained_on) for m in json.loads(line)["messages"]
+                if m["role"] == "user"]
+        prompts = [p for p in prompts if any(p["prompt"] in s for s in seen) == (args.subset == "trained")]
     rng = np.random.default_rng(args.seed)
     keys = sorted(p["key"] for p in prompts)
     random.Random(args.seed).shuffle(keys)
@@ -146,7 +153,7 @@ def main():
     valid_big = [r for r in valid if r["key"] in big]
     y_ok = np.array([r["score"] > 0 for r in on_big], float)
     y_dc = np.array([r["score"] >= DEEP_CUT for r in valid], float)
-    report = {"pool": args.pool, "prompts": len(prompts), "big_prompts": len(big), "min_sheet": args.min_sheet,
+    report = {"pool": Path(args.pool).name, "prompts": len(prompts), "big_prompts": len(big), "min_sheet": args.min_sheet, "subset": args.subset,
               "counts": {"candidates": len(rows), "accepted_all_sheets": len(valid), "big_candidates": len(on_big),
                          "big_accepted": len(valid_big), "big_missing": len(on_big) - len(valid_big),
                          "tiers_all": dict(Counter(r["score"] for r in valid)),
@@ -182,11 +189,12 @@ def main():
     ok = np.array([r["score"] > 0 for r in big_items], float)
     val_items = [r for r in items if r["score"] > 0]
     dc = np.array([r["score"] >= DEEP_CUT for r in val_items], float)
+    common = float(np.mean([r["score"] for r in valid if r["score"] < DEEP_CUT]))  # points of an accepted common answer
     for tag, feats in {"all": NUMERIC, "one_list": ["position", "zipf", "tokens", "chars"]}.items():
         p_ok = cross_validate(big_items, ok, big_items, feats, fold)
         p_dc = cross_validate(val_items, dc, big_items, feats, fold)
         for r, a, b in zip(big_items, p_ok, p_dc):
-            r[f"ok_{tag}"], r[f"value_{tag}"] = a, a * (50 + 35 * b)  # accepted-but-common is worth ~50 on average
+            r[f"ok_{tag}"], r[f"value_{tag}"] = a, a * (common + (DEEP_CUT - common) * b)
     lists = {}
     for r in big_items:
         lists.setdefault((r["key"], r["list"]), []).append(r)
@@ -243,16 +251,6 @@ def main():
     report["after_a_miss_vs_own_order"] = {
         r: {n: ci([np.mean([g[j] for g in v[k]]) - np.mean([g[j] for g in fallback["own order"][k]]) for k in sorted(v)],
                   rng) for j, n in enumerate(names)} for r, v in fallback.items() if r != "own order"}
-
-    if args.trained_on:
-        seen = {m["content"] for line in open(args.trained_on) for m in json.loads(line)["messages"] if m["role"] == "user"}
-        by_prompt = {p["key"]: any(p["prompt"] in s for s in seen) for p in prompts}
-        report["auc_accepted_freq_by_seen"] = {}
-        for flag in (True, False):
-            sel = [i for i, r in enumerate(on_big) if by_prompt[r["key"]] == flag]
-            report["auc_accepted_freq_by_seen"]["trained" if flag else "unseen"] = {
-                "prompts": len({on_big[i]["key"] for i in sel}),
-                "auc": ci(prompt_aucs([on_big[i] for i in sel], [on_big[i]["freq"] for i in sel], y_ok[sel]), rng)}
 
     out_path.write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))

@@ -1,5 +1,6 @@
 import numpy as np
 
+from scripts.choice_followup import parse_draw
 from scripts.choice_signals import auc, cross_validate, group_key, read_prompt, signals
 
 
@@ -42,3 +43,11 @@ def test_cross_validation_never_trains_on_the_scored_prompt():
     y = np.array([0, 1, 1, 0], float)
     s = cross_validate(rows, y, rows, ["freq"], {"a": 0, "b": 1})
     assert s[0] > s[1] and s[3] > s[2]
+
+
+def test_parse_draw_reads_candidates_choice_and_checks():
+    text = "<think>\nCandidates: Loquat | Kiwi | kiwi\nChecks: deep | valid | valid\n</think>\n<answer>Loquat</answer>"
+    cands, pick, checks = parse_draw(text)
+    assert list(cands) == ["loquat", "kiwi"] and pick == "loquat"
+    assert checks[0] == ("Loquat", "deep")
+    assert parse_draw("no notes")[0] == {}
