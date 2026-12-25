@@ -1020,7 +1020,9 @@ schedule it.
 ### 2026-12-24 · Result · first daily run, with spelling matches checked by hand
 
 The human ran `scripts/daily.py` on the Mac: 111 prompts, Dec 1-18, three models, greedy. Hand-checked all 144 distinct
-misses; 32 were the sheet's answer in other words and now count (`data/daily_aliases.json`). uncommon@1: 7B 23.4%,
+misses; 32 were the sheet's answer in other words and now count (`data/daily_reviews.json`). uncommon@1: 7B 23.4%,
 champion 25.2%, `rft_dc_first` 36.0% (+12.6 [+0.0, +23.8] vs the 7B, borderline), average player submission 36.9%.
-found@1: 61.3%, 69.4%, 63.1%. Details and limits in [ideas/daily-tracking.md](ideas/daily-tracking.md). **Next:** more
-days, and an audit of how many remaining misses break the prompt's rule.
+found@1: 61.3%, 69.4%, 63.1%. The other misses are labeled too: 22 of `rft_dc_first`'s 41 break the prompt and 4 are
+invented. Details and limits in [ideas/daily-tracking.md](ideas/daily-tracking.md). **Next:** more
+days, and training on following the prompt's rules. Also added: `results/daily/view.html`, `--review` and an hourly launchd
+check (`scripts/daily_schedule.py`, not yet tried on a Mac).

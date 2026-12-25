@@ -4,7 +4,7 @@ Newest day in the data: 2026-12-18. 126 prompts since Dec 1, of which 3 are left
 
 `found@1`: the first answer is one players also gave (absent means unknown, not invented). `uncommon@1`: found, and under 0.5% of submissions. Neither is comparable with `valid@1` or `deepcut+@1` on dev, val or test. Differences are paired on the same prompts; 95% CIs resample days and need 5 days. An interval that includes 0 is noise.
 
-Unmatched answers not yet checked for other spellings: 0 (each scores a model low if it's really a match; see `data/daily_aliases.json`).
+Unmatched answers not yet checked for other spellings: 0 (each scores a model low if it's really a match; see `data/daily_reviews.json`).
 
 ## found@1 (%)
 

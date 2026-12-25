@@ -1,10 +1,14 @@
 import gzip
 import json
+import plistlib
 
 import pytest
 
 from krillion.daily import DailyPrompt, compare, day_bootstrap, load_daily, player_uncommon, score_answer, score_rows
-from scripts.daily import fingerprint, pending, render
+from krillion.daily_view import render_page
+from scripts import daily
+from scripts.daily import fingerprint, pending, render, review
+from scripts.daily_schedule import job
 
 DECODING = {"style": "list", "temp": 0.0, "max_tokens": 80}
 
@@ -38,8 +42,9 @@ def test_score_uses_submission_share_and_unknown_is_not_found():
     assert score_answer(p, "nope") == {"found@1": 0, "uncommon@1": 0, "share": None}
 
 
-def test_alias_uses_the_sheet_spelling_and_null_stays_unmatched():
-    p = DailyPrompt("2026-12-01#1", "p", {"Fennec": 990, "Zuko": 3}, aliases={"Fennec fox": "Fennec", "Desert dog": None})
+def test_review_match_counts_and_label_stays_unmatched():
+    p = DailyPrompt("2026-12-01#1", "p", {"Fennec": 990, "Zuko": 3}, reviews={"Fennec fox": {"match": "Fennec"},
+                                                                                 "Desert dog": {"label": "I"}})
     assert score_answer(p, "Fennec fox") == {"found@1": 1, "uncommon@1": 0, "share": 990 / 993}
     assert score_answer(p, "Desert dog")["found@1"] == score_answer(p, "Prince Zuko")["found@1"] == 0
     assert player_uncommon(p) == 3 / 993
@@ -90,3 +95,44 @@ def test_report_leaves_out_excluded_prompts():
     scores = score_rows(rows, prompts)
     assert list(scores["base"]) == ["2026-12-01#1"]
     assert "| `base` | 1 | 1 | 100.0 (no CI yet) | - |" in render(scores, prompts, "base", DECODING)
+
+
+def test_review_saves_matches_and_labels_and_skips(tmp_path):
+    path = tmp_path / "r.json"
+    path.write_text("{}")
+    key = "2026-12-01#1"
+    prompts = {key: DailyPrompt(key, "Name a dog", {"Fennec": 9, "Husky": 5})}
+    replies = iter(["9", "1", "w", ""])
+    review([(key, "Fennec fox"), (key, "Bilberry"), (key, "Skipped")], prompts, path, lambda _: next(replies))
+    assert json.loads(path.read_text()) == {key: {"Fennec fox": {"match": "Fennec"}, "Bilberry": {"label": "W"}}}
+    assert score_answer(prompts[key], "Fennec fox")["found@1"] == 1
+
+
+def test_page_escapes_text_and_flags_unreviewed_answers():
+    key = "2026-12-01#1"
+    prompts = {key: DailyPrompt(key, "Name <b>", {"Fennec": 990, "Zuko": 1}, reviews={"Bad": {"label": "I"}})}
+    rows = [{"name": n, "key": key, "answer": a} for n, a in [("a", "<script>x"), ("b", "Bad"), ("c", "zuko")]]
+    page = render_page(rows, score_rows(rows, prompts), prompts)
+    assert "<script>x" not in page and "Name &lt;b&gt;" in page
+    assert all(f"data-v='{kind}'" in page for kind in ("todo", "miss-I", "rare"))
+
+
+def test_scheduled_run_does_nothing_without_new_data(tmp_path, monkeypatch, capsys):
+    source, config = tmp_path / "source", tmp_path / "config.json"
+    source.write_text("data")
+    config.write_text('{"decoding": {}, "models": {}}')
+    monkeypatch.setattr(daily, "SOURCE", source)
+    monkeypatch.setattr(daily, "DONE", tmp_path / "last_run")
+    monkeypatch.setattr(daily, "refresh", lambda: None)
+    monkeypatch.setattr(daily, "busy", lambda: None)
+    monkeypatch.setattr("sys.argv", ["daily.py", "--scheduled", "--config", str(config)])
+    daily.DONE.write_text(daily.run_token(config))
+    daily.main()
+    assert "Nothing new" in capsys.readouterr().out
+    config.write_text('{"decoding": {}, "models": {"new": 1}}')
+    assert daily.DONE.read_text() != daily.run_token(config)
+
+
+def test_launchd_job_is_a_valid_plist(tmp_path):
+    spec = plistlib.loads(plistlib.dumps(job(tmp_path, tmp_path / "python", tmp_path / "log")))
+    assert spec["StartInterval"] == 3600 and spec["ProgramArguments"][-1] == "--scheduled"

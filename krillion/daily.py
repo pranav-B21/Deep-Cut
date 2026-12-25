@@ -3,8 +3,8 @@
 From 2026-12-01 the dataset has no official sheets, only the answers players submitted and how often. So:
   found@1     the model's first answer is one players also gave. An absent answer is unknown, not invalid.
   uncommon@1  found, and given in under 0.5% of that prompt's submissions.
-Misses that are the same answer in other words ("Fennec fox" for "Fennec") count through data/daily_aliases.json, where
-every hand-checked miss maps to the sheet's spelling, or to null if it has none.
+Misses that are the same answer in other words ("Fennec fox" for "Fennec") count through data/daily_reviews.json,
+where every reviewed miss has either the sheet's spelling ("match") or a LABELS code ("label").
 These are not GOAL.md's valid@1 and deepcut+@1, and nothing here is a gem metric.
 """
 
@@ -14,6 +14,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 import numpy as np
+from rapidfuzz import fuzz, process
 
 from krillion.match import SheetMatcher, normalize
 
@@ -23,6 +24,7 @@ UNCOMMON_SHARE = 0.005
 MAX_OVERLAP = 0.5  # same near-duplicate rule as data.make_splits
 MIN_CI_DAYS = 5
 METRICS = ("found@1", "uncommon@1")
+LABELS = {"R": "real, fits", "W": "breaks the prompt", "I": "invented", "F": "bad format", "U": "unsure"}
 
 
 @dataclass
@@ -31,14 +33,14 @@ class DailyPrompt:
     prompt: str
     counts: dict[str, int]
     excluded: str | None = None
-    aliases: dict[str, str | None] = field(default_factory=dict)
+    reviews: dict[str, dict] = field(default_factory=dict)
 
     @property
     def date(self):
         return self.key.split("#")[0]
 
 
-def load_daily(path, train_keys, aliases=None):
+def load_daily(path, train_keys, reviews=None):
     """Daily prompts from FIRST_DAY on, with thin or train-overlapping ones marked excluded."""
     train_keys = set(train_keys)
     train = defaultdict(set)
@@ -52,7 +54,7 @@ def load_daily(path, train_keys, aliases=None):
             if key in train_keys:
                 train[key].add(normalize(r["answer"]))
             elif r["game_id"] >= FIRST_DAY and r.get("source") == "popularity":
-                p = prompts.setdefault(key, DailyPrompt(key, r["prompt"], {}, aliases=(aliases or {}).get(key, {})))
+                p = prompts.setdefault(key, DailyPrompt(key, r["prompt"], {}, reviews=(reviews or {}).get(key, {})))
                 p.counts[r["answer"]] = r["observed_count"]
     if set(train) != train_keys:
         raise ValueError("The dataset is missing training sheets, so overlap can't be checked")
@@ -69,11 +71,24 @@ def score_answer(prompt, answer):
     # SheetMatcher keeps the higher "score" when two spellings normalize alike; the count serves as the score.
     matcher = SheetMatcher({a: ("", n) for a, n in prompt.counts.items()})
     hit = matcher.lookup(answer, mode="semi_strict")
-    if hit is None and prompt.aliases.get(answer):
-        hit = matcher.lookup(prompt.aliases[answer], mode="strict")
+    match = prompt.reviews.get(answer, {}).get("match")
+    if hit is None and match:
+        hit = matcher.lookup(match, mode="strict")
     share = hit[2] / sum(prompt.counts.values()) if hit else None
     return {"found@1": float(hit is not None), "uncommon@1": float(hit is not None and share < UNCOMMON_SHARE),
             "share": share}
+
+
+def suggestions(prompt, answer, limit=5):
+    """Player answers spelled most like this one, for reviewing a miss."""
+    names = {a: normalize(a) for a in prompt.counts}
+    guess = normalize(answer)
+    close = process.extract(guess, names, scorer=fuzz.ratio, limit=limit)
+    inside = process.extract(guess, {a: n for a, n in names.items() if len(n) > 3}, scorer=fuzz.token_set_ratio,
+                             limit=limit, score_cutoff=85)
+    best = {a: s for _, s, a in close}
+    best.update({a: s for _, s, a in inside})
+    return sorted(best, key=lambda a: (-best[a], -prompt.counts[a]))[:limit]
 
 
 def player_uncommon(prompt):
