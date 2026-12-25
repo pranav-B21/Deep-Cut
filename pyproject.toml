@@ -10,6 +10,9 @@ dependencies = [
     "wordfreq",
 ]
 
+[project.optional-dependencies]
+cuda = ["mlx[cuda13]>=0.32.5,<0.33"]  # NVIDIA GPU on Linux; on a Mac, mlx-lm brings the Apple build itself
+
 [tool.setuptools]
 packages = ["krillion"]
 
