@@ -1027,6 +1027,18 @@ invented. Details and limits in [ideas/daily-tracking.md](ideas/daily-tracking.m
 days, and training on following the prompt's rules. Also added: `results/daily/view.html`, `--review` and an hourly launchd
 check (`scripts/daily_schedule.py`, not yet tried on a Mac).
 
+## 2026-12-25 · Claude Code · [Pick the best answer](plans/pick-best-answer.md), master plan · branch `claude/project-thread-8tpdod`
+
+The human asked for a model that weighs several candidates, submits the rarest one that fits, and learns from misses.
+Rescoring the saved daily lists (111 prompts, Dec 1-18, diagnosis only): `rft_dc_first` is uncommon and accepted on
+36.0% of first answers, 50.5% at its first accepted answer, and 65.8% with a perfect choice from its own 5. **Conclusion:**
+the model often lists a better answer than it submits, so choosing is worth training. No model was run. **Next:**
+repeat on dev with an untrained think-then-pick prompt, and study which signals predict acceptance and rarity.
+
+**Update, same day.** The signal-study thread found that a first version was already trained on Dec 18 (`pick_v1`,
+uncommitted on the Mac): list-3-then-pick was -0.2 [-2.4, 1.8] on Deep Cut+@1 against answering directly, and only 15.4% of
+its lists held a Deep Cut. The plan now asks first whether wider lists hold more Deep Cuts.
+
 ## 2026-12-25 · Claude Code · [What predicts accepted and rare answers](ideas/choice-signals.md) · branch `claude/project-thread-z0e1k9`
 
 Piece 2 of the pick-best-answer plan. **Question:** among the model's own candidates, do sample frequency, list position
