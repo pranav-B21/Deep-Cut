@@ -103,10 +103,11 @@ def main():
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--adapter")
     parser.add_argument("--split", default="dev", choices=["dev", "val", "test"])
-    parser.add_argument("--style", default="list", choices=["list", "gem", "obscure", "plain"])
+    parser.add_argument("--style", default="list", choices=["list", "gem", "obscure", "plain", "pick"])
     parser.add_argument("--max-tokens", type=int, default=80)
     parser.add_argument("--samples", type=int, help="Samples per prompt (default: 1 if temp==0 else 32)")
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--save-raw", action="store_true", help="Save every output to results/NAME.outputs.jsonl")
     parser.add_argument("--thinking", action="store_true")
     parser.add_argument("--against")
     parser.add_argument("--limit", type=int)
@@ -149,6 +150,7 @@ def main():
     started = time.monotonic()
     rows = {}
     all_misses = []
+    raw = []
     batch_latencies = []
     size = max(1, args.batch_size // samples)
     for pos in range(0, len(keys), size):
@@ -164,6 +166,7 @@ def main():
             if len(batch) != samples:
                 raise ValueError("Incomplete generation batch")
             texts = [text for text, _ in batch]
+            raw.append({"key": k, "prompt": p_text, "texts": texts})
             rows[k] = score(texts, sheets[k], style=args.style)
             matcher = SheetMatcher(sheets[k])
             for draw_i, text in enumerate(texts):
@@ -213,6 +216,9 @@ def main():
         run["audit_misses_count"] = len(sample_misses)
 
     path.parent.mkdir(parents=True, exist_ok=True)
+    if args.save_raw:
+        with (ROOT / "results" / f"{args.name}.outputs.jsonl").open("w") as stream:
+            stream.writelines(json.dumps(r) + "\n" for r in raw)
     with path.open("x") as stream:
         json.dump(dict(run, by_prompt=rows), stream, indent=2)
     with (ROOT / "results/LEDGER.jsonl").open("a") as stream:

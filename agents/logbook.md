@@ -1068,3 +1068,11 @@ Hypothesis, method and gate are in the idea note. Added the `think` prompt and `
 `scripts/run_pick_best.sh`. **Checks:** 150 tests pass, and the script ran end to end on 4 prompts with a tiny random model.
 **Not run with the 7B or any adapter.** From committed samples, 8 independent `rft_dc_first` answers include a Deep Cut on 34.3% of
 dev prompts and 16 on 46.5%. **Next:** run it on the Mac.
+
+## 2026-12-25 · Claude Code · [Pick from its own list of 8](ideas/pick-from-list.md) · branch `claude/project-thread-ivpseu`
+
+Pieces 3 and 4 of the pick-best-answer plan. Hypothesis, method and decision rule are in the idea note, written before any
+training. Added `scripts/prepare_pick.py` (halves, then matched Direct and Pick examples from lists on unseen prompts),
+`scripts/score_pick.py` (gate 4), `scripts/run_pick8.sh`, the `pick` prompt, and list-size and key options in `sample_pool.py`.
+**Checks:** tests pass, and the runner completed at smoke size with a tiny random model on made-up sheets. **Not run with the 7B.**
+**Next:** smoke, then the full run on the Mac, about 3 hours of GPU time.
