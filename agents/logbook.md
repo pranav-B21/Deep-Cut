@@ -1083,3 +1083,11 @@ was done. **Next:** a subcategory prompt at sizes 8 and 16 on `rft_dc_first`, th
 `rft_dc_first`, one subcategory per answer, dev: best `deepcut+` -1.2 [-6.0, 3.6] at size 8 and -2.4 [-9.5, 4.8] at 16 against
 plain lists. The adapter ignored the instruction on all but one prompt, so the idea itself is untested. **Next:** plain lists of
 8 from `rft_dc_first` as the candidates for the plan's training pieces.
+
+## 2026-12-25 · Claude Code · [Pick from its own list of 8](ideas/pick-from-list.md) · branch `claude/project-thread-ivpseu`
+
+Pieces 3 and 4 of the pick-best-answer plan. Hypothesis, method and decision rule are in the idea note, written before any
+training. Added `scripts/prepare_pick.py` (halves, then matched Direct and Pick examples from lists on unseen prompts),
+`scripts/score_pick.py` (gate 4), `scripts/run_pick8.sh`, the `pick` prompt, and list-size and key options in `sample_pool.py`.
+**Checks:** tests pass, and the runner completed at smoke size with a tiny random model on made-up sheets. **Not run with the 7B.**
+**Next:** smoke, then the full run on the Mac, about 3 hours of GPU time.

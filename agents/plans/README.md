@@ -30,7 +30,7 @@ said, while `scripts/dev_control.py` uses `semi_strict`. Numbers from the two sc
 | Deep-Cut-first RFT (was gem-weighted RFT, `GOAL.md` item 4) | [rejection-sampling.md](rejection-sampling.md) | The `rft_clean657` control and the human's review (Checkpoint 1) | Wave 2. Built from the control's own samples, weighted to Sep+ sheets |
 | DPO, own valid over own invented | [preference-tuning.md](preference-tuning.md) | Control and Checkpoint 1 | Wave 2. Pairs not built yet. "Invented" = absent from a sheet with ≥ 1,000 answers and not on Wikipedia |
 | Wikipedia-augmented training data (`codex/wiki-training`) | `agents/ideas/wiki-training.md` on that branch | Control and Checkpoint 1 | Built, never trained: 879 augmented rows vs a 561-row control set; 177 of 218 mapped train prompts gained a verified high-tier answer. Wave 2 rebases it onto the control's samples |
-| Pick the best answer: brainstorm, check, choose, recover from a miss | [pick-best-answer.md](pick-best-answer.md) | Pieces 1 and 2 (dev measurement, signal study) | Master plan, Dec 25, at the human's request. Extends reasoning traces |
+| Pick the best answer: brainstorm, check, choose, recover from a miss | [pick-best-answer.md](pick-best-answer.md) | Piece 3 (training examples) | Master plan, Dec 25, at the human's request. Extends reasoning traces |
 | Reasoning traces (`GOAL.md` item 5) | [reasoning-traces.md](reasoning-traces.md) | The human (the feasibility gate failed) | New plan, Dec 13. Idea note: [ideas/reasoning.md](../ideas/reasoning.md) |
 
 ## Paused or stopped
