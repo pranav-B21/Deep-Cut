@@ -48,6 +48,15 @@ the first is scored. Rescoring all 5 on the 111 prompts of Dec 1-18:
 Earlier tries at choosing (E, rare-DC) changed which answer came first in *training* and left Deep Cut+@1 at 10-12%.
 The untested part is letting the model see its own candidates before it commits.
 
+## Distillation was tried too, and it widens coverage
+
+From the inventory in `agents/ideas/dec18-local-experiments.md` (PR 6). Training on Opus 5.5 answers (`distill-opus`, Dec 18) didn't
+raise Deep Cut+@1 over the control's 10.2% in any of four checkpoints (A at 100 steps: -1.2 [-4.9, 2.1]). But A at 100 steps
+reached a Deep Cut somewhere in 32 samples on 54 of 84 dev prompts, against the control's 40 (+16.7 points [4.8, 27.4]).
+
+It knows more and still says the common thing first, which is the gap choosing is meant to close. **Leading hypothesis:** build the
+chooser on `distill_a_it100` instead of the control. Untested. Piece 1 therefore measures its long lists as well.
+
 ## Piece 2 result: choosing buys acceptance, less so rarity
 
 From `agents/ideas/choice-signals.md` (PR 6), on dev-train prompts the sampled adapter never trained on:
@@ -138,7 +147,7 @@ Daily tracking, its data source and its schedule belong to the daily-tracking th
 
 | After | Continue if | Otherwise |
 |---|---|---|
-| 1 | On dev, at some list size that fits in 20 s, the best listed answer beats the first by at least 10 points of `deepcut+` (`pick_v1` with 3 candidates: about 6) | The limit is knowledge, not choosing: move to distillation |
+| 1 | On dev, at some list size that fits in 20 s, the best listed answer beats the first by at least 10 points of `deepcut+` (`pick_v1` with 3 candidates: about 6) | The limit is getting candidates into one list. Try the unrun `krill-explore` prompts; don't repeat plain distillation, which has failed on the first answer |
 | 2 | Some signal beats chance at predicting acceptance among the model's own candidates | Train on sheet labels alone and drop the fallback order rule |
 | 4 | The trace model beats the direct-answer control on `deepcut+@1`, paired CI excluding 0, `valid@1` at most 2 points lower | If only retries improve, keep the fallback order without the trace. If coverage is fine but pick accuracy is near random, stop and report |
 
