@@ -11,6 +11,7 @@ results/*.jsonl
 !results/LEDGER.jsonl
 results/*.log
 results/smoke_*.summary.json
+results/pick_best/smoke/
 .claude/
 .worktrees/
 releases/

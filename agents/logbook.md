@@ -1061,3 +1061,10 @@ rest. Only 24 unseen prompts have sheets of 1,000+ answers. Off-sheet labels are
 
 **Inventory** Eight Dec 18 experiments were only on the Mac. Finished: distillation from Opus (no Deep Cut+@1 gain, wider
 coverage), `pick_v1`, and a min-p grid. Five were never trained or scored: [table](ideas/dec18-local-experiments.md).
+
+## 2026-12-25 · Claude Code · [List size and think-then-pick on dev](ideas/pick-best-coverage.md) · branch `claude/project-thread-sk9h60`
+
+Hypothesis, method and gate are in the idea note. Added the `think` prompt and `parse_think`, `scripts/pick_best.py` and
+`scripts/run_pick_best.sh`. **Checks:** 150 tests pass, and the script ran end to end on 4 prompts with a tiny random model.
+**Not run with the 7B or any adapter.** From committed samples, 8 independent `rft_dc_first` answers include a Deep Cut on 34.3% of
+dev prompts and 16 on 46.5%. **Next:** run it on the Mac.
