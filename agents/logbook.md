@@ -1016,3 +1016,10 @@ and known answers scored as expected over all 111 prompts (most common answer: f
 
 **Next** Run `python scripts/daily.py` on the Mac, which answers all 111 prompts for the three tracked models, then
 schedule it.
+
+## 2026-12-25 · Claude Code · [List size and think-then-pick on dev](ideas/pick-best-coverage.md) · branch `claude/project-thread-sk9h60`
+
+Hypothesis, method and gate are in the idea note. Added the `think` prompt and `parse_think`, `scripts/pick_best.py` and
+`scripts/run_pick_best.sh`. **Checks:** 150 tests pass, and the script ran end to end on 4 prompts with a tiny random model.
+**Not run with the 7B or any adapter.** From committed samples, 8 independent `rft_dc_first` answers include a Deep Cut on 34.3% of
+dev prompts and 16 on 46.5%. **Next:** run it on the Mac.

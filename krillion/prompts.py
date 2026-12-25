@@ -63,3 +63,47 @@ def parse_final_list(text: str) -> list[str]:
 
 
 STYLES["list"] = list_messages("")[0]["content"]
+
+# Think-then-pick (agents/plans/pick-best-answer.md). The worked example is a dev-train prompt (2026-10-10#1), never dev.
+THINK_SYSTEM = """You are playing Krillion, where rare answers score more and wrong answers score nothing.
+First think inside <think> tags: state the rule, then list 6 to 8 different real candidates. For each, say whether it fits the rule (yes or no) and whether it is common, uncommon or rare.
+Then submit 3 answers inside <answer> tags, one per line: first the rarest candidate that fits, then a surer one, then the surest.
+
+Example for the prompt "Name a musical instrument":
+<think>
+Rule: a real instrument that is played to make music
+Candidates:
+- Violin | fits: yes | common
+- Metronome | fits: no | uncommon
+- Theremin | fits: yes | uncommon
+- Nyckelharpa | fits: yes | rare
+- Music stand | fits: no | common
+- Bagpipes | fits: yes | common
+</think>
+<answer>
+Nyckelharpa
+Theremin
+Violin
+</answer>"""
+STYLES["think"] = THINK_SYSTEM
+
+_CANDIDATE = re.compile(r"^(.+?)\s*\|\s*(?:fits\s*:?\s*)?(yes|no)\b(?:\s*\|\s*(common|uncommon|rare)\b)?", re.I)
+
+
+def parse_think(text: str) -> tuple[list[tuple[str, bool, str | None]], list[str]]:
+    """(candidates as (answer, fits, rarity), submitted answers) from one think-then-pick output.
+
+    Only text after </think> can be a submission. An unclosed <think> submits nothing, even if an <answer> follows,
+    and neither does output with no <think> and no <answer>, so candidate lines are never read as the submission.
+    """
+    parts = re.split(r"</think\s*>", text, flags=re.I)
+    trace = "\n".join(parts[:-1]) if len(parts) > 1 else re.split(r"<answer\s*>", text, flags=re.I)[0]
+    candidates = []
+    for line in trace.splitlines():
+        found = _CANDIDATE.match(re.sub(r"^\s*(?:[-*•+]\s+|\d+[.)]\s+)", "", line))
+        if found and (answer := clean_output(found[1])):
+            candidates.append((answer, found[2].lower() == "yes", found[3].lower() if found[3] else None))
+    if len(parts) == 1 and not re.search(r"<answer\s*>", text, flags=re.I):
+        return candidates, []
+    submitted = (clean_output(line.split("|")[0]) for line in parse_final_list(text))
+    return candidates, [answer for answer in submitted if answer]
