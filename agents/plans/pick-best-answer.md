@@ -147,7 +147,7 @@ Daily tracking, its data source and its schedule belong to the daily-tracking th
 
 | After | Continue if | Otherwise |
 |---|---|---|
-| 1 | On dev, at some list size that fits in 20 s, the best listed answer beats the first by at least 10 points of `deepcut+` (`pick_v1` with 3 candidates: about 6) | The limit is getting candidates into one list. Try the unrun `krill-explore` prompts; don't repeat plain distillation, which has failed on the first answer |
+| 1 | On dev, at some list size that fits in 20 s, the best listed answer beats the same model's first answer in today's list-of-5 format by at least 10 points of `deepcut+`. A fixed reference, because a longer list can weaken its own first answer (`pick_v1` with 3 candidates: about 6) | The limit is getting candidates into one list. Try the unrun `krill-explore` prompts; don't repeat plain distillation, which has failed on the first answer |
 | 2 | Some signal beats chance at predicting acceptance among the model's own candidates | Train on sheet labels alone and drop the fallback order rule |
 | 4 | The trace model beats the direct-answer control on `deepcut+@1`, paired CI excluding 0, `valid@1` at most 2 points lower | If only retries improve, keep the fallback order without the trace. If coverage is fine but pick accuracy is near random, stop and report |
 
