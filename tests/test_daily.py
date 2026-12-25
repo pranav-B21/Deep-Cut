@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from krillion.daily import DailyPrompt, compare, day_bootstrap, load_daily, score_answer, score_rows
+from krillion.daily import DailyPrompt, compare, day_bootstrap, load_daily, player_uncommon, score_answer, score_rows
 from scripts.daily import fingerprint, pending, render
 
 DECODING = {"style": "list", "temp": 0.0, "max_tokens": 80}
@@ -36,6 +36,13 @@ def test_score_uses_submission_share_and_unknown_is_not_found():
     assert score_answer(p, "common")["uncommon@1"] == 0
     assert score_answer(p, "the rare ones") == {"found@1": 1, "uncommon@1": 1, "share": 3 / 10003}
     assert score_answer(p, "nope") == {"found@1": 0, "uncommon@1": 0, "share": None}
+
+
+def test_alias_uses_the_sheet_spelling_and_null_stays_unmatched():
+    p = DailyPrompt("2026-12-01#1", "p", {"Fennec": 990, "Zuko": 3}, aliases={"Fennec fox": "Fennec", "Desert dog": None})
+    assert score_answer(p, "Fennec fox") == {"found@1": 1, "uncommon@1": 0, "share": 990 / 993}
+    assert score_answer(p, "Desert dog")["found@1"] == score_answer(p, "Prince Zuko")["found@1"] == 0
+    assert player_uncommon(p) == 3 / 993
 
 
 def test_ci_resamples_days_and_needs_enough_of_them():

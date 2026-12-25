@@ -17,7 +17,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-from krillion.daily import METRICS, MIN_CI_DAYS, compare, load_daily, score_rows
+from krillion.daily import METRICS, MIN_CI_DAYS, compare, day_bootstrap, load_daily, player_uncommon, score_rows
 from krillion.data import ROOT, load_splits
 from krillion.prompts import list_messages, messages
 
@@ -25,6 +25,7 @@ BASE = "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/"
 # Separate from data/raw/krillion-answers.jsonl.gz, which training and the frozen splits read.
 SOURCE = ROOT / "data" / "raw" / "daily" / "krillion-answers.jsonl.gz"
 OUT = ROOT / "results" / "daily"
+ALIASES = ROOT / "data" / "daily_aliases.json"
 
 
 def digest(path):
@@ -101,7 +102,7 @@ def pct(value, signed=False):
     return f(mean) + (f" [{f(ci[0])}, {f(ci[1])}]" if ci else " (no CI yet)")
 
 
-def render(scores, prompts, baseline, decoding):
+def render(scores, prompts, baseline, decoding, unchecked=0):
     newest = max(p.date for p in prompts.values())
     excluded = Counter(p.excluded for p in prompts.values() if p.excluded)
     lines = [
@@ -113,12 +114,19 @@ def render(scores, prompts, baseline, decoding):
         "and under 0.5% of submissions. Neither is comparable with `valid@1` or `deepcut+@1` on dev, val or test. "
         f"Differences are paired on the same prompts; 95% CIs resample days and need {MIN_CI_DAYS} days. An interval "
         "that includes 0 is noise.", "",
+        f"Unmatched answers not yet checked for other spellings: {unchecked} (each scores a model low if it's "
+        "really a match; see `data/daily_aliases.json`).", "",
     ]
     for metric in METRICS:
         lines += [f"## {metric} (%)", "", f"| model | days | prompts | {metric} | vs `{baseline}` |", "|---|---|---|---|---|"]
         for name, r in compare(scores, baseline, metric).items():
             delta = pct(r["delta"], signed=True) if r["delta"] else "-"
             lines.append(f"| `{name}` | {r['days']} | {r['prompts']} | {pct(r['mean'])} | {delta} |")
+        if metric == "uncommon@1":
+            answered = {k for rows in scores.values() for k in rows}
+            players = day_bootstrap({k: player_uncommon(prompts[k]) for k in sorted(answered)})
+            lines += ["", f"Average player submission on these prompts: {pct(players)}. This flatters players, whose "
+                      "rejected guesses don't seem to be in the data."]
         lines.append("")
     names = list(scores)
     weeks = sorted({dt.date.fromisoformat(k[:10]).isocalendar()[:2] for rows in scores.values() for k in rows})
@@ -147,7 +155,7 @@ def main():
     decoding = config["decoding"]
     if not (args.no_download or args.report_only):
         refresh()
-    prompts = load_daily(SOURCE, load_splits()["train"])
+    prompts = load_daily(SOURCE, load_splits()["train"], json.loads(ALIASES.read_text()))
     newest = max(p.date for p in prompts.values())
     age = (dt.datetime.now(dt.timezone.utc).date() - dt.date.fromisoformat(newest)).days
     print(f"Newest day in the data: {newest} ({age} days ago)")
@@ -174,7 +182,9 @@ def main():
     scores = score_rows(saved, prompts)
     if not scores:
         raise SystemExit("No scored answers yet")
-    report = render(scores, prompts, config["baseline"], decoding)
+    unchecked = {(r["key"], r["answer"]) for r in saved if r["key"] in scores.get(r["name"], {})
+                 and not scores[r["name"]][r["key"]]["found@1"] and r["answer"] not in prompts[r["key"]].aliases}
+    report = render(scores, prompts, config["baseline"], decoding, len(unchecked))
     (args.out / "REPORT.md").write_text(report)
     print("\n" + report)
     last = max(k for rows in scores.values() for k in rows)[:10]

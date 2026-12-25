@@ -3,13 +3,15 @@
 From 2026-12-01 the dataset has no official sheets, only the answers players submitted and how often. So:
   found@1     the model's first answer is one players also gave. An absent answer is unknown, not invalid.
   uncommon@1  found, and given in under 0.5% of that prompt's submissions.
+Misses that are the same answer in other words ("Fennec fox" for "Fennec") count through data/daily_aliases.json, where
+every hand-checked miss maps to the sheet's spelling, or to null if it has none.
 These are not GOAL.md's valid@1 and deepcut+@1, and nothing here is a gem metric.
 """
 
 import gzip
 import json
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -29,13 +31,14 @@ class DailyPrompt:
     prompt: str
     counts: dict[str, int]
     excluded: str | None = None
+    aliases: dict[str, str | None] = field(default_factory=dict)
 
     @property
     def date(self):
         return self.key.split("#")[0]
 
 
-def load_daily(path, train_keys):
+def load_daily(path, train_keys, aliases=None):
     """Daily prompts from FIRST_DAY on, with thin or train-overlapping ones marked excluded."""
     train_keys = set(train_keys)
     train = defaultdict(set)
@@ -49,7 +52,7 @@ def load_daily(path, train_keys):
             if key in train_keys:
                 train[key].add(normalize(r["answer"]))
             elif r["game_id"] >= FIRST_DAY and r.get("source") == "popularity":
-                p = prompts.setdefault(key, DailyPrompt(key, r["prompt"], {}))
+                p = prompts.setdefault(key, DailyPrompt(key, r["prompt"], {}, aliases=(aliases or {}).get(key, {})))
                 p.counts[r["answer"]] = r["observed_count"]
     if set(train) != train_keys:
         raise ValueError("The dataset is missing training sheets, so overlap can't be checked")
@@ -64,10 +67,19 @@ def load_daily(path, train_keys):
 
 def score_answer(prompt, answer):
     # SheetMatcher keeps the higher "score" when two spellings normalize alike; the count serves as the score.
-    hit = SheetMatcher({a: ("", n) for a, n in prompt.counts.items()}).lookup(answer, mode="semi_strict")
+    matcher = SheetMatcher({a: ("", n) for a, n in prompt.counts.items()})
+    hit = matcher.lookup(answer, mode="semi_strict")
+    if hit is None and prompt.aliases.get(answer):
+        hit = matcher.lookup(prompt.aliases[answer], mode="strict")
     share = hit[2] / sum(prompt.counts.values()) if hit else None
     return {"found@1": float(hit is not None), "uncommon@1": float(hit is not None and share < UNCOMMON_SHARE),
             "share": share}
+
+
+def player_uncommon(prompt):
+    """Share of player submissions that were uncommon answers. Players' rejected guesses don't seem to be in the data."""
+    total = sum(prompt.counts.values())
+    return sum(n for n in prompt.counts.values() if n / total < UNCOMMON_SHARE) / total
 
 
 def day_bootstrap(by_key, iters=5000, seed=0):

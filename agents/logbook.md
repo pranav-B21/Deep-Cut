@@ -1016,3 +1016,11 @@ and known answers scored as expected over all 111 prompts (most common answer: f
 
 **Next** Run `python scripts/daily.py` on the Mac, which answers all 111 prompts for the three tracked models, then
 schedule it.
+
+### 2026-12-24 · Result · first daily run, with spelling matches checked by hand
+
+The human ran `scripts/daily.py` on the Mac: 111 prompts, Dec 1-18, three models, greedy. Hand-checked all 144 distinct
+misses; 32 were the sheet's answer in other words and now count (`data/daily_aliases.json`). uncommon@1: 7B 23.4%,
+champion 25.2%, `rft_dc_first` 36.0% (+12.6 [+0.0, +23.8] vs the 7B, borderline), average player submission 36.9%.
+found@1: 61.3%, 69.4%, 63.1%. Details and limits in [ideas/daily-tracking.md](ideas/daily-tracking.md). **Next:** more
+days, and an audit of how many remaining misses break the prompt's rule.
