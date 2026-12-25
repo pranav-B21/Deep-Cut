@@ -69,3 +69,8 @@ is higher with a paired interval excluding 0. About 10 minutes on the Mac:
 ```bash
 bash scripts/run_pick_best_subcat.sh
 ```
+
+**Follow-up result, 2026-12-25: not adopted.** The model ignored the instruction, so this doesn't test whether subcategories
+help: 8 of 664 lines at size 8 and 16 of 1,340 at size 16 had a label, all on one prompt. Best `deepcut+` against the plain
+list of the same size: -1.2 [-6.0, 3.6] at 8 and -2.4 [-9.5, 4.8] at 16; `valid@1` +6.0 [-2.4, 14.3] at both. All within
+noise. The untouched 7B might follow the format, but it starts from lower coverage at size 8.

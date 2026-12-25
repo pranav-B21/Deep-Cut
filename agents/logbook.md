@@ -1077,3 +1077,9 @@ dev prompts and 16 on 46.5%. **Next:** run it on the Mac.
 from the list gets about 8%. Think-then-pick scored -3.6 [-10.7, 3.6] on Deep Cut+@1 against the list of 5, and its written rule
 check barely separates accepted from rejected candidates. `distill_a_it100` adds no coverage within one list. No miss audit
 was done. **Next:** a subcategory prompt at sizes 8 and 16 on `rft_dc_first`, then the plan's training pieces with 8 candidates.
+
+### 2026-12-25 · Result · subcategory prompt not adopted
+
+`rft_dc_first`, one subcategory per answer, dev: best `deepcut+` -1.2 [-6.0, 3.6] at size 8 and -2.4 [-9.5, 4.8] at 16 against
+plain lists. The adapter ignored the instruction on all but one prompt, so the idea itself is untested. **Next:** plain lists of
+8 from `rft_dc_first` as the candidates for the plan's training pieces.
