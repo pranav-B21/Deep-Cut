@@ -5,8 +5,7 @@ fits the prompt, and learn from a miss by going less rare or rarer. This doc is 
 [reasoning-traces.md](reasoning-traces.md) (trace format, STaR relabeling, latency) with a rule check, a rarity estimate
 and a retry order.
 
-Status, Dec 25: piece 2 done (merged, PR 6), piece 1 running. A first version of pieces 3 and 4 was already trained on Dec 18 and didn't beat
-answering directly (next section), so pieces 3 and 4 wait for piece 1 to show that wider lists hold more Deep Cuts.
+Status, Dec 25: pieces 1 and 2 done, both gates passed. Next: pieces 3 and 4, in one thread, as designed below.
 
 ## Already tried: `pick_v1` (Dec 18, uncommitted on the Mac)
 
@@ -56,6 +55,43 @@ reached a Deep Cut somewhere in 32 samples on 54 of 84 dev prompts, against the 
 
 It knows more and still says the common thing first, which is the gap choosing is meant to close. **Leading hypothesis:** build the
 chooser on `distill_a_it100` instead of the control. Untested. Piece 1 therefore measures its long lists as well.
+
+## Piece 1 result: one list of 8 holds enough to choose from
+
+From `agents/ideas/pick-best-coverage.md` (PR 8). 84 dev prompts, greedy, `deepcut+` in %:
+
+| | list-of-5 first answer | best of 5 | best of 8 | best of 16 |
+|---|---|---|---|---|
+| `rft_dc_first` | 13.1 | 26.2 | 31.0 (+17.9 [9.5, 26.2]) | 33.3 |
+| untouched 7B | 8.3 | 21.4 | 21.4 | 31.0 |
+| `distill_a_it100` | 11.9 | 21.4 | 22.6 | 22.6 |
+
+- **Decision:** `rft_dc_first` with 8 candidates. It takes at most 1.8 s, and 16 adds only +2.4 [-2.4, 7.1].
+- `distill_a_it100`, the leading hypothesis above, is dropped: its extra coverage shows only across separate samples, and
+  within one list it repeats itself.
+- Untrained thinking doesn't choose better (-3.6 [-10.7, 3.6]), and its written rule check carries almost no information.
+- "Best" is a perfect chooser's ceiling. The best simple rule in piece 2 gained about 2 points, so expect a small part of it.
+
+## Design for pieces 3 and 4 (set Dec 25, before running)
+
+**Honest candidate lists.** `rft_dc_first` was trained on most dev-train prompts, and piece 2 showed such a model replays its
+training answers (first answer accepted 94% there against 32% on unseen prompts). A chooser trained on those lists would
+rarely see a wrong candidate. So split the dev-train prompts in two, train the `rft_dc_first` recipe on each half, and sample
+lists of 8 only for the half each model never saw.
+
+**Arms**, same prompts, final answers, order of answers and training settings:
+
+| Arm | Output |
+|---|---|
+| Direct | The pick, then the fallbacks |
+| Pick | 8 candidates in shuffled order inside `<think>`, then the same pick and fallbacks |
+| Check, only if Pick fails its gate on choosing rather than coverage | As Pick, with a fits/doesn't-fit label per candidate and at least 30% wrong candidates |
+
+- **Pick:** the best tier on the sheet; ties go to the lowest word frequency among candidates repeated across lists.
+  **Fallbacks:** the other accepted candidates, most repeated first.
+- Skip prompts with no accepted candidate. Report how many examples each arm gets, and how many contain a wrong candidate.
+- **Primary comparison:** Pick minus Direct on `deepcut+@1`, dev, temp 0.7, 32 samples, one checkpoint fixed beforehand.
+  Greedy, `rft_dc_first` and the retry score are reported next to it. Audit 40 misses of each arm.
 
 ## Piece 2 result: choosing buys acceptance, less so rarity
 
