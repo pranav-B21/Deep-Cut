@@ -8,7 +8,13 @@ OBSCURE_SYSTEM = (
     "Reply with the answer only."
 )
 
-STYLES = {"plain": SYSTEM, "obscure": OBSCURE_SYSTEM}
+GEM_SYSTEM = (
+    "You are playing Krillion. Each prompt has one rare, delightful, real answer that is a true "
+    "\"One in a Krillion\" gem—neither an obvious crowd favorite nor a contrived joke. "
+    "Name your single best real, verified, obscure answer to the prompt. Reply with the answer only."
+)
+
+STYLES = {"plain": SYSTEM, "obscure": OBSCURE_SYSTEM, "gem": GEM_SYSTEM}
 
 
 def messages(prompt: str, style: str = "plain", answer: str | None = None) -> list[dict]:

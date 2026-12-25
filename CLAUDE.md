@@ -10,15 +10,21 @@ than prompting the base model, without the model inventing answers.
 
 ## Read first
 
-- `LOGBOOK.md`: what has been tried, results, and open questions. **Add an entry for every session** (see below).
-- `NEXT_STEPS.md`: the current plan.
+- `GOAL.md` and `agents/logbook.md`: the standing goal, and the full record of work, oldest first, latest results at the end.
+- `agents/plans/README.md`: plans and results for each training type. `agents/overview.md`: project map.
+- `agents/krillion-game.md`: the game's rules, tiers, matching and dataset facts, each labeled by source. Link to it
+  instead of restating rules, and update it first when a game fact changes.
+- `agents/next_steps.md`: the current plan (Dec 17; `GOAL.md` says to update it at each milestone).
 - `README.md`: overview, results table, how to reproduce.
 
 ## Game facts the code relies on
 
+Short version; sources, measurements and open questions are in `agents/krillion-game.md`.
+
 - Each prompt has an answer sheet of accepted answers with a tier and score:
   `plankton` 10, `tooclever` 15, `schooler` 30, `rare` 60, `deepcut` 85, `krillion` 100.
-- Tiers come from how many players gave the answer. On held-out sheets ~96.5% of accepted answers are
+- Tiers are set by the game before anyone plays, not counted from players, and the 100-point gem is hand-picked
+  (`GOAL.md`, "Corrections"; `agents/krillion-game.md`). On held-out sheets ~96.5% of accepted answers are
   `deepcut`, and each prompt has only **1-2** `krillion` answers out of ~13,000. So any obscure valid answer
   scores 85; 100 means hitting a single needle.
 - The public sheets lack the game's hidden aliases, so `SheetMatcher` undercounts valid answers. Treat
@@ -69,6 +75,9 @@ A full eval (128 prompts × 17 generations) takes ~1-1.5 min on the base model. 
 
 ## Logbook
 
-Append to `LOGBOOK.md` at the end of each session, newest last, in the existing format: date, agent, goal,
-what was done, results (with numbers and run names), conclusions, and next steps. Log failed and abandoned
-attempts too. Record surprises and bugs found, even if not fixed.
+Document each new idea under `agents/ideas/` and link it from `agents/logbook.md`.
+Before testing, record the hypothesis, expected effect, cost and method. Use a
+separate local branch and worktree per idea. Never push. Append a dated entry
+for each attempt with run names, results, failures, conclusions and next steps.
+For scheduled runs follow `scripts/iteration_goal.md`. The runner collects the
+idea note and handoff from the assigned worktree.

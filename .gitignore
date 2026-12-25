@@ -8,4 +8,12 @@ data/cache/
 adapters/
 results/*.jsonl
 !results/*.audit.jsonl
+!results/LEDGER.jsonl
 results/*.log
+results/smoke_*.summary.json
+.claude/
+.worktrees/
+releases/
+
+# Offline training histories and local W&B state
+wandb/

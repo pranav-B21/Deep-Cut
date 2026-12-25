@@ -1,0 +1,28 @@
+{
+ "name": "ceiling_frontier_dev84",
+ "model": "claude-opus-5-5 (fresh subagent, no tools, one answer per prompt, from memory)",
+ "split": "dev",
+ "prompts": 84,
+ "match_mode": "semi_strict",
+ "valid@1": 0.917,
+ "deepcut+@1": 0.369,
+ "gem@1": 0.05952380952380952,
+ "gems": [
+  "Pandaman",
+  "Sloe",
+  "Oden",
+  "Dickcissel",
+  "Titian"
+ ],
+ "points_per_prompt": 63.7,
+ "misses_that_look_real": [
+  "Elevator installer",
+  "Dread Pirate Roberts",
+  "Orangewood stick",
+  "Interpupillary distance",
+  "Vatu",
+  "Unaccompanied minor fee"
+ ],
+ "date": "2026-12-14",
+ "note": "Ceiling measurement only. Not a deliverable; GOAL.md bars remote LLMs from the model itself."
+}
