@@ -35,16 +35,48 @@ python scripts/daily.py                # download, answer missing days, rewrite 
 python scripts/daily.py --report-only  # rescore saved answers only
 ```
 
-To run every day at 9:00, add this to `crontab -e` (cron skips days when the Mac is asleep; the next run catches up):
+Each run also writes `results/daily/view.html`: every prompt, each model's answer and its verdict, with filters. It quotes
+prompts and player answers, so it is gitignored (the repo is public).
 
-```
-0 9 * * * cd /Users/pranavbelligundu/Documents/GitHub/krillion-bot && PYTHONPATH=. .venv/bin/python scripts/daily.py >> results/daily.log 2>&1
-```
+To run whenever there is new data, use `python scripts/daily_schedule.py install` (also `status`, `uninstall`). A launchd job
+checks the dataset's manifest every hour and only loads models if the data or `configs/daily.json` changed. It waits if
+the checkout isn't on `main` or another model job is running, and shows a notification after new results. It never
+commits. The log is `results/daily.log`.
 
 Commit `results/daily/answers.jsonl` and `REPORT.md`; the downloaded data stays in the ignored `data/raw/daily/`. The
 original `data/raw/krillion-answers.jsonl.gz` is never touched.
 
-## Result
+## Spelling matches
 
-Not run with the real models yet: this was built in a cloud session without the adapters or the 7B weights. The first
-run on the Mac answers 111 prompts per model.
+`semi_strict` misses real matches such as "Prince Zuko" for "Zuko". `data/daily_reviews.json` records every reviewed miss
+as a match with the sheet's spelling, or a label: R real and fits, W breaks the prompt, I invented, F bad format, U
+unsure. `python scripts/daily.py --review` walks through new misses without naming the model. Accept a match only when both name the same thing: "Fennec
+fox" is "Fennec", but "Gold Miner" isn't "Miner", and a guess that breaks the prompt's rule stays a miss. The report counts misses not checked yet.
+
+## Result (Dec 24, 111 prompts from Dec 1-18)
+
+Greedy, paired against the untouched 7B. "Before" is without the spelling matches; 32 of 144 distinct misses matched,
+which changed 13 answers for the 7B, 13 for the champion and 9 for `rft_dc_first`.
+
+| model | found@1 before | found@1 | uncommon@1 before | uncommon@1 | uncommon@1 vs 7B |
+|---|---|---|---|---|---|
+| `base_7b` | 49.5 | 61.3 | 18.9 | 23.4 | |
+| `champion_m0` | 57.7 | 69.4 | 20.7 | 25.2 | +1.8 [-8.0, +10.5] |
+| `rft_dc_first` | 55.0 | 63.1 | 31.5 | 36.0 | +12.6 [+0.0, +23.8] |
+
+`rft_dc_first`'s rarity gain is the same size as before, but its interval now touches 0, so it is borderline. The
+average player submission is uncommon 36.9% of the time, level with `rft_dc_first` (-0.9 [-11.2, +10.6]) and above the
+other two. Players' rejected guesses don't seem to be in the data, so that flatters players. Among matched answers
+only, `rft_dc_first` is uncommon 57.1% of the time against 37.9% for players on the same prompts (+19.3 [+7.0, +33.1]).
+
+Why answers had no match (distinct from the spelling matches above):
+
+| model | breaks the prompt | invented | bad format | real, fits | unsure |
+|---|---|---|---|---|---|
+| `base_7b` | 20 | 8 | 3 | 5 | 7 |
+| `champion_m0` | 16 | 3 | 0 | 6 | 9 |
+| `rft_dc_first` | 22 | 4 | 0 | 5 | 10 |
+
+Limits: one agent made the spelling calls and labels from memory, without looking answers up, and it had already seen `rft_dc_first`'s misses under its name before the
+pooled check. Several misses break the prompt's rule (Settlers of Catan as a game without dice), which points at rule
+following as the next thing to train.

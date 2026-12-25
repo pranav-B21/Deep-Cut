@@ -1,0 +1,598 @@
+{
+ "2026-12-01#1": {
+  "Lotus Pose in Yoga": {
+   "match": "Lotus pose"
+  },
+  "Eka Pada Rajakapotasana": {
+   "match": "One-legged king pigeon pose"
+  }
+ },
+ "2026-12-01#2": {
+  "Arigatou": {
+   "match": "Arigato"
+  }
+ },
+ "2026-12-01#4": {
+  "Basel, Switzerland": {
+   "match": "Basel"
+  },
+  "Bridgetown": {
+   "label": "W"
+  },
+  "Kigali": {
+   "label": "W"
+  }
+ },
+ "2026-12-01#5": {
+  "Drying and smoking": {
+   "label": "F"
+  },
+  "Gamma irradiation": {
+   "label": "R"
+  },
+  "Pectin": {
+   "label": "W"
+  }
+ },
+ "2026-12-02#1": {
+  "Brogue": {
+   "label": "W"
+  }
+ },
+ "2026-12-02#5": {
+  "Seattle Storm": {
+   "label": "W"
+  }
+ },
+ "2026-12-02#6": {
+  "Iron Fist": {
+   "label": "W"
+  },
+  "The Incredibles' Buddy Pine (aka Syndrome)": {
+   "label": "W"
+  },
+  "Peter Parker": {
+   "label": "W"
+  }
+ },
+ "2026-12-03#3": {
+  "Fennec fox": {
+   "match": "Fennec"
+  }
+ },
+ "2026-12-03#4": {
+  "Serial number of the receipt": {
+   "match": "Serial number"
+  },
+  "The thermal paper composition": {
+   "label": "W"
+  },
+  "Tax amount": {
+   "match": "Tax"
+  }
+ },
+ "2026-12-03#6": {
+  "Phoenix, Arizona": {
+   "label": "W"
+  },
+  "Maspeth": {
+   "label": "W"
+  }
+ },
+ "2026-12-04#2": {
+  "Goldman Sachs": {
+   "label": "U"
+  },
+  "Fidelity": {
+   "label": "U"
+  }
+ },
+ "2026-12-04#3": {
+  "Hoba": {
+   "label": "I"
+  },
+  "Hori Hori": {
+   "label": "W"
+  }
+ },
+ "2026-12-04#4": {
+  "Tennis": {
+   "label": "W"
+  },
+  "Foulball": {
+   "label": "W"
+  }
+ },
+ "2026-12-04#5": {
+  "Rhys Ifans (Game of Thrones)": {
+   "label": "W"
+  }
+ },
+ "2026-12-04#6": {
+  "Abdul Fattah al-Sisi": {
+   "match": "Abdel Fattah el-Sisi"
+  },
+  "Nkosazana Dlamini-Zuma": {
+   "label": "R"
+  }
+ },
+ "2026-12-04#7": {
+  "Graptolite": {
+   "label": "W"
+  }
+ },
+ "2026-12-05#1": {
+  "Balsamic Vinegar": {
+   "label": "W"
+  }
+ },
+ "2026-12-05#3": {
+  "Farva from Fables (2021)": {
+   "label": "I"
+  },
+  "Hans from \"Frozen": {
+   "match": "Prince Hans"
+  }
+ },
+ "2026-12-05#5": {
+  "Settlers of Catan": {
+   "label": "W"
+  }
+ },
+ "2026-12-06#1": {
+  "Saba": {
+   "label": "U"
+  }
+ },
+ "2026-12-06#3": {
+  "Prince Naveen from \"The Princess and the Frog": {
+   "match": "Prince Naveen"
+  },
+  "Prince Hans from \"Frozen": {
+   "match": "Hans"
+  },
+  "Prince Zuko": {
+   "match": "Zuko"
+  }
+ },
+ "2026-12-06#4": {
+  "Hush Tape": {
+   "label": "U"
+  },
+  "Urea-formaldehyde resin": {
+   "match": "Urea-formaldehyde glue"
+  }
+ },
+ "2026-12-06#5": {
+  "Leptonychotes weddellii": {
+   "match": "Weddell seal"
+  }
+ },
+ "2026-12-06#6": {
+  "The Malla Empire": {
+   "match": "Malla dynasty"
+  },
+  "The Aksumite Empire": {
+   "match": "Kingdom of Aksum"
+  }
+ },
+ "2026-12-07#1": {
+  "Antlers on a deer": {
+   "match": "Antlers"
+  },
+  "Eyelashes": {
+   "label": "U"
+  }
+ },
+ "2026-12-07#2": {
+  "Westworld": {
+   "label": "W"
+  },
+  "The Fresh Prince of Bel-Air": {
+   "label": "W"
+  }
+ },
+ "2026-12-07#3": {
+  "Magadan, Russia": {
+   "match": "Magadan"
+  },
+  "Zabaykin": {
+   "label": "I"
+  }
+ },
+ "2026-12-07#4": {
+  "Oral surgery": {
+   "label": "R"
+  }
+ },
+ "2026-12-07#5": {
+  "Shure SRH159": {
+   "label": "W"
+  }
+ },
+ "2026-12-07#7": {
+  "1Password": {
+   "label": "U"
+  },
+  "Ulysses": {
+   "label": "U"
+  }
+ },
+ "2026-12-08#1": {
+  "Long Chile Pepper": {
+   "label": "U"
+  },
+  "Szechuan Pepper": {
+   "match": "Sichuan pepper"
+  }
+ },
+ "2026-12-08#2": {
+  "Colorado Rockies": {
+   "label": "W"
+  }
+ },
+ "2026-12-08#3": {
+  "Zee Kids": {
+   "label": "U"
+  }
+ },
+ "2026-12-08#4": {
+  "Neodymium": {
+   "label": "W"
+  },
+  "Holmium": {
+   "label": "W"
+  },
+  "Copernicium": {
+   "label": "W"
+  }
+ },
+ "2026-12-08#6": {
+  "Esperanto": {
+   "label": "U"
+  }
+ },
+ "2026-12-09#1": {
+  "Apesha": {
+   "label": "I"
+  }
+ },
+ "2026-12-09#2": {
+  "Burkina Faso": {
+   "label": "W"
+  }
+ },
+ "2026-12-09#3": {
+  "Tom Hardy": {
+   "label": "U"
+  },
+  "Tessa Thompson": {
+   "label": "U"
+  },
+  "Anya Taylor-Joy": {
+   "label": "U"
+  }
+ },
+ "2026-12-09#4": {
+  "Tatra T110": {
+   "label": "U"
+  },
+  "Talbot Horizon": {
+   "label": "R"
+  }
+ },
+ "2026-12-09#5": {
+  "Billie Eilish": {
+   "label": "W"
+  },
+  "Tash Sultana": {
+   "label": "W"
+  },
+  "K/DA": {
+   "label": "W"
+  }
+ },
+ "2026-12-09#6": {
+  "Haiku shirt": {
+   "label": "I"
+  },
+  "Banyan": {
+   "label": "U"
+  },
+  "Jumpsuit": {
+   "label": "U"
+  }
+ },
+ "2026-12-09#7": {
+  "None": {
+   "label": "F"
+  },
+  "Birgit Prinz": {
+   "label": "R"
+  }
+ },
+ "2026-12-10#1": {
+  "Barq's Root Beer": {
+   "match": "Barq's"
+  }
+ },
+ "2026-12-10#3": {
+  "Smartwatch with health monitoring sensors": {
+   "match": "Smartwatch"
+  },
+  "ECG monitor": {
+   "label": "R"
+  }
+ },
+ "2026-12-10#4": {
+  "Salted Duck Egg": {
+   "label": "R"
+  },
+  "Goju-ni-gan": {
+   "label": "I"
+  }
+ },
+ "2026-12-10#5": {
+  "Turkish towel": {
+   "label": "R"
+  }
+ },
+ "2026-12-10#6": {
+  "Chronon kinetics": {
+   "label": "I"
+  },
+  "Chronon Hopfield Network": {
+   "label": "I"
+  }
+ },
+ "2026-12-10#7": {
+  "Pictionary": {
+   "label": "W"
+  }
+ },
+ "2026-12-11#1": {
+  "Boudica": {
+   "label": "W"
+  }
+ },
+ "2026-12-11#4": {
+  "Octopus with 2 arms and 2 beaks (legs)": {
+   "label": "F"
+  }
+ },
+ "2026-12-11#5": {
+  "Enamel paint": {
+   "match": "Enamel"
+  }
+ },
+ "2026-12-11#6": {
+  "Edifico Telefónica in Madrid, Spain": {
+   "label": "W"
+  }
+ },
+ "2026-12-12#1": {
+  "OpenStreetMap": {
+   "label": "U"
+  }
+ },
+ "2026-12-12#3": {
+  "Handheld Fan": {
+   "label": "U"
+  },
+  "A wind chime": {
+   "label": "W"
+  },
+  "A hand fan": {
+   "label": "U"
+  }
+ },
+ "2026-12-12#5": {
+  "Underwear": {
+   "label": "W"
+  },
+  "White suit": {
+   "label": "R"
+  }
+ },
+ "2026-12-12#6": {
+  "Buddha's Hand": {
+   "label": "W"
+  }
+ },
+ "2026-12-13#1": {
+  "Marinade Valve": {
+   "label": "I"
+  }
+ },
+ "2026-12-13#2": {
+  "Pumbaa": {
+   "label": "W"
+  }
+ },
+ "2026-12-13#3": {
+  "Satay Sauce": {
+   "label": "R"
+  },
+  "Tahini": {
+   "label": "R"
+  }
+ },
+ "2026-12-13#5": {
+  "Television door": {
+   "label": "W"
+  },
+  "A cabinet door": {
+   "label": "R"
+  }
+ },
+ "2026-12-13#7": {
+  "Set a custom delivery time for the message to be sent later": {
+   "match": "Schedule"
+  },
+  "Schedule the message to be sent at a specific future time": {
+   "match": "Schedule"
+  }
+ },
+ "2026-12-14#2": {
+  "Rihanna - \"Diamonds": {
+   "match": "Diamonds"
+  }
+ },
+ "2026-12-14#4": {
+  "Chamrousse, France": {
+   "label": "R"
+  },
+  "Rothenburg ob der Tauber": {
+   "match": "Rothenburg"
+  }
+ },
+ "2026-12-14#5": {
+  "Gold Miner": {
+   "label": "R"
+  },
+  "Goldsmith": {
+   "label": "R"
+  },
+  "Honey extractor": {
+   "label": "W"
+  }
+ },
+ "2026-12-14#7": {
+  "robotic exoskeleton": {
+   "match": "Exoskeleton"
+  },
+  "A robotic exoskeleton": {
+   "match": "Exoskeleton"
+  },
+  "Strider": {
+   "label": "U"
+  }
+ },
+ "2026-12-15#1": {
+  "Water-cooled CPU heatsink": {
+   "label": "W"
+  }
+ },
+ "2026-12-15#2": {
+  "Deadpool (2016)": {
+   "label": "W"
+  },
+  "The Imitation Game": {
+   "label": "W"
+  }
+ },
+ "2026-12-15#5": {
+  "Echidna": {
+   "label": "W"
+  }
+ },
+ "2026-12-15#6": {
+  "The Mysteria Bistro": {
+   "label": "I"
+  },
+  "The Troubadour": {
+   "label": "W"
+  }
+ },
+ "2026-12-15#7": {
+  "Snail's shell": {
+   "label": "W"
+  },
+  "A squid's tentacle": {
+   "label": "R"
+  }
+ },
+ "2026-12-16#1": {
+  "Hair": {
+   "label": "U"
+  },
+  "Hessian": {
+   "label": "W"
+  },
+  "Hattie": {
+   "label": "I"
+  }
+ },
+ "2026-12-16#3": {
+  "A doughnut": {
+   "match": "Donut"
+  },
+  "doughnut": {
+   "match": "Donut"
+  }
+ },
+ "2026-12-16#5": {
+  "Pescator": {
+   "label": "I"
+  }
+ },
+ "2026-12-16#7": {
+  "Ringette": {
+   "label": "W"
+  }
+ },
+ "2026-12-17#2": {
+  "Hydrangea flowers": {
+   "match": "Hydrangea"
+  },
+  "Pomegranate": {
+   "label": "U"
+  }
+ },
+ "2026-12-17#4": {
+  "Knowledge of a subject": {
+   "label": "W"
+  },
+  "The length of a telephone book": {
+   "label": "W"
+  },
+  "Your hair": {
+   "label": "W"
+  }
+ },
+ "2026-12-18#1": {
+  "Volcano guide during an eruption": {
+   "label": "W"
+  },
+  "Radio DJ": {
+   "label": "U"
+  }
+ },
+ "2026-12-18#2": {
+  "Wally from the \"Tarzan\" series": {
+   "label": "I"
+  },
+  "Mowz from the \"Mowz the Monkey\" series": {
+   "label": "I"
+  },
+  "Pongo": {
+   "label": "U"
+  }
+ },
+ "2026-12-18#3": {
+  "Loofah cubes": {
+   "label": "I"
+  },
+  "Diced sweet potato": {
+   "match": "Sweet potato"
+  },
+  "Roasted garlic": {
+   "label": "U"
+  }
+ },
+ "2026-12-18#5": {
+  "Pal Zileri": {
+   "label": "W"
+  }
+ },
+ "2026-12-18#6": {
+  "The Power of One": {
+   "label": "W"
+  }
+ },
+ "2026-12-18#7": {
+  "Bilberry": {
+   "label": "W"
+  }
+ }
+}

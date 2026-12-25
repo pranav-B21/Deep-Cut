@@ -18,3 +18,4 @@ releases/
 
 # Offline training histories and local W&B state
 wandb/
+results/daily/view.html
