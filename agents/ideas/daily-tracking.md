@@ -5,13 +5,13 @@
 **Is it valid?** Yes, as a tracker. Every tracked adapter was trained on days up to Oct 31 at the latest and `GOAL.md`
 bars training on December, so each new day is unseen. Measured on the Dec 18 snapshot of the dataset, with limits:
 
-- **No official sheets after Nov 30.** December rows are the answers players submitted, with counts. The dataset's tiers
+- **We have no official sheets after Nov 30.** The game has them, our sources don't. December rows are the answers players submitted, with counts. The dataset's tiers
   there come from submission share (about 94% "krillion"), so the tracker ignores them and reports its own metrics:
   `found@1` (the first answer is one players also gave; absent means unknown) and `uncommon@1` (found, under 0.5% of
   submissions). Don't compare either with `valid@1` or `deepcut+@1`, and never call them gem metrics.
-- **New days don't arrive every day.** On Dec 25 the newest day was Dec 18. The script answers whatever days are
+- **New days don't arrive every day.** On Dec 26 the newest day was Dec 23. The script answers whatever days are
   missing, so a gap fills in when the source updates.
-- **Some prompts can't be scored.** Of 126 prompts from Dec 1-18, 3 had under 1,000 submissions (one had 2) and 12
+- **Some prompts can't be scored** (figures from the first source, see "Data"). Of 126 prompts from Dec 1-18, 3 had under 1,000 submissions (one had 2) and 12
   share at least half their answers with a training sheet. That leaves 111, about 6 a day.
 - **One day says almost nothing.** Using the greedy dev runs `dcfirst_greedy_dev84` and `ctrl_greedy_dev84`, 7 prompts
   give a 95% interval of about ±36 points on validity, and ±38 on the difference between the two models. Detecting a
@@ -39,12 +39,20 @@ Each run also writes `results/daily/view.html`: every prompt, each model's answe
 prompts and player answers, so it is gitignored (the repo is public).
 
 To run whenever there is new data, use `python scripts/daily_schedule.py install` (also `status`, `uninstall`). A launchd job
-checks the dataset's manifest every hour and only loads models if the data or `configs/daily.json` changed. It waits if
+checks for new or changed days every hour and only loads models if the data or `configs/daily.json` changed. It waits if
 the checkout isn't on `main` or another model job is running, and shows a notification after new results. It never
 commits. The log is `results/daily.log`.
 
 Commit `results/daily/answers.jsonl` and `REPORT.md`; the downloaded data stays in the ignored `data/raw/daily/`. The
 original `data/raw/krillion-answers.jsonl.gz` is never touched.
+
+## Data
+
+Dec 1-14 comes from Microhx/krillion-answers, which stopped at Dec 18. From Dec 15 the counts come from
+shosamane/krillion-responses ([comparison](../krillion-game.md#the-dataset-we-use)), chosen by the human on Dec 26. The script
+downloads finished days only, checks the last 7 for fuller counts, and lists any day nobody published in the report.
+Training files are untouched. Dec 1-14 counts are less complete, so compare models within a day, not one half of December
+with the other.
 
 ## Spelling matches
 
@@ -52,6 +60,19 @@ original `data/raw/krillion-answers.jsonl.gz` is never touched.
 as a match with the sheet's spelling, or a label: R real and fits, W breaks the prompt, I invented, F bad format, U
 unsure. `python scripts/daily.py --review` walks through new misses without naming the model. Accept a match only when both name the same thing: "Fennec
 fox" is "Fennec", but "Gold Miner" isn't "Miner", and a guess that breaks the prompt's rule stays a miss. The report counts misses not checked yet.
+
+## Rescored on the fuller counts (Dec 26, same 111 prompts and answers)
+
+| model | found@1 | uncommon@1 | uncommon@1 vs 7B |
+|---|---|---|---|
+| `base_7b` | 61.3 | 24.3 | |
+| `champion_m0` | 70.3 | 27.0 | +2.7 [-7.1, +11.6] |
+| `rft_dc_first` | 64.9 | 37.8 | +13.5 [+0.9, +24.1] |
+
+Players: 37.0. Small moves, same picture: the gain's interval now just clears 0, so still call it borderline. All unmatched
+Dec 15-18 answers were compared again with the fuller lists, which added one spelling match (for the champion). The three
+thin Dec 17 prompts are now scorable, and Dec 19-23 adds 31, so 34 prompts wait for the next run on the Mac. One Dec 15
+prompt reads "physically retracts" in the new source; the saved answers were to "retracts".
 
 ## Result (Dec 24, 111 prompts from Dec 1-18)
 

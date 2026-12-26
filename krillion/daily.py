@@ -1,6 +1,7 @@
 """Daily held-out tracking: which prompts count, how an answer is scored, and paired trends across days.
 
-From 2026-12-01 the dataset has no official sheets, only the answers players submitted and how often. So:
+Our data has no official sheets from 2026-12-01 on, only the answers players submitted and how often: Microhx's
+krillion-answers for Dec 1-14, and the fuller daily counts in shosamane's krillion-responses from Dec 15. So:
   found@1     the model's first answer is one players also gave. An absent answer is unknown, not invalid.
   uncommon@1  found, and given in under 0.5% of that prompt's submissions.
 Misses that are the same answer in other words ("Fennec fox" for "Fennec") count through data/daily_reviews.json,
@@ -10,6 +11,7 @@ These are not GOAL.md's valid@1 and deepcut+@1, and nothing here is a gem metric
 
 import gzip
 import json
+import zipfile
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -40,8 +42,21 @@ class DailyPrompt:
         return self.key.split("#")[0]
 
 
-def load_daily(path, train_keys, reviews=None):
-    """Daily prompts from FIRST_DAY on, with thin or train-overlapping ones marked excluded."""
+def read_responses(path):
+    """{key: (prompt, {answer: count})} from one krillion-responses day file, krillion_YYYY-MM-DD.zip."""
+    with zipfile.ZipFile(path) as archive:
+        today, popularity = (json.loads(archive.read(name)) for name in ("today.json", "popularity.json"))
+    date = path.stem.removeprefix("krillion_")
+    if not date == today["date"] == popularity["date"]:
+        raise ValueError(f"{path.name} holds another day's data")
+    return {f"{date}#{i}": (p["text"], popularity["prompts"][p["id"]]) for i, p in enumerate(today["prompts"], 1)}
+
+
+def load_daily(path, train_keys, reviews=None, responses=()):
+    """Daily prompts from FIRST_DAY on, with thin or train-overlapping ones marked excluded.
+
+    path is the krillion-answers file. Each krillion-responses file in responses replaces that day's counts.
+    """
     train_keys = set(train_keys)
     train = defaultdict(set)
     prompts = {}
@@ -56,6 +71,9 @@ def load_daily(path, train_keys, reviews=None):
             elif r["game_id"] >= FIRST_DAY and r.get("source") == "popularity":
                 p = prompts.setdefault(key, DailyPrompt(key, r["prompt"], {}, reviews=(reviews or {}).get(key, {})))
                 p.counts[r["answer"]] = r["observed_count"]
+    for day in responses:
+        for key, (text, counts) in read_responses(day).items():
+            prompts[key] = DailyPrompt(key, text, counts, reviews=(reviews or {}).get(key, {}))
     if set(train) != train_keys:
         raise ValueError("The dataset is missing training sheets, so overlap can't be checked")
     for p in prompts.values():

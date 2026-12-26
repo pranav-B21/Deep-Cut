@@ -1,6 +1,10 @@
+import datetime as dt
 import gzip
+import io
 import json
 import plistlib
+import urllib.error
+import zipfile
 
 import pytest
 
@@ -33,6 +37,60 @@ def test_load_marks_thin_and_overlapping_prompts(tmp_path):
         "2026-12-01#1": None, "2026-12-01#2": "thin", "2026-12-01#3": "train_overlap"}
     with pytest.raises(ValueError):
         load_daily(path, ["2026-10-02#1"])
+
+
+def day_zip(date, *sheets):
+    body = io.BytesIO()
+    with zipfile.ZipFile(body, "w") as z:
+        z.writestr("today.json", json.dumps({"date": date, "prompts": [{"id": f"p{i}", "text": "new"} for i, _ in enumerate(sheets, 1)]}))
+        z.writestr("popularity.json", json.dumps({"date": date, "prompts": {f"p{i}": s for i, s in enumerate(sheets, 1)}}))
+    return body.getvalue()
+
+
+def test_responses_replace_that_days_counts_and_must_hold_that_day(tmp_path):
+    path = tmp_path / "d.gz"
+    write(path, {("2026-10-01", 1, "official"): {"Alpha": None},
+                 ("2026-12-14", 1, "popularity"): {"Gamma": 2000},
+                 ("2026-12-17", 1, "popularity"): {"Gamma": 2}})
+    day = tmp_path / "krillion_2026-12-17.zip"
+    day.write_bytes(day_zip("2026-12-17", {"Gamma": 5000, "Delta": 1}, {"Alpha": 4000}))
+    prompts = load_daily(path, ["2026-10-01#1"], {"2026-12-17#1": {"D": {"match": "Delta"}}}, [day])
+    assert {k: (p.excluded, p.counts) for k, p in prompts.items()} == {
+        "2026-12-14#1": (None, {"Gamma": 2000}), "2026-12-17#1": (None, {"Gamma": 5000, "Delta": 1}),
+        "2026-12-17#2": ("train_overlap", {"Alpha": 4000})}
+    assert score_answer(prompts["2026-12-17#1"], "D")["uncommon@1"] == 1
+    assert daily.missing_days(prompts) == ["2026-12-15", "2026-12-16"]
+    day.write_bytes(day_zip("2026-12-18", {"Gamma": 5000}))
+    with pytest.raises(ValueError):
+        load_daily(path, ["2026-10-01#1"], responses=[day])
+
+
+def test_refresh_fetches_finished_days_once_and_picks_up_changes(tmp_path, monkeypatch):
+    remote = {f"2026-12-{d}": day_zip(f"2026-12-{d}", {"Gamma": 1}) for d in (15, 17, 18)}  # 16 was never published
+    fetched = []
+
+    class Response(io.BytesIO):
+        headers = {}
+
+    def urlopen(request, timeout):
+        day = request.full_url[-14:-4]
+        body = remote.get(day)
+        if body is None or request.get_header("If-none-match") == str(hash(body)):
+            raise urllib.error.HTTPError(request.full_url, 404 if body is None else 304, "", {}, None)
+        fetched.append(day)
+        response = Response(body)
+        response.headers = {"ETag": str(hash(body))}
+        return response
+
+    monkeypatch.setattr(daily, "RESPONSES", tmp_path / "responses")
+    monkeypatch.setattr(daily.urllib.request, "urlopen", urlopen)
+    today = dt.date(2026, 12, 18)
+    daily.refresh_responses(today)
+    daily.refresh_responses(today)
+    assert fetched == ["2026-12-15", "2026-12-17"] == [p.stem[9:] for p in daily.response_files()]
+    remote["2026-12-17"] = day_zip("2026-12-17", {"Gamma": 2})
+    daily.refresh_responses(today)
+    assert fetched[2:] == ["2026-12-17"]
 
 
 def test_score_uses_submission_share_and_unknown_is_not_found():

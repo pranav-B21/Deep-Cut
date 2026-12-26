@@ -1106,3 +1106,10 @@ The project now runs on TACC Vista (GH200) with the same MLX code, adapters and 
 **Check against the Mac:** `rft_dc_first` greedy on dev matches `dcfirst_greedy_dev84` on all 84 prompts (accepted 63.1%, Deep Cut+
 13.1%), and 30 of 31 saved outputs are word for word the same. Validation loss before training is 4.222, against 4.219. Ten training
 steps lowered the loss. **Not measured:** speed on a GPU with no other job. **Next:** the Direct and Pick arms of `pick8`.
+
+## 2026-12-26 · Claude Code · [Daily tracking](ideas/daily-tracking.md): fuller player counts from Dec 15
+
+The human chose to switch the daily test to shosamane/krillion-responses from Dec 15 on; Dec 1-14 stays on krillion-answers, which stopped at
+Dec 18. Same 111 prompts and saved answers, rescored: uncommon@1 24.3 (7B), 27.0 (champion), 37.8 (`rft_dc_first`), whose gain over the
+7B is +13.5 [+0.9, +24.1], still borderline. No model was run. **Correction:** the game did not stop having official answers after Nov 30, only our
+dataset did. **Next:** 34 newly scorable prompts (Dec 17 and 19-23) get answered by the next run on the Mac.
