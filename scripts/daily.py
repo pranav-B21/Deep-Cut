@@ -17,12 +17,14 @@ import hashlib
 import json
 import os
 import subprocess
+import urllib.error
 import urllib.request
 from collections import Counter
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from krillion.daily import (LABELS, METRICS, MIN_CI_DAYS, compare, day_bootstrap, load_daily, player_uncommon,
-                            score_rows, suggestions)
+                            read_responses, score_rows, suggestions)
 from krillion.daily_view import render_page
 from krillion.data import ROOT, load_splits
 from krillion.prompts import list_messages, messages
@@ -30,6 +32,11 @@ from krillion.prompts import list_messages, messages
 BASE = "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/"
 # Separate from data/raw/krillion-answers.jsonl.gz, which training and the frozen splits read.
 SOURCE = ROOT / "data" / "raw" / "daily" / "krillion-answers.jsonl.gz"
+# From this day on, player counts come from here instead: one file per game day, still updated.
+RESPONSES_URL = "https://raw.githubusercontent.com/shosamane/krillion-responses/main/data/"
+RESPONSES_START = dt.date(2026, 12, 15)
+RESPONSES = SOURCE.parent / "responses"
+RECHECK_DAYS = 7  # a saved day can still be replaced by a fuller count
 OUT = ROOT / "results" / "daily"
 REVIEWS = ROOT / "data" / "daily_reviews.json"
 DONE = SOURCE.with_name("last_run")
@@ -42,22 +49,66 @@ def digest(path):
 
 
 def refresh():
+    if not SOURCE.exists():
+        refresh_answers()
+    refresh_responses(dt.datetime.now(ZoneInfo("America/New_York")).date())
+
+
+def refresh_answers():
+    """The training sheets and the Dec 1-14 counts. Neither changes any more, so one download is enough."""
     with urllib.request.urlopen(BASE + "manifest.json", timeout=60) as response:
         expected = json.loads(response.read())["files"]["jsonl_gz"]["sha256"]
-    if SOURCE.exists() and digest(SOURCE) == expected:
-        return
     SOURCE.parent.mkdir(parents=True, exist_ok=True)
     part = SOURCE.with_suffix(".part")
     urllib.request.urlretrieve(BASE + "krillion-answers.jsonl.gz", part)
     if digest(part) != expected:
         part.unlink()
-        raise SystemExit("Download doesn't match the manifest; kept the previous file")
+        raise SystemExit("Download doesn't match the manifest")
     part.replace(SOURCE)
+
+
+def refresh_responses(today):
+    """Fetch finished game days we don't have, and recent ones that changed. Days nobody published are skipped."""
+    RESPONSES.mkdir(parents=True, exist_ok=True)
+    etag_file = RESPONSES / "etags.json"
+    etags = json.loads(etag_file.read_text()) if etag_file.exists() else {}
+    for i in range((today - RESPONSES_START).days):
+        day = RESPONSES_START + dt.timedelta(days=i)
+        path = RESPONSES / f"krillion_{day}.zip"
+        if path.exists() and (today - day).days > RECHECK_DAYS:
+            continue
+        request = urllib.request.Request(RESPONSES_URL + path.name)
+        if path.exists() and path.name in etags:
+            request.add_header("If-None-Match", etags[path.name])
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                body, etag = response.read(), response.headers["ETag"]
+        except urllib.error.HTTPError as error:
+            if error.code in (304, 404):
+                continue
+            raise
+        part = RESPONSES / "part" / path.name
+        part.parent.mkdir(exist_ok=True)
+        part.write_bytes(body)
+        read_responses(part)  # raises if the file is damaged or holds another day
+        part.replace(path)
+        etags[path.name] = etag
+        etag_file.write_text(json.dumps(etags, indent=1))
+
+
+def response_files():
+    return sorted(RESPONSES.glob("krillion_*.zip"))
 
 
 def run_token(config):
     """Changes when the downloaded data or the tracked models change."""
-    return digest(SOURCE) + digest(config)
+    return "".join(digest(p) for p in [SOURCE, *response_files(), config])
+
+
+def missing_days(prompts):
+    """Days inside the covered range that no source has."""
+    have = {dt.date.fromisoformat(p.date) for p in prompts.values()}
+    return [str(d) for i in range((max(have) - min(have)).days) if (d := min(have) + dt.timedelta(days=i)) not in have]
 
 
 def busy():
@@ -168,7 +219,7 @@ def render(scores, prompts, baseline, decoding, unchecked=0):
         "# Daily held-out tracking", "",
         f"Newest day in the data: {newest}. {len(prompts)} prompts since Dec 1, of which {excluded['thin']} are left "
         f"out for too few submissions and {excluded['train_overlap']} for overlapping a training sheet. "
-        f"Decoding: `{json.dumps(decoding)}`.", "",
+        f"Days with no data: {', '.join(missing_days(prompts)) or 'none'}. Decoding: `{json.dumps(decoding)}`.", "",
         "`found@1`: the first answer is one players also gave (absent means unknown, not invented). `uncommon@1`: found, "
         "and under 0.5% of submissions. Neither is comparable with `valid@1` or `deepcut+@1` on dev, val or test. "
         f"Differences are paired on the same prompts; 95% CIs resample days and need {MIN_CI_DAYS} days. An interval "
@@ -227,7 +278,8 @@ def main():
             return print("Nothing new")
     elif not (args.no_download or args.report_only):
         refresh()
-    prompts = load_daily(SOURCE, load_splits()["train"], json.loads(REVIEWS.read_text()))
+    prompts = load_daily(SOURCE, load_splits()["train"], json.loads(REVIEWS.read_text()),
+                         response_files())
     newest = max(p.date for p in prompts.values())
     age = (dt.datetime.now(dt.timezone.utc).date() - dt.date.fromisoformat(newest)).days
     print(f"Newest day in the data: {newest} ({age} days ago)")

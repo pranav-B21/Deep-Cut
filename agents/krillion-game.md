@@ -113,8 +113,8 @@ Measured on the local copy, Dec 17:
   modes (unlimited, movies, sports, geography), and `krillion/data.py` drops them.
 - The local copy has no rows after Nov 30 and no `source` field. `GOAL.md` says rows from Dec 1 on carry
   `source: popularity`, with tiers the dataset derives from player counts. Those are not the game's tiers: never
-  use them as gem labels or train on them. Gem labels are finite: the 1,163 official gems above are all there will
-  be in this dataset.
+  use them as gem labels or train on them. The 1,163 official gems above are all there will be in this dataset. The
+  game still has official tiers for December; only this dataset stopped collecting them (see below).
 
 Checked Dec 24 (Measured):
 - Prompts are real. All 21 prompts for Dec 10, 14 and 17 match PC Guide's daily articles. Of 966 prompts from Jul 16 to
@@ -123,6 +123,16 @@ Checked Dec 24 (Measured):
   the game's public reveal data, so this is not proof that the answers are right.
 - The source is one volunteer's unofficial scrape. It was last generated on Dec 18 at 07:36 UTC, while the game had
   reached dive 162 (Dec 24). Some December prompts were captured after only a handful of submissions.
+
+Other sources, checked Dec 26 (Measured unless noted):
+- [shosamane/krillion-responses](https://github.com/shosamane/krillion-responses) saves the game's own public answer
+  counts, one file per game day from Dec 15, near midnight Eastern when its job runs on time. `scripts/daily.py` uses it from Dec 15. For
+  Dec 15-18 it contains every answer in krillion-answers, with far more submissions (6.9 million against 2 on one Dec
+  17 prompt). Dec 15 is a partial day (12:23 PM Eastern). No tiers, and no license stated, so don't republish it.
+- [imdehydrated/krillion-dataset](https://github.com/imdehydrated/krillion-dataset) has official tier totals through Dec 25
+  but at most 10 answers per tier, and lacks Dec 10 and 14. Not used.
+- In its samples for Dec 19-23, 94% of Deep Cut answers had under 0.5% of submissions, but so did 83% of Rare and
+  40% of Schooler ones. So `uncommon@1` is a loose stand-in for tiers.
 
 Early sheets are partial, and the tier mix shifts with sheet size:
 

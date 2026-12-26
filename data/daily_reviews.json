@@ -499,7 +499,7 @@
    "label": "W"
   },
   "A squid's tentacle": {
-   "label": "R"
+   "match": "Squid tentacles"
   }
  },
  "2026-12-16#1": {

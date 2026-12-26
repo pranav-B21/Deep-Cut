@@ -38,7 +38,7 @@ Short version; sources, measurements and open questions are in `agents/krillion-
 - `scripts/download.py` → `scripts/prepare.py` → `mlx_lm.lora` → `scripts/evaluate.py` → `scripts/compare.py`;
   `scripts/audit_sample.py` dumps misses for hand-labeling.
 - `scripts/daily.py` (`krillion/daily.py`, `configs/daily.json`): tests tracked models on each new day's prompts;
-  see `agents/ideas/daily-tracking.md`. December has player submissions, not official sheets, so its metrics differ.
+  see `agents/ideas/daily-tracking.md`. Our December data is player counts, not official sheets, so its metrics differ.
 - `configs/lora.yaml`: LoRA config (Qwen2.5-1.5B-Instruct, rank 16, all attn+MLP projections, 16 layers).
 - `data/splits.json` (committed): train Jul 16-Oct 31, val Nov 1-10, test Nov 11-30 2026.
 - Gitignored, local only: `data/raw/`, `data/sft/`, `adapters/`, `results/*.jsonl`, `results/*.log`.
@@ -66,7 +66,7 @@ A full eval (128 prompts × 17 generations) takes ~1-1.5 min on the base model. 
   say so rather than calling a winner.
 - A new run gets a unique `--name`; don't overwrite earlier results.
 - Measure validity, not only points: a model that scores higher per valid guess by inventing more is not progress.
-- The dataset comes from github.com/Microhx/krillion-answers; read its DATA-NOTICE.md before publishing
+- The dataset comes from github.com/Microhx/krillion-answers (daily counts from Dec 15: shosamane/krillion-responses, no license); read its DATA-NOTICE.md before publishing
   anything derived from it. Don't commit raw data or answer sheets.
 
 ## Audit labels

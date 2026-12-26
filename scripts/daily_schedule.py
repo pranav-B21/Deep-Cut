@@ -4,7 +4,7 @@
   python scripts/daily_schedule.py status     # is it on, and what did it last do
   python scripts/daily_schedule.py uninstall
 
-Each check compares one small file with the last download. Models only load when the data or configs/daily.json changed,
+Each check asks for finished game days we lack and recent ones that changed. Models only load when the data or configs/daily.json changed,
 no other model job is running, and this checkout is on main. A check missed while the Mac sleeps runs when it wakes.
 """
 
