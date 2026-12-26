@@ -1091,3 +1091,10 @@ training. Added `scripts/prepare_pick.py` (halves, then matched Direct and Pick 
 `scripts/score_pick.py` (gate 4), `scripts/run_pick8.sh`, the `pick` prompt, and list-size and key options in `sample_pool.py`.
 **Checks:** tests pass, and the runner completed at smoke size with a tiny random model on made-up sheets. **Not run with the 7B.**
 **Next:** smoke, then the full run on the Mac, about 3 hours of GPU time.
+
+## 2026-12-26 · Claude Code · Vista setup · branch `vista`
+
+The project now runs on TACC Vista (GH200) with the same MLX code, adapters and 4-bit weights as the Mac ([vista/](../vista/README.md)).
+**Check against the Mac:** `rft_dc_first` greedy on dev matches `dcfirst_greedy_dev84` on all 84 prompts (accepted 63.1%, Deep Cut+
+13.1%), and 30 of 31 saved outputs are word for word the same. Validation loss before training is 4.222, against 4.219. Ten training
+steps lowered the loss. **Not measured:** speed on a GPU with no other job. **Next:** the Direct and Pick arms of `pick8`.

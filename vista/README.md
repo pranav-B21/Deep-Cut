@@ -9,6 +9,7 @@ everything runs in an Ubuntu container through `run.sh`.
 | `copy_to_vista.sh` | Mac, once | Copies the project to `$WORK`. Dry run first, resumable. |
 | `setup.sh` | Vista GPU node, once | Fixes paths, moves data to `$SCRATCH`, installs packages, downloads the 7B model. |
 | `check.sh` | Vista GPU node | Tests the GPU and compares with two results saved on the Mac. |
+| `github_key.sh` | Vista, once | Makes a key for this GitHub repo only. |
 | `run.sh` | Vista GPU node | Runs any command in the container: `bash vista/run.sh python scripts/compare.py`. |
 
 - Data, adapters and pools live in `$SCRATCH/krillion-bot`. Files unused for 10 days can be deleted there: copy results to `$WORK`.
