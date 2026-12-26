@@ -11,6 +11,8 @@ guard() {
   local waited=0 others
   while true; do
     others=$(pgrep -fl "$GPU_PATTERN" || true)
+    # On Vista another project's job can share the node, so ask the GPU itself.
+    if command -v nvidia-smi >/dev/null; then others+=$(nvidia-smi --query-compute-apps=pid,name,used_memory --format=csv,noheader); fi
     # The Codex runner is a Mac launchd job, so there is nothing to wait for elsewhere.
     if [ -z "$others" ] && { [ "$(uname -s)" != Darwin ] || $PY $MAIN/scripts/iterate.py status 2>/dev/null | grep -q "Paused"; }; then
       if [ $waited = 1 ]; then log "GPU free, continuing"; fi
