@@ -47,7 +47,7 @@ Short version; sources, measurements and open questions are in `agents/krillion-
 ## Commands
 
 ```bash
-. .venv/bin/activate                     # Python 3.12, uv-managed; MLX, so Apple Silicon only
+. .venv/bin/activate                     # Python 3.12, uv-managed; MLX: Apple GPU on the Mac, NVIDIA GPU on Vista (vista/README.md)
 pytest -q                                # matcher tests
 python scripts/evaluate.py --name NAME [--adapter adapters/X] [--style obscure] [--limit 32]
 python scripts/compare.py [NAME ...]
@@ -77,11 +77,18 @@ A full eval (128 prompts × 17 generations) takes ~1-1.5 min on the base model. 
 - `F` format: a valid answer buried in a sentence or a list
 - `A` alias: a valid answer the public sheet spells differently
 
+## Git and GitHub
+
+- The Mac and Vista stay in step through pull requests. Push your own branch, open a pull request, and pull `main` on both
+  sides after it is merged. Never push to `main`, and never force-push.
+- The repo is public. Never commit data, answer sheets, weights or keys.
+- The unattended runner (`scripts/iterate.py`) still never pushes.
+
 ## Logbook
 
 Document each new idea under `agents/ideas/` and link it from `agents/logbook.md`.
 Before testing, record the hypothesis, expected effect, cost and method. Use a
-separate local branch and worktree per idea. Never push. Append a dated entry
+separate local branch and worktree per idea. Append a dated entry
 for each attempt with run names, results, failures, conclusions and next steps.
 For scheduled runs follow `scripts/iteration_goal.md`. The runner collects the
 idea note and handoff from the assigned worktree.

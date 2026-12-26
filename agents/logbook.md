@@ -1099,3 +1099,10 @@ The human's idea: answers from outside the US score better, so specialize a mode
 **It doesn't transfer to our models.** On 253 dev-train prompts the untouched 7B's India persona changed points per first answer by -4.0 [-8.3, 0.3], and a
 1.5B pilot trained on verified India answers scored -4.8 [-8.3, -1.5] against a matched normal arm on dev. A 70-year-old persona looked good on dev
 (+7.7) and reversed on the repeat (-3.9). Runs: `results/culture/`. **Next:** the same persona test on a larger model before any training.
+
+## 2026-12-26 · Claude Code · Vista setup · branch `vista`
+
+The project now runs on TACC Vista (GH200) with the same MLX code, adapters and 4-bit weights as the Mac ([vista/](../vista/README.md)).
+**Check against the Mac:** `rft_dc_first` greedy on dev matches `dcfirst_greedy_dev84` on all 84 prompts (accepted 63.1%, Deep Cut+
+13.1%), and 30 of 31 saved outputs are word for word the same. Validation loss before training is 4.222, against 4.219. Ten training
+steps lowered the loss. **Not measured:** speed on a GPU with no other job. **Next:** the Direct and Pick arms of `pick8`.
