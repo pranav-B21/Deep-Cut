@@ -25,3 +25,8 @@ culture (their example: Hindu, Indian, living in Bangalore) scores more.
 8 points can't be told from noise.
 
 **Cost** About 30 minutes for the persona test and 2 hours for the pilot, on a 4-core cloud machine. Nothing on the Mac.
+
+**Added after seeing the 84-prompt result, before running the repeat** The 70-year-old persona was the only one whose points per
+first answer beat the normal prompt with an interval above 0, out of six tried, so it could be luck. India and the 70-year-old
+are repeated on the 253 dev-train prompts from September and October with at least 100 sheet answers. The untouched 7B has never
+trained on them. This repeat decides whether either effect is real.
