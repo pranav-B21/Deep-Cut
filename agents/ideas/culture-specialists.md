@@ -30,3 +30,8 @@ culture (their example: Hindu, Indian, living in Bangalore) scores more.
 first answer beat the normal prompt with an interval above 0, out of six tried, so it could be luck. India and the 70-year-old
 are repeated on the 253 dev-train prompts from September and October with at least 100 sheet answers. The untouched 7B has never
 trained on them. This repeat decides whether either effect is real.
+
+**Repeat result, and one more test set before running it** Neither gain held on the 253 prompts (table below). India lists still
+held Deep Cuts the normal list lacked, mostly on prompts with an obvious Indian answer. So one more condition on the same
+253 prompts: "give an Indian answer first only if you are certain it fits, otherwise answer normally" (`indiasel`). A second
+normal list at temp 0.7 (`none2`) measures how much any second list adds.
