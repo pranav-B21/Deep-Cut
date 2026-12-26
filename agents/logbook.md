@@ -1092,6 +1092,14 @@ training. Added `scripts/prepare_pick.py` (halves, then matched Direct and Pick 
 **Checks:** tests pass, and the runner completed at smoke size with a tiny random model on made-up sheets. **Not run with the 7B.**
 **Next:** smoke, then the full run on the Mac, about 3 hours of GPU time.
 
+## 2026-12-26 · Claude Code · [Culture-specialized models](ideas/culture-specialists.md) · not adopted
+
+The human's idea: answers from outside the US score better, so specialize a model in one culture (Hindu, Indian, Bangalore).
+**The lean is real in the official tiers:** 21% of US cities over 100,000 people are Deep Cuts against 62% of Asian cities over 1 million.
+**It doesn't transfer to our models.** On 253 dev-train prompts the untouched 7B's India persona changed points per first answer by -4.0 [-8.3, 0.3], and a
+1.5B pilot trained on verified India answers scored -4.8 [-8.3, -1.5] against a matched normal arm on dev. A 70-year-old persona looked good on dev
+(+7.7) and reversed on the repeat (-3.9). Runs: `results/culture/`. **Next:** the same persona test on a larger model before any training.
+
 ## 2026-12-26 · Claude Code · Vista setup · branch `vista`
 
 The project now runs on TACC Vista (GH200) with the same MLX code, adapters and 4-bit weights as the Mac ([vista/](../vista/README.md)).
